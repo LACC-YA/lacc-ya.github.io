@@ -206,3 +206,9 @@ textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size
   .pl .who { color: #333; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* drag & drop */
+.can-drag { cursor: grab; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: .9; box-shadow: 0 8px 20px rgba(0,0,0,.25); margin: 0 !important; }
+.bg.drop, .wday.drop { background: #e4e9ff !important; outline: 2px dashed var(--accent); outline-offset: -2px; }

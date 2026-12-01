@@ -214,6 +214,7 @@ function sampleEvents() {
       if (dow === 2 && dd > 7 && dd <= 14) out.push({ title: "Love group outing", date: s, allDay: false, start: "19:00", groups: ["Love"], kind: "event", location: "TBD" });
     }
   }
+  for (let k = 0; k < 6; k++) out.push({ title: "Leaders meeting", date: ymd(addDays(new Date(y, m, 3), 7 * k)), allDay: false, start: "21:00", groups: ["YA"], kind: "event", category: "STAFF", seriesId: "demoSeries" });
   out.push({ title: "YA Staff meeting", date: d(0, 12), allDay: false, start: "14:00", end: "15:30", groups: ["YA"], kind: "event" });
   out.push({ title: "Christmas Service", date: ymd(new Date(y, 11, 25)), allDay: false, start: "10:00", end: "12:00", groups: ["YA"], kind: "event" });
   out.push({ title: "Winter retreat", date: d(1, 9), endDate: d(1, 11), allDay: true, groups: ["YA"], kind: "event", location: "Camp" });
@@ -261,12 +262,12 @@ function gdot(ev) { const g = groupKey(ev); return g === "ya" ? null : el("i", {
 
 function chip(ev, compact) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
-  return el("button", {
+  return draggable(ev, el("button", {
     class: `ev${ev.kind === "duty" ? " is-duty" : ""}`, style: catVars(ev),
     title: `${ev.title}${ev.who ? " — " + ev.who : ""}`,
-    onclick: e => { e.stopPropagation(); openEvent(ev); }
+    onclick: e => { e.stopPropagation(); if (Date.now() < noClickUntil) return; openEvent(ev); }
   }, gdot(ev), time ? el("span", { class: "t", text: time }) : null, el("span", { class: "n", text: ev.title }),
-     !compact && ev.who ? el("span", { class: "who", text: " · " + ev.who }) : null);
+     !compact && ev.who ? el("span", { class: "who", text: " · " + ev.who }) : null));
 }
 
 const dayIdx = (s, d0) => Math.round((parse(s) - d0) / 864e5);
@@ -289,7 +290,7 @@ function weekRow(days, o) {
   days.forEach((d, i) => {
     const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
     row.append(el("div", {
-      class: `bg${i === 6 ? " last" : ""}${out ? " out" : ""}${s === t && !o.print ? " today" : ""}`, style: `grid-column:${i + 1};grid-row:1 / -1`,
+      class: `bg${i === 6 ? " last" : ""}${out ? " out" : ""}${s === t && !o.print ? " today" : ""}`, style: `grid-column:${i + 1};grid-row:1 / -1`, "data-date": s,
       onclick: o.print ? null : () => openDay(s), role: o.print ? null : "button", "aria-label": o.print ? null : fmtDateLong(s)
     }));
     row.append(el("div", { class: "num" + (s === t && !o.print ? " is-today" : "") + (out ? " out" : ""), style: `grid-column:${i + 1};grid-row:1`, text: d.getDate() }));
@@ -300,9 +301,9 @@ function weekRow(days, o) {
     const cls = `ev span${ev.kind === "duty" ? " is-duty" : ""}${p.cl ? " cl" : ""}${p.cr ? " cr" : ""}`;
     row.append(o.print
       ? el("div", { class: "pl " + cls, style }, el("b", { text: `[${{ ya: "YA", faith: "F", love: "L" }[groupKey(ev)]}] ` }), time, ev.title)
-      : el("button", { class: cls, style, title: ev.title, onclick: e => { e.stopPropagation(); openEvent(ev); } },
+      : draggable(ev, el("button", { class: cls, style, title: ev.title, onclick: e => { e.stopPropagation(); if (Date.now() < noClickUntil) return; openEvent(ev); } },
           p.cl ? el("span", { class: "arr", text: "◂ " }) : null, gdot(ev), time ? el("span", { class: "t", text: time }) : null,
-          el("span", { class: "n", text: ev.title }), p.cr ? el("span", { class: "arr r", text: " ▸" }) : null));
+          el("span", { class: "n", text: ev.title }), p.cr ? el("span", { class: "arr r", text: " ▸" }) : null)));
   });
   days.forEach((d, i) => {
     const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
@@ -350,7 +351,7 @@ function weekView(s) {
   const wrap = el("div", { class: "week" }), t = todayStr();
   days.forEach(day => {
     const ds = ymd(day), evs = eventsOn(ds);
-    const col = el("div", { class: "wday" + (ds === t ? " today" : "") },
+    const col = el("div", { class: "wday" + (ds === t ? " today" : ""), "data-date": ds },
       el("button", { class: "wh", onclick: () => openDay(ds) },
         el("span", { class: "wd", text: DOW[day.getDay()] }), el("span", { class: "wn", text: day.getDate() })));
     if (!evs.length) col.append(el("div", { class: "empty", text: "—" }));
@@ -493,9 +494,25 @@ function openEvent(ev) {
 function plainCopy(ev) { return { ...ev, id: undefined, masterId: undefined, repeat: undefined, seriesId: undefined, source: undefined, category: ev.source === "church" ? ev.category : ev.category }; }
 const strip = ev => { const { id, masterId, ...rest } = ev; return rest; };
 
+function legacySeries(ev) { return ev.seriesId ? state.ownEvents.filter(e => e.seriesId === ev.seriesId) : []; }
+
 function confirmDelete(ev) {
   const master = masterOf(ev);
   const rec = ev.masterId && master;
+  const series = !rec ? legacySeries(ev) : [];
+  if (series.length > 1) {
+    const later = series.filter(e => e.date >= ev.date);
+    openDialog(
+      el("h2", { text: "Delete event?" }),
+      el("p", { text: `${ev.title} — ${fmtDateLong(ev.date)}` }),
+      el("p", { class: "muted", text: `This is one of ${series.length} repeating events.` }),
+      el("div", { class: "actions" },
+        el("button", { class: "btn danger", text: "Only this one", onclick: () => run(() => store.removeMany([ev.id]), "Deleted") }),
+        later.length > 1 ? el("button", { class: "btn danger", text: `This and all later (${later.length})`, onclick: () => run(() => store.removeMany(later.map(e => e.id)), `Deleted ${later.length} events`) }) : null,
+        el("button", { class: "btn danger", text: `Every repeat (${series.length})`, onclick: () => run(() => store.removeMany(series.map(e => e.id)), `Deleted ${series.length} events`) }),
+        el("button", { class: "btn", onclick: () => openEvent(ev), text: "Cancel" })));
+    return;
+  }
   const dayBefore = ds => ymd(addDays(parse(ds), -1));
   openDialog(
     el("h2", { text: "Delete event?" }),
@@ -561,16 +578,18 @@ function openForm(ev) {
   const syncTime = () => { timeRow.hidden = f.allDay.checked; };
   f.allDay.addEventListener("change", syncTime); syncTime();
 
+  const legacy = editing && !isOcc ? legacySeries(ev) : [];
+  const isLegacy = legacy.length > 1;
   const scope = el("select", {},
     el("option", { value: "one", text: "Only this one" }),
-    isOcc && ev.date > master.date ? el("option", { value: "following", text: "This and all later" }) : null,
+    (isOcc && ev.date > master.date) || (isLegacy && legacy.some(e => e.date > ev.date)) ? el("option", { value: "following", text: "This and all later" }) : null,
     el("option", { value: "all", text: "Every repeat" }));
   const repWrap = el("div", { class: "repbox" },
     el("div", { class: "row" }, field("Repeat", f.repeat), field("Ends", f.ends)),
     field("Repeat until", f.until, "wide"));
   const untilWrap = repWrap.lastChild;
   const syncRep = () => {
-    repWrap.hidden = isOcc && scope.value === "one";
+    repWrap.hidden = (isOcc && scope.value === "one") || isLegacy;
     f.ends.closest("label").hidden = f.repeat.value === "none";
     untilWrap.hidden = f.repeat.value === "none" || f.ends.value === "never";
   };
@@ -596,8 +615,15 @@ function openForm(ev) {
       if (!editing) {
         await store.add({ ...data, repeat });
         toast(repeat ? "Added repeating event" : "Added");
+      } else if (isLegacy && scope.value !== "one") {
+        const targets = scope.value === "all" ? legacy : legacy.filter(e => e.date >= ev.date);
+        const shift = dayIdx(data.date, parse(ev.date));
+        const span = data.endDate ? dayIdx(data.endDate, parse(data.date)) : 0;
+        await store.updateMany(targets.map(t => { const d = ymd(addDays(parse(t.date), shift));
+          return { id: t.id, data: { ...data, date: d, endDate: span ? ymd(addDays(parse(d), span)) : null, seriesId: ev.seriesId, repeat: null } }; }));
+        toast(`Saved ${targets.length} events`);
       } else if (!isOcc) {
-        await store.updateMany([{ id: ev.id, data: { ...data, repeat: repeat ? { ...repeat, exdates: ev.repeat?.exdates || [] } : null } }]);
+        await store.updateMany([{ id: ev.id, data: { ...data, seriesId: isLegacy ? ev.seriesId : null, repeat: isLegacy ? null : repeat ? { ...repeat, exdates: ev.repeat?.exdates || [] } : null } }]);
         toast("Saved");
       } else if (scope.value === "one") {
         await store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, exdates: [...(master.repeat.exdates || []), ev.date] } } }]);
@@ -627,7 +653,7 @@ function openForm(ev) {
     timeRow,
     field("Location", f.location, "wide"),
     field("Notes", f.notes, "wide"),
-    isOcc ? field("This is a repeating event — apply changes to", scope, "wide") : null,
+    isOcc || isLegacy ? field("This is a repeating event — apply changes to", scope, "wide") : null,
     repWrap,
     err,
     el("div", { class: "actions" },
@@ -722,6 +748,79 @@ function openEditors() {
   openDialog(el("h2", { text: "Editors" }),
     el("p", { class: "muted", text: "Editors sign in with this Google account to add and change events. Everyone else can view." }),
     box, add, msg);
+}
+
+// ---------- drag & drop (editors; mouse drag, or press-and-hold on phones) ----------
+let noClickUntil = 0;
+function draggable(ev, node) {
+  if (!isEditor() || ev.source === "church") return node;
+  node.classList.add("can-drag");
+  node.addEventListener("pointerdown", e => startDrag(e, node, ev));
+  return node;
+}
+function dateAt(x, y) {
+  for (const n of document.elementsFromPoint(x, y)) { const d = n.closest && n.closest("[data-date]"); if (d) return d.dataset.date; }
+  return null;
+}
+function markDrop(ds) {
+  document.querySelectorAll(".drop").forEach(n => n.classList.remove("drop"));
+  if (ds) document.querySelectorAll(`[data-date="${ds}"]`).forEach(n => n.classList.add("drop"));
+}
+function startDrag(e, node, ev) {
+  if (e.button) return;
+  const touch = e.pointerType !== "mouse";
+  const st = { x0: e.clientX, y0: e.clientY, grab: dateAt(e.clientX, e.clientY), active: false, id: e.pointerId, timer: null, ghost: null };
+  if (!st.grab) return;
+  const activate = () => {
+    st.active = true;
+    st.ghost = node.cloneNode(true); st.ghost.classList.add("drag-ghost");
+    st.ghost.style.width = Math.min(node.offsetWidth, 220) + "px";
+    st.ghost.style.transform = `translate(${st.x0 + 8}px, ${st.y0 + 8}px)`;
+    document.body.append(st.ghost); document.body.classList.add("dragging");
+    if (navigator.vibrate) try { navigator.vibrate(15); } catch {}
+  };
+  const blockScroll = t => { if (st.active) t.preventDefault(); };
+  const move = m => {
+    if (m.pointerId !== st.id) return;
+    const dist = Math.hypot(m.clientX - st.x0, m.clientY - st.y0);
+    if (!st.active) { if (touch) { if (dist > 10) cleanup(); return; } if (dist < 6) return; activate(); }
+    st.ghost.style.transform = `translate(${m.clientX + 8}px, ${m.clientY + 8}px)`;
+    markDrop(dateAt(m.clientX, m.clientY));
+  };
+  const up = async u => {
+    if (u.pointerId !== st.id) return;
+    const was = st.active, target = was && u.type === "pointerup" ? dateAt(u.clientX, u.clientY) : null;
+    cleanup();
+    if (!was) return;
+    noClickUntil = Date.now() + 400;
+    if (target && target !== st.grab) await moveEvent(ev, dayIdx(target, parse(st.grab)));
+  };
+  function cleanup() {
+    clearTimeout(st.timer);
+    removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+    removeEventListener("touchmove", blockScroll);
+    if (st.ghost) st.ghost.remove();
+    markDrop(null); document.body.classList.remove("dragging");
+  }
+  if (touch) st.timer = setTimeout(activate, 350);
+  addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  addEventListener("touchmove", blockScroll, { passive: false });
+}
+async function moveEvent(ev, delta) {
+  const nd = ymd(addDays(parse(ev.date), delta));
+  const ne = ev.endDate ? ymd(addDays(parse(ev.endDate), delta)) : null;
+  try {
+    if (ev.masterId) {
+      const master = masterOf(ev);
+      await store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, exdates: [...(master.repeat.exdates || []), ev.date] } } }]);
+      const { repeat, ...rest } = strip(ev);
+      await store.add({ ...rest, date: nd, endDate: ne, repeat: null });
+      toast(`Moved to ${fmtDateLong(nd)} (just this one)`);
+    } else {
+      await store.updateMany([{ id: ev.id, data: { ...strip(ev), date: nd, endDate: ne } }]);
+      toast(`Moved to ${fmtDateLong(nd)}`);
+    }
+  } catch (x) { toast("Couldn't move: " + (x.code || x.message)); }
 }
 
 // ---------- category filter ----------
