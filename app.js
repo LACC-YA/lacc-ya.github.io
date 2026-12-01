@@ -12,19 +12,19 @@ const firebaseConfig = {
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
 const GROUPS = ["YA", "Faith", "Love"];
-const CATEGORIES = [
-  { name: "Young Adults", bg: "#dde5f0", fg: "#1f2a3d", accent: "#7d93b8" },
-  { name: "Church", bg: "#f2dcd8", fg: "#6b2a22", accent: "#b4544a" },
+const CATEGORIES = [ // display order everywhere
   { name: "Bible Seminar", bg: "#4e5c2e", fg: "#ffffff", accent: "#4e5c2e" },
+  { name: "Church", bg: "#f2dcd8", fg: "#6b2a22", accent: "#b4544a" },
+  { name: "Young Adults", bg: "#dde5f0", fg: "#1f2a3d", accent: "#7d93b8" },
   { name: "Details", bg: "#ffffff", fg: "#111111", accent: "#9aa0aa" },
   { name: "STAFF", bg: "#4b8297", fg: "#ffffff", accent: "#4b8297" }
 ];
 const catOf = ev => CATEGORIES.some(c => c.name === ev.category) ? ev.category : "Young Adults";
-const catInfo = name => CATEGORIES.find(c => c.name === name) || CATEGORIES[0];
+const catInfo = name => CATEGORIES.find(c => c.name === name) || CATEGORIES[2];
 const catVars = ev => { const c = catInfo(catOf(ev)); return `--bg:${c.bg};--fg:${c.fg};--ac:${c.accent}`; };
 const isMulti = ev => !!ev.endDate && ev.endDate > ev.date;
-// events first, then duties / Details underneath
-const rank = ev => (ev.kind === "duty" || catOf(ev) === "Details") ? 1 : 0;
+// order: Bible Seminar, Church, Young Adults, Details, STAFF; within a category, events before duties
+const rank = ev => CATEGORIES.findIndex(c => c.name === catOf(ev)) * 2 + (ev.kind === "duty" ? 1 : 0);
 const sortEvs = (a, b) => rank(a) - rank(b) || (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || (a.start || "").localeCompare(b.start || "") || a.title.localeCompare(b.title);
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
