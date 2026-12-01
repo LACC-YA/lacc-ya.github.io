@@ -913,7 +913,7 @@ function printMonth() {
   const c = state.cursor;
   const label = state.group === "all" ? "All groups" : state.group + " + YA";
   $("#printArea").replaceChildren(
-    el("div", { class: "phead" }, el("h1", {}, el("img", { src: "logo.png", alt: "", class: "plogo" }), `Young Adult Calendar — ${MONTHS[c.getMonth()]} ${c.getFullYear()}`),
+    el("div", { class: "phead" }, el("h1", {}, el("img", { src: "logo.png", alt: "", class: "plogo" }), `LA Central Young Adult Calendar — ${MONTHS[c.getMonth()]} ${c.getFullYear()}`),
       el("span", { text: `${label}${state.dutiesOnly ? " · duties only" : ""} · [YA] everyone  [F] Faith  [L] Love · italic = duty` })),
     monthGrid(c, true));
   window.print();
