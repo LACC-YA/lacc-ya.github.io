@@ -92,7 +92,7 @@ main { padding: 14px 18px 12px; max-width: 1400px; margin: 0 auto; }
 /* faint church logo behind each month */
 .month { position: relative; }
 .month::after { content: ""; position: absolute; left: 0; right: 0; top: 30px; bottom: 0; z-index: 0; pointer-events: none;
-  background: url("logo.png") center / min(300px, 55%) auto no-repeat; opacity: .09; }
+  background: url("logo.svg") center / min(420px, 60%) auto no-repeat; opacity: .09; }
 .bg { position: relative; z-index: auto; }
 
 /* scrolling months */

@@ -965,7 +965,7 @@ function printMonth() {
     state.hiddenCats.size ? "Showing: " + CATEGORIES.filter(x => !state.hiddenCats.has(x.name)).map(x => x.name).join(", ") : null].filter(Boolean).join(" · ");
   $("#printArea").replaceChildren(
     el("header", { class: "topbar ptop" },
-      el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.png", alt: "" }),
+      el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.svg", alt: "" }),
         el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "YA · Faith · Love" + (filters ? " · " + filters : "") }))),
       el("div", { class: "pmonth", text: `${MONTHS[c.getMonth()]} ${c.getFullYear()}` })),
     grid,
