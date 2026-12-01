@@ -293,10 +293,10 @@ function weekRow(days, o) {
   days.forEach((d, i) => {
     const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
     row.append(el("div", {
-      class: `bg${i === 6 ? " last" : ""}${out ? " out" : ""}${s === t && !o.print ? " today" : ""}`, style: `grid-column:${i + 1};grid-row:1 / -1`, "data-date": s,
+      class: `bg${i === 6 ? " last" : ""}${out ? " out" : ""}${s === t && !o.print && !o.still ? " today" : ""}`, style: `grid-column:${i + 1};grid-row:1 / -1`, "data-date": s,
       onclick: o.print ? null : () => openDay(s), role: o.print ? null : "button", "aria-label": o.print ? null : fmtDateLong(s)
     }));
-    row.append(el("div", { class: "num" + (s === t && !o.print ? " is-today" : "") + (out ? " out" : ""), style: `grid-column:${i + 1};grid-row:1`, text: d.getDate() }));
+    row.append(el("div", { class: "num" + (s === t && !o.print && !o.still ? " is-today" : "") + (out ? " out" : ""), style: `grid-column:${i + 1};grid-row:1`, text: d.getDate() }));
   });
   placed.forEach(p => {
     const ev = p.ev, time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
@@ -910,13 +910,25 @@ function toast(m) {
 function setStatus(m) { const s = $("#status"); s.textContent = m || ""; s.hidden = !m; }
 
 function printMonth() {
+  // looks like the screen: header with logo, the colored month grid and the legend (no toolbar or filters)
   const c = state.cursor;
-  const label = state.group === "all" ? "All groups" : state.group + " + YA";
+  const first = new Date(c.getFullYear(), c.getMonth(), 1), start = startOfWeek(first);
+  const weeks = Math.ceil((first.getDay() + new Date(c.getFullYear(), c.getMonth() + 1, 0).getDate()) / 7);
+  const grid = el("div", { class: "month pcolor" }, el("div", { class: "dowrow" }, DOW.map(d => el("div", { class: "dow", text: d }))));
+  grid.style.setProperty("--ph", (6.4 / weeks).toFixed(2) + "in");
+  for (let w = 0; w < weeks; w++) grid.append(weekRow(Array.from({ length: 7 }, (_, i) => addDays(start, w * 7 + i)), { month: c.getMonth(), limit: 0, still: true }));
+  const filters = [state.group !== "all" ? state.group + " + YA" : null, state.dutiesOnly ? "Duties only" : null,
+    state.hiddenCats.size ? "Showing: " + CATEGORIES.filter(x => !state.hiddenCats.has(x.name)).map(x => x.name).join(", ") : null].filter(Boolean).join(" · ");
   $("#printArea").replaceChildren(
-    el("div", { class: "phead" }, el("h1", {}, el("img", { src: "logo.png", alt: "", class: "plogo" }), `LA Central Young Adult Calendar — ${MONTHS[c.getMonth()]} ${c.getFullYear()}`),
-      el("span", { text: `${label}${state.dutiesOnly ? " · duties only" : ""} · [YA] everyone  [F] Faith  [L] Love · italic = duty` })),
-    monthGrid(c, true));
-  window.print();
+    el("header", { class: "topbar ptop" },
+      el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.png", alt: "" }),
+        el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "YA · Faith · Love" + (filters ? " · " + filters : "") }))),
+      el("div", { class: "pmonth", text: `${MONTHS[c.getMonth()]} ${c.getFullYear()}` })),
+    grid,
+    document.querySelector(".legend").cloneNode(true));
+  const img = $("#printArea .logo");
+  const go = () => window.print();
+  img.complete ? go() : (img.onload = img.onerror = go);
 }
 
 function shift(n) {

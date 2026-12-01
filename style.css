@@ -187,29 +187,26 @@ textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size
 
 /* print: only the month grid, black & white friendly, letter landscape */
 @media print {
-  @page { size: letter landscape; margin: 0.35in; }
-  body { background: #fff; font-size: 9px; }
+  @page { size: letter landscape; margin: 0.3in; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
   body > *:not(.print-area) { display: none !important; }
   .print-area { display: block; }
-  .phead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .phead h1 { font-size: 18px; margin: 0; display: flex; align-items: center; gap: 8px; }
-  .plogo { width: 26px; height: auto; }
-  .phead span { font-size: 9px; color: #444; }
-  .month.print { border: 1px solid #000; border-radius: 0; }
-  .month.print .dowrow { border-bottom: 1px solid #000; }
-  .month.print .dow { background: #fff; color: #000; font-size: 9px; padding: 3px 0; }
-  .month.print .wk { min-height: var(--ph, 1.2in); border-bottom: 1px solid #000; --lane: 13px; break-inside: avoid; }
-  .month.print .wk:last-child { border-bottom: 0; }
-  .month.print .bg { border-right: 1px solid #000; background: #fff; cursor: default; }
-  .month.print .bg.out { background: #f0f0f0; }
-  .month.print .num { width: auto; height: auto; place-items: start; font-size: 10px; margin: 2px 3px; }
-  .month.print .num.out { color: #999; }
-  .month.print .singles { padding: 0 3px; gap: 1px; }
-  .pl.span { border: 1px solid #000; border-radius: 3px; padding: 0 3px; margin: 1px 3px; font-size: 8px; white-space: nowrap; overflow: hidden; z-index: 2; position: relative; background: #fff !important; color: #000 !important; }
-  .pl { font-size: 8px; line-height: 1.25; color: #000; }
-  .pl.is-duty { font-style: italic; }
-  .pl .who { color: #333; }
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ptop { border-radius: 10px 10px 0 0; padding: 10px 16px; flex-wrap: nowrap; }
+  .ptop .brand .logo { width: 40px; }
+  .ptop h1 { font-size: 19px; }
+  .ptop .sub { font-size: 10px; }
+  .pmonth { color: #fff; font-size: 20px; font-weight: 700; }
+  .month.pcolor { border-radius: 0 0 10px 10px; border-top: 0; }
+  .month.pcolor .dow { font-size: 9px; padding: 4px 0; }
+  .month.pcolor .wk { min-height: var(--ph, 1.15in); --lane: 17px; break-inside: avoid; }
+  .month.pcolor .num { font-size: 10px; width: 18px; height: 18px; margin: 2px 0 1px 3px; }
+  .month.pcolor .singles { padding: 1px 3px 3px; gap: 1.5px; }
+  .month.pcolor .ev { font-size: 8.5px; line-height: 1.25; padding: 1px 4px; white-space: normal; border-radius: 3px; }
+  .month.pcolor .ev.span { height: 15px; white-space: nowrap; font-size: 8.5px; margin: 1px 3px; }
+  .month.pcolor .ev.span.cl { margin-left: 0; } .month.pcolor .ev.span.cr { margin-right: 0; }
+  .month.pcolor .bg { cursor: default; }
+  .print-area .legend { padding: 6px 0 0; margin: 0; font-size: 9px; }
 }
 
 /* drag & drop */
