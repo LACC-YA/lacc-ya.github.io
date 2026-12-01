@@ -341,7 +341,7 @@ function monthGrid(c, forPrint, hideOut) {
 }
 
 // ---------- vertical scrolling month view ----------
-function toolbarBottom() { return $(".toolbar").getBoundingClientRect().bottom; }
+function toolbarBottom() { return $(".sticky-head").getBoundingClientRect().bottom; }
 function monthBlock(m) {
   return el("section", { class: "mblock", "data-month": ymd(m) },
     el("h3", { class: "mtitle", text: `${MONTHS[m.getMonth()]} ${m.getFullYear()}` }),
@@ -374,7 +374,7 @@ function scrollToMonth(m, offset = 0, smooth = false) {
   holdLoad = Date.now() + 400;
   const b = document.querySelector(`.mblock[data-month="${ymd(firstOf(m))}"]`);
   if (!b) return;
-  const y = b.getBoundingClientRect().top + scrollY - $(".toolbar").offsetHeight - 6 + offset;
+  const y = b.getBoundingClientRect().top + scrollY - $(".sticky-head").offsetHeight - 6 + offset;
   window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
   setPeriod(firstOf(m));
 }
