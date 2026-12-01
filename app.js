@@ -12,6 +12,14 @@ const firebaseConfig = {
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
 const GROUPS = ["YA", "Faith", "Love"];
+const CATEGORIES = [
+  { name: "Young Adults", color: "#5b6ee1" },
+  { name: "Church", color: "#b23a3a" },
+  { name: "Bible Seminar", color: "#7a8c2e" },
+  { name: "Details", color: "#555b66" },
+  { name: "STAFF", color: "#2f7f99" }
+];
+const catOf = ev => CATEGORIES.some(c => c.name === ev.category) ? ev.category : "Young Adults";
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -63,6 +71,7 @@ const state = {
   cursor: new Date(),
   group: localStorageGet("group") || "all",
   dutiesOnly: false,
+  hiddenCats: new Set(JSON.parse(localStorageGet("hiddenCats") || "[]")),
   events: [],
   ownEvents: [],
   churchEvents: [],
@@ -89,6 +98,7 @@ function groupLabel(ev) {
 }
 function visible(ev) {
   if (state.dutiesOnly && ev.kind !== "duty") return false;
+  if (state.hiddenCats.has(catOf(ev))) return false;
   if (state.group === "all") return true;
   const g = ev.groups || [];
   return !g.length || g.includes("YA") || g.includes(state.group);
@@ -216,6 +226,7 @@ function render() {
   $("#dutyToggle").classList.toggle("on", state.dutiesOnly);
   $("#dutyToggle").setAttribute("aria-pressed", String(state.dutiesOnly));
   $("#fab").hidden = !isEditor();
+  renderCatPanel();
   renderAuth();
   const main = $("#main");
   main.replaceChildren();
@@ -357,7 +368,8 @@ function openDay(ds) {
 
 function openEvent(ev) {
   openDialog(
-    el("div", { class: `tagline ${colorOf(ev)}` }, el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null),
+    el("div", { class: `tagline ${colorOf(ev)}` }, el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
+      el("span", { class: "gtag cat", style: `background:${CATEGORIES.find(c => c.name === catOf(ev)).color}`, text: catOf(ev) })),
     el("h2", { text: ev.title }),
     el("p", { class: "when", text: whenText(ev) }),
     ev.who ? el("p", {}, el("b", { text: "Who: " }), ev.who) : null,
@@ -397,6 +409,7 @@ function openForm(ev) {
   const f = {
     title: el("input", { required: true, maxlength: 200, value: ev.title || "", placeholder: "e.g. Saturday Fellowship" }),
     kind: el("select", {}, el("option", { value: "event", text: "Event" }), el("option", { value: "duty", text: "Duty (cooking, cleaning…)" })),
+    category: el("select", {}, CATEGORIES.map(c => el("option", { value: c.name, text: c.name }))),
     date: el("input", { type: "date", required: true, value: ev.date || todayStr() }),
     endDate: el("input", { type: "date", value: ev.endDate && ev.endDate !== ev.date ? ev.endDate : "" }),
     allDay: el("input", { type: "checkbox" }),
@@ -409,6 +422,7 @@ function openForm(ev) {
     until: el("input", { type: "date", value: ymd(addMonths(parse(ev.date || todayStr()), 3)) })
   };
   f.kind.value = ev.kind || "event";
+  f.category.value = catOf(ev);
   f.allDay.checked = ev.allDay ?? !ev.start;
   f.notes.value = ev.notes || "";
   const g = new Set(ev.groups && ev.groups.length ? ev.groups : ["YA"]);
@@ -432,7 +446,7 @@ function openForm(ev) {
     e.preventDefault();
     const groups = gBoxes.map(l => l.querySelector("input")).filter(b => b.checked).map(b => b.value);
     const data = {
-      title: f.title.value.trim(), kind: f.kind.value, date: f.date.value,
+      title: f.title.value.trim(), kind: f.kind.value, category: f.category.value, date: f.date.value,
       endDate: f.endDate.value && f.endDate.value > f.date.value ? f.endDate.value : null,
       allDay: f.allDay.checked, start: f.allDay.checked ? null : (f.start.value || null), end: f.allDay.checked ? null : (f.end.value || null),
       groups: groups.length ? groups : ["YA"], who: f.who.value.trim() || null, location: f.location.value.trim() || null, notes: f.notes.value.trim() || null
@@ -464,7 +478,8 @@ function openForm(ev) {
     } catch (x) { showErr("Couldn't save: " + (x.code || x.message)); }
   } },
     field("Title", f.title, "wide"),
-    el("div", { class: "row" }, field("Type", f.kind), field("Who (for duties)", f.who)),
+    el("div", { class: "row" }, field("Type", f.kind), field("Category", f.category)),
+    field("Who (for duties)", f.who, "wide"),
     el("div", { class: "f wide" }, el("span", { text: "Group" }), el("div", { class: "gpicks" }, gBoxes)),
     el("div", { class: "row" }, field("Date", f.date), field("End date (multi-day)", f.endDate)),
     el("label", { class: "check" }, f.allDay, "All day"),
@@ -506,7 +521,7 @@ function parseBulk(text) {
     const groups = (p[2] || "YA").split(/[,/&]| and /i).map(s => s.trim()).map(s => GROUPS.find(G => G.toLowerCase() === s.toLowerCase())).filter(Boolean);
     const who = p[3] || null;
     const tm = parseLooseTimes(p[4] || "");
-    rows.push({ title: p[1].slice(0, 200), date, endDate: null, groups: groups.length ? groups : ["YA"], who, kind: who ? "duty" : "event",
+    rows.push({ title: p[1].slice(0, 200), date, endDate: null, groups: groups.length ? groups : ["YA"], who, kind: who ? "duty" : "event", category: who ? "Details" : "Young Adults",
       allDay: !tm.start, start: tm.start, end: tm.end, location: null, notes: null });
   });
   return { rows, bad };
@@ -579,6 +594,27 @@ function openEditors() {
     el("p", { class: "muted", text: "Editors sign in with this Google account to add and change events. Everyone else can view." }),
     box, add, msg);
 }
+
+// ---------- category filter ----------
+function renderCatPanel() {
+  const p = $("#catPanel");
+  p.replaceChildren(...CATEGORIES.map(c => {
+    const box = el("input", { type: "checkbox" });
+    box.checked = !state.hiddenCats.has(c.name);
+    box.addEventListener("change", () => {
+      box.checked ? state.hiddenCats.delete(c.name) : state.hiddenCats.add(c.name);
+      localStorageSet("hiddenCats", JSON.stringify([...state.hiddenCats]));
+      render();
+    });
+    return el("label", { class: "catrow", style: `--c:${c.color}` }, el("span", { text: c.name }), box);
+  }), el("div", { class: "catbtns" },
+    el("button", { class: "btn small", text: "Show all", onclick: () => { state.hiddenCats.clear(); localStorageSet("hiddenCats", "[]"); renderCatPanel(); render(); } })));
+  const hidden = state.hiddenCats.size;
+  $("#catBtn").textContent = hidden ? `Categories (${CATEGORIES.length - hidden}/${CATEGORIES.length})` : "Categories";
+  $("#catBtn").classList.toggle("on", hidden > 0);
+}
+$("#catBtn").onclick = e => { e.stopPropagation(); const p = $("#catPanel"); p.hidden = !p.hidden; if (!p.hidden) renderCatPanel(); };
+document.addEventListener("click", e => { const p = $("#catPanel"); if (!p.hidden && !p.contains(e.target)) p.hidden = true; });
 
 // ---------- misc ----------
 let toastT;
