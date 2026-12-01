@@ -1,0 +1,7248 @@
+{
+ "updated": "2026-12-01T04:05:30.283Z",
+ "source": "calendar.online",
+ "events": [
+  {
+   "id": "c_KDIG2918901429",
+   "title": "Sunday Service (E.Jonas)",
+   "date": "2026-11-01",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106319374",
+   "title": "Dish: S.Christiana",
+   "date": "2026-11-01",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "who": "S.Christiana",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4342192731",
+   "title": "3 Day Group Counseling Seminar (Eng)",
+   "date": "2026-11-02",
+   "endDate": "2026-11-04",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Bible Seminar",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4342178092",
+   "title": "Joshua/Sergio Fellowship (B.Yechan)",
+   "date": "2026-11-03",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736979",
+   "title": "Wed Sermon",
+   "date": "2026-11-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030737076",
+   "title": "Bible Study",
+   "date": "2026-11-05",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4342178226",
+   "title": "Joshua/Sergio Fellowship (B.Noah)",
+   "date": "2026-11-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362938",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2026-11-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082442",
+   "title": "Winter Retreat Prep Meeting",
+   "date": "2026-11-08",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": "Corona",
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082715",
+   "title": "Praise Day Practice",
+   "date": "2026-11-08",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106324752",
+   "title": "Dish: S.Sue",
+   "date": "2026-11-08",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "who": "S.Sue",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901430",
+   "title": "Sunday Service (P.Ezra)",
+   "date": "2026-11-08",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4212069930",
+   "title": "La Habra Bible Seminar (P.Ezra)",
+   "date": "2026-11-09",
+   "endDate": "2026-11-12",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Bible Seminar",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4358483810",
+   "title": "Las Vegas Seminar (E.Jonas)",
+   "date": "2026-11-09",
+   "endDate": "2026-11-13",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Bible Seminar",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4342178288",
+   "title": "Joshua/Sergio Fellowship (B.Greycin)",
+   "date": "2026-11-10",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736980",
+   "title": "Wed Sermon",
+   "date": "2026-11-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348141",
+   "title": "YA Staff Meeting",
+   "date": "2026-11-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4457294773",
+   "title": "YA Musical Practice",
+   "date": "2026-11-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073480242",
+   "title": "Cooking - Love (B)",
+   "date": "2026-11-14",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073504849",
+   "title": "Cleaning - Love (S)",
+   "date": "2026-11-14",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365478",
+   "title": "YA All Together (P.Ezra)",
+   "date": "2026-11-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4457298330",
+   "title": "YA Musical Practice",
+   "date": "2026-11-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031325498",
+   "title": "Praise Day",
+   "date": "2026-11-15",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106328290",
+   "title": "Dish: S.Ellie",
+   "date": "2026-11-15",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "who": "S.Ellie",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901431",
+   "title": "Sunday Service (P.Ezra)",
+   "date": "2026-11-15",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736981",
+   "title": "Wed Sermon",
+   "date": "2026-11-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030737078",
+   "title": "Bible Study",
+   "date": "2026-11-19",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073496449",
+   "title": "Cooking - Faith (B)",
+   "date": "2026-11-21",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073536315",
+   "title": "Cleaning - Faith (S)",
+   "date": "2026-11-21",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4342192866",
+   "title": "WC Winter Retreat Prep",
+   "date": "2026-11-21",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362939",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2026-11-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901432",
+   "title": "Sunday Service (E.Jonas)",
+   "date": "2026-11-22",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106328291",
+   "title": "Dish: B.Cody",
+   "date": "2026-11-22",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "who": "B.Cody",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106572392",
+   "title": "WC Winter Retreat Prep",
+   "date": "2026-11-22",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4359038159",
+   "title": "S.Sue YA Staff Visitation",
+   "date": "2026-11-22",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736982",
+   "title": "Wed Sermon",
+   "date": "2026-11-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348142",
+   "title": "YA Staff Meeting",
+   "date": "2026-11-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031325167",
+   "title": "Thanksgiving Day",
+   "date": "2026-11-26",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031325150",
+   "title": "❄️WC WINTER RETREAT (KOR-P Jeong-kuk Lee)",
+   "date": "2026-11-27",
+   "endDate": "2026-11-29",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736983",
+   "title": "Wed Sermon",
+   "date": "2026-12-02",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030737080",
+   "title": "Bible Study",
+   "date": "2026-12-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073489974",
+   "title": "Cooking - Faith (S)",
+   "date": "2026-12-05",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073521398",
+   "title": "Cleaning - Faith (B)",
+   "date": "2026-12-05",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365479",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2026-12-05",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082716",
+   "title": "Fellowship by Language",
+   "date": "2026-12-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901434",
+   "title": "Sunday Service (P.Ezra)",
+   "date": "2026-12-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736984",
+   "title": "Wed Sermon",
+   "date": "2026-12-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348143",
+   "title": "YA Staff Meeting",
+   "date": "2026-12-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030737081",
+   "title": "Bible Study",
+   "date": "2026-12-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621951275",
+   "title": "Cooking - Love (S)",
+   "date": "2026-12-12",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963554",
+   "title": "Cleaning - Love (B)",
+   "date": "2026-12-12",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362940",
+   "title": "YA+EM Fellowship (P.Ezra)",
+   "date": "2026-12-12",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4525460118",
+   "title": "Staff Meeting",
+   "date": "2026-12-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901435",
+   "title": "Sunday Service (P.Jacob)",
+   "date": "2026-12-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031316611",
+   "title": "Spa (B.Noah)/Eng (B.Alex Cho) Group Bible Seminar",
+   "date": "2026-12-14",
+   "endDate": "2026-12-17",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Bible Seminar",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736985",
+   "title": "Wed Sermon",
+   "date": "2026-12-16",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030737082",
+   "title": "Bible Study",
+   "date": "2026-12-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4187716145",
+   "title": "🏕️YA CAMP (w corona)",
+   "date": "2026-12-18",
+   "endDate": "2026-12-19",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031323573",
+   "title": "All Together Fellowship",
+   "date": "2026-12-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901436",
+   "title": "Sunday Service (P.Jonas)",
+   "date": "2026-12-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736986",
+   "title": "Wed Sermon",
+   "date": "2026-12-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348144",
+   "title": "YA Staff Meeting",
+   "date": "2026-12-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030737083",
+   "title": "Bible Study",
+   "date": "2026-12-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031321552",
+   "title": "MERRY CHRISTMAS!",
+   "date": "2026-12-25",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073480243",
+   "title": "Cooking - Love (B)",
+   "date": "2026-12-26",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073504850",
+   "title": "Cleaning - Love (S)",
+   "date": "2026-12-26",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362941",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2026-12-26",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031323310",
+   "title": "Cell Group Fellowship",
+   "date": "2026-12-27",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901437",
+   "title": "Sunday Service (P.Ezra)",
+   "date": "2026-12-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030736987",
+   "title": "Wed Sermon",
+   "date": "2026-12-30",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030737084",
+   "title": "Bible Study",
+   "date": "2026-12-31",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073496450",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-01-02",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073536316",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-01-02",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365481",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-01-02",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082717",
+   "title": "Fellowship by Language",
+   "date": "2027-01-03",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901438",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-01-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905807",
+   "title": "Wed Sermon",
+   "date": "2027-01-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348145",
+   "title": "YA Staff Meeting",
+   "date": "2027-01-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487008",
+   "title": "Bible Study",
+   "date": "2027-01-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073489976",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-01-09",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073521399",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-01-09",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362942",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-01-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911310",
+   "title": "Staff Meeting",
+   "date": "2027-01-10",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901439",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-01-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905803",
+   "title": "GRAND BIBLE SEMINAR (KR - P.Pedro / SPA - E.Jonas / ENG - E.Shin",
+   "date": "2027-01-11",
+   "endDate": "2027-01-15",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Bible Seminar",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921221",
+   "title": "All Together Fellowship",
+   "date": "2027-01-17",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901440",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-01-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905809",
+   "title": "Wed Sermon",
+   "date": "2027-01-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348146",
+   "title": "YA Staff Meeting",
+   "date": "2027-01-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487010",
+   "title": "Bible Study",
+   "date": "2027-01-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2073481387",
+   "title": "Cooking - Love (S)",
+   "date": "2027-01-23",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963555",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-01-23",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365482",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-01-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921435",
+   "title": "Cell Group Fellowship",
+   "date": "2027-01-24",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901441",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-01-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905810",
+   "title": "Wed Sermon",
+   "date": "2027-01-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487011",
+   "title": "Bible Study",
+   "date": "2027-01-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941005",
+   "title": "Cooking - Love (B)",
+   "date": "2027-01-30",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942001",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-01-30",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362943",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-01-30",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901442",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-01-31",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905811",
+   "title": "Wed Sermon",
+   "date": "2027-02-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348147",
+   "title": "YA Staff Meeting",
+   "date": "2027-02-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487012",
+   "title": "Bible Study",
+   "date": "2027-02-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938007",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-02-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938462",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-02-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365483",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-02-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082718",
+   "title": "Fellowship by Language",
+   "date": "2027-02-07",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901443",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-02-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905812",
+   "title": "Wed Sermon",
+   "date": "2027-02-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4622010223",
+   "title": "WC Staff Retreat",
+   "date": "2027-02-11",
+   "endDate": "2027-02-13",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487013",
+   "title": "Bible Study",
+   "date": "2027-02-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994338",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-02-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994504",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-02-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362944",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-02-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911311",
+   "title": "Staff Meeting",
+   "date": "2027-02-14",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901444",
+   "title": "Sunday Service (P.Hong)",
+   "date": "2027-02-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905813",
+   "title": "Wed Sermon",
+   "date": "2027-02-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348148",
+   "title": "YA Staff Meeting",
+   "date": "2027-02-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487014",
+   "title": "Bible Study",
+   "date": "2027-02-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621951276",
+   "title": "Cooking - Love (S)",
+   "date": "2027-02-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963556",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-02-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365484",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-02-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921222",
+   "title": "All Together Fellowship",
+   "date": "2027-02-21",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901445",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-02-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905814",
+   "title": "Wed Sermon",
+   "date": "2027-02-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487015",
+   "title": "Bible Study",
+   "date": "2027-02-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4622014629",
+   "title": "USYA Staff Retreat",
+   "date": "2027-02-26",
+   "endDate": "2027-02-28",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941008",
+   "title": "Cooking - Love (B)",
+   "date": "2027-02-27",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942002",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-02-27",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362945",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-02-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921436",
+   "title": "Cell Group Fellowship",
+   "date": "2027-02-28",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901446",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-02-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905815",
+   "title": "Wed Sermon",
+   "date": "2027-03-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348149",
+   "title": "YA Staff Meeting",
+   "date": "2027-03-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487016",
+   "title": "Bible Study",
+   "date": "2027-03-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938008",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-03-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938463",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-03-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365485",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-03-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082719",
+   "title": "Fellowship by Language",
+   "date": "2027-03-07",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901447",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-03-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905816",
+   "title": "Wed Sermon",
+   "date": "2027-03-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487017",
+   "title": "Bible Study",
+   "date": "2027-03-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994340",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-03-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994505",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-03-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362946",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-03-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911312",
+   "title": "Staff Meeting",
+   "date": "2027-03-14",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901448",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-03-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905817",
+   "title": "Wed Sermon",
+   "date": "2027-03-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348150",
+   "title": "YA Staff Meeting",
+   "date": "2027-03-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487018",
+   "title": "Bible Study",
+   "date": "2027-03-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954236",
+   "title": "Cooking - Love (S)",
+   "date": "2027-03-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963557",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-03-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365486",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-03-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921223",
+   "title": "All Together Fellowship",
+   "date": "2027-03-21",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901449",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-03-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905818",
+   "title": "Wed Sermon",
+   "date": "2027-03-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487019",
+   "title": "Bible Study",
+   "date": "2027-03-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941010",
+   "title": "Cooking - Love (B)",
+   "date": "2027-03-27",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942003",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-03-27",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362947",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-03-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921437",
+   "title": "Cell Group Fellowship",
+   "date": "2027-03-28",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901450",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-03-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905819",
+   "title": "Wed Sermon",
+   "date": "2027-03-31",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348151",
+   "title": "YA Staff Meeting",
+   "date": "2027-03-31",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487020",
+   "title": "Bible Study",
+   "date": "2027-04-01",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938009",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-04-03",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938464",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-04-03",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365487",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-04-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082720",
+   "title": "Fellowship by Language",
+   "date": "2027-04-04",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901451",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-04-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905820",
+   "title": "Wed Sermon",
+   "date": "2027-04-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487021",
+   "title": "Bible Study",
+   "date": "2027-04-08",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994342",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-04-10",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994506",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-04-10",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362948",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-04-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911313",
+   "title": "Staff Meeting",
+   "date": "2027-04-11",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901452",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-04-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905821",
+   "title": "Wed Sermon",
+   "date": "2027-04-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348152",
+   "title": "YA Staff Meeting",
+   "date": "2027-04-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487022",
+   "title": "Bible Study",
+   "date": "2027-04-15",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954237",
+   "title": "Cooking - Love (S)",
+   "date": "2027-04-17",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963558",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-04-17",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365488",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-04-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921224",
+   "title": "All Together Fellowship",
+   "date": "2027-04-18",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901453",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-04-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905822",
+   "title": "Wed Sermon",
+   "date": "2027-04-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487023",
+   "title": "Bible Study",
+   "date": "2027-04-22",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941013",
+   "title": "Cooking - Love (B)",
+   "date": "2027-04-24",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942004",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-04-24",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362949",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-04-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921438",
+   "title": "Cell Group Fellowship",
+   "date": "2027-04-25",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901454",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-04-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905823",
+   "title": "Wed Sermon",
+   "date": "2027-04-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348153",
+   "title": "YA Staff Meeting",
+   "date": "2027-04-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487024",
+   "title": "Bible Study",
+   "date": "2027-04-29",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938010",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-05-01",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938465",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-05-01",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365489",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-05-01",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901455",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-05-02",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905824",
+   "title": "Wed Sermon",
+   "date": "2027-05-05",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487025",
+   "title": "Bible Study",
+   "date": "2027-05-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994345",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-05-08",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994507",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-05-08",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362950",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-05-08",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082721",
+   "title": "Fellowship by Language",
+   "date": "2027-05-09",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911314",
+   "title": "Staff Meeting",
+   "date": "2027-05-09",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901456",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-05-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905825",
+   "title": "Wed Sermon",
+   "date": "2027-05-12",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348154",
+   "title": "YA Staff Meeting",
+   "date": "2027-05-12",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487026",
+   "title": "Bible Study",
+   "date": "2027-05-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954238",
+   "title": "Cooking - Love (S)",
+   "date": "2027-05-15",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963559",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-05-15",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365490",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-05-15",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921225",
+   "title": "All Together Fellowship",
+   "date": "2027-05-16",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901457",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-05-16",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905826",
+   "title": "Wed Sermon",
+   "date": "2027-05-19",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487027",
+   "title": "Bible Study",
+   "date": "2027-05-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941016",
+   "title": "Cooking - Love (B)",
+   "date": "2027-05-22",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942005",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-05-22",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362951",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-05-22",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921439",
+   "title": "Cell Group Fellowship",
+   "date": "2027-05-23",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901458",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-05-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905827",
+   "title": "Wed Sermon",
+   "date": "2027-05-26",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348155",
+   "title": "YA Staff Meeting",
+   "date": "2027-05-26",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487028",
+   "title": "Bible Study",
+   "date": "2027-05-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938011",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-05-29",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938466",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-05-29",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365491",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-05-29",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901459",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-05-30",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905828",
+   "title": "Wed Sermon",
+   "date": "2027-06-02",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487029",
+   "title": "Bible Study",
+   "date": "2027-06-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994347",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-06-05",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994508",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-06-05",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362952",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-06-05",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082722",
+   "title": "Fellowship by Language",
+   "date": "2027-06-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911315",
+   "title": "Staff Meeting",
+   "date": "2027-06-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901460",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-06-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905829",
+   "title": "Wed Sermon",
+   "date": "2027-06-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348156",
+   "title": "YA Staff Meeting",
+   "date": "2027-06-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487030",
+   "title": "Bible Study",
+   "date": "2027-06-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954239",
+   "title": "Cooking - Love (S)",
+   "date": "2027-06-12",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963560",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-06-12",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365492",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-06-12",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921226",
+   "title": "All Together Fellowship",
+   "date": "2027-06-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901461",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-06-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905830",
+   "title": "Wed Sermon",
+   "date": "2027-06-16",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487031",
+   "title": "Bible Study",
+   "date": "2027-06-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941019",
+   "title": "Cooking - Love (B)",
+   "date": "2027-06-19",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942006",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-06-19",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362953",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-06-19",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921440",
+   "title": "Cell Group Fellowship",
+   "date": "2027-06-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901462",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-06-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905831",
+   "title": "Wed Sermon",
+   "date": "2027-06-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348157",
+   "title": "YA Staff Meeting",
+   "date": "2027-06-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487032",
+   "title": "Bible Study",
+   "date": "2027-06-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938012",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-06-26",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938467",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-06-26",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365493",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-06-26",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901463",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-06-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905832",
+   "title": "Wed Sermon",
+   "date": "2027-06-30",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487033",
+   "title": "Bible Study",
+   "date": "2027-07-01",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994350",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-07-03",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994509",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-07-03",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362954",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-07-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082723",
+   "title": "Fellowship by Language",
+   "date": "2027-07-04",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911316",
+   "title": "Staff Meeting",
+   "date": "2027-07-04",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901464",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-07-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905833",
+   "title": "Wed Sermon",
+   "date": "2027-07-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348158",
+   "title": "YA Staff Meeting",
+   "date": "2027-07-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487034",
+   "title": "Bible Study",
+   "date": "2027-07-08",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954240",
+   "title": "Cooking - Love (S)",
+   "date": "2027-07-10",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963561",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-07-10",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365494",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-07-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921227",
+   "title": "All Together Fellowship",
+   "date": "2027-07-11",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901465",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-07-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905834",
+   "title": "Wed Sermon",
+   "date": "2027-07-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487035",
+   "title": "Bible Study",
+   "date": "2027-07-15",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941022",
+   "title": "Cooking - Love (B)",
+   "date": "2027-07-17",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942007",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-07-17",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362955",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-07-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921441",
+   "title": "Cell Group Fellowship",
+   "date": "2027-07-18",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901466",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-07-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905835",
+   "title": "Wed Sermon",
+   "date": "2027-07-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348159",
+   "title": "YA Staff Meeting",
+   "date": "2027-07-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487036",
+   "title": "Bible Study",
+   "date": "2027-07-22",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938013",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-07-24",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938468",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-07-24",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365495",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-07-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901467",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-07-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905836",
+   "title": "Wed Sermon",
+   "date": "2027-07-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487037",
+   "title": "Bible Study",
+   "date": "2027-07-29",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994352",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-07-31",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994510",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-07-31",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362956",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-07-31",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911317",
+   "title": "Staff Meeting",
+   "date": "2027-08-01",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901468",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-08-01",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905837",
+   "title": "Wed Sermon",
+   "date": "2027-08-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348160",
+   "title": "YA Staff Meeting",
+   "date": "2027-08-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487038",
+   "title": "Bible Study",
+   "date": "2027-08-05",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954241",
+   "title": "Cooking - Love (S)",
+   "date": "2027-08-07",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963562",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-08-07",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365496",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-08-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082724",
+   "title": "Fellowship by Language",
+   "date": "2027-08-08",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921228",
+   "title": "All Together Fellowship",
+   "date": "2027-08-08",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901469",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-08-08",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905838",
+   "title": "Wed Sermon",
+   "date": "2027-08-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487039",
+   "title": "Bible Study",
+   "date": "2027-08-12",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941024",
+   "title": "Cooking - Love (B)",
+   "date": "2027-08-14",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942008",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-08-14",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362957",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-08-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921442",
+   "title": "Cell Group Fellowship",
+   "date": "2027-08-15",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901470",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-08-15",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905839",
+   "title": "Wed Sermon",
+   "date": "2027-08-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348161",
+   "title": "YA Staff Meeting",
+   "date": "2027-08-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487040",
+   "title": "Bible Study",
+   "date": "2027-08-19",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938014",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-08-21",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938469",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-08-21",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365497",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-08-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901471",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-08-22",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905840",
+   "title": "Wed Sermon",
+   "date": "2027-08-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487041",
+   "title": "Bible Study",
+   "date": "2027-08-26",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994355",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-08-28",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994511",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-08-28",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362958",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-08-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911318",
+   "title": "Staff Meeting",
+   "date": "2027-08-29",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901472",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-08-29",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905841",
+   "title": "Wed Sermon",
+   "date": "2027-09-01",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348162",
+   "title": "YA Staff Meeting",
+   "date": "2027-09-01",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487042",
+   "title": "Bible Study",
+   "date": "2027-09-02",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954242",
+   "title": "Cooking - Love (S)",
+   "date": "2027-09-04",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963563",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-09-04",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365498",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-09-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082725",
+   "title": "Fellowship by Language",
+   "date": "2027-09-05",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921229",
+   "title": "All Together Fellowship",
+   "date": "2027-09-05",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901473",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-09-05",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905842",
+   "title": "Wed Sermon",
+   "date": "2027-09-08",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487043",
+   "title": "Bible Study",
+   "date": "2027-09-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941027",
+   "title": "Cooking - Love (B)",
+   "date": "2027-09-11",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942009",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-09-11",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362959",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-09-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921443",
+   "title": "Cell Group Fellowship",
+   "date": "2027-09-12",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901474",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-09-12",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905843",
+   "title": "Wed Sermon",
+   "date": "2027-09-15",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348163",
+   "title": "YA Staff Meeting",
+   "date": "2027-09-15",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487044",
+   "title": "Bible Study",
+   "date": "2027-09-16",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938015",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-09-18",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938470",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-09-18",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365499",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-09-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901475",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-09-19",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905844",
+   "title": "Wed Sermon",
+   "date": "2027-09-22",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487045",
+   "title": "Bible Study",
+   "date": "2027-09-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994357",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-09-25",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994512",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-09-25",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362960",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-09-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911319",
+   "title": "Staff Meeting",
+   "date": "2027-09-26",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901476",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-09-26",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905845",
+   "title": "Wed Sermon",
+   "date": "2027-09-29",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348164",
+   "title": "YA Staff Meeting",
+   "date": "2027-09-29",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487046",
+   "title": "Bible Study",
+   "date": "2027-09-30",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954243",
+   "title": "Cooking - Love (S)",
+   "date": "2027-10-02",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963564",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-10-02",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365500",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-10-02",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921230",
+   "title": "All Together Fellowship",
+   "date": "2027-10-03",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901477",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-10-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905846",
+   "title": "Wed Sermon",
+   "date": "2027-10-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487047",
+   "title": "Bible Study",
+   "date": "2027-10-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941030",
+   "title": "Cooking - Love (B)",
+   "date": "2027-10-09",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942010",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-10-09",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362961",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-10-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082726",
+   "title": "Fellowship by Language",
+   "date": "2027-10-10",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921444",
+   "title": "Cell Group Fellowship",
+   "date": "2027-10-10",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901478",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-10-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905847",
+   "title": "Wed Sermon",
+   "date": "2027-10-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348165",
+   "title": "YA Staff Meeting",
+   "date": "2027-10-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487048",
+   "title": "Bible Study",
+   "date": "2027-10-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938016",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-10-16",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938471",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-10-16",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365501",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-10-16",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901479",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-10-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905848",
+   "title": "Wed Sermon",
+   "date": "2027-10-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487049",
+   "title": "Bible Study",
+   "date": "2027-10-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994360",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-10-23",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994513",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-10-23",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362962",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-10-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911320",
+   "title": "Staff Meeting",
+   "date": "2027-10-24",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901480",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-10-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905849",
+   "title": "Wed Sermon",
+   "date": "2027-10-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348166",
+   "title": "YA Staff Meeting",
+   "date": "2027-10-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487050",
+   "title": "Bible Study",
+   "date": "2027-10-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954244",
+   "title": "Cooking - Love (S)",
+   "date": "2027-10-30",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963565",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-10-30",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365502",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-10-30",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921231",
+   "title": "All Together Fellowship",
+   "date": "2027-10-31",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901481",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-10-31",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905850",
+   "title": "Wed Sermon",
+   "date": "2027-11-03",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487051",
+   "title": "Bible Study",
+   "date": "2027-11-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621941032",
+   "title": "Cooking - Love (B)",
+   "date": "2027-11-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621942011",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-11-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362963",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-11-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2031082727",
+   "title": "Fellowship by Language",
+   "date": "2027-11-07",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921445",
+   "title": "Cell Group Fellowship",
+   "date": "2027-11-07",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901482",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-11-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905851",
+   "title": "Wed Sermon",
+   "date": "2027-11-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348167",
+   "title": "YA Staff Meeting",
+   "date": "2027-11-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487052",
+   "title": "Bible Study",
+   "date": "2027-11-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938017",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-11-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621938472",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-11-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365503",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-11-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901483",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-11-14",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905852",
+   "title": "Wed Sermon",
+   "date": "2027-11-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487053",
+   "title": "Bible Study",
+   "date": "2027-11-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994362",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-11-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621994514",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-11-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106362964",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "date": "2027-11-20",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621911321",
+   "title": "Staff Meeting",
+   "date": "2027-11-21",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901484",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-11-21",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905853",
+   "title": "Wed Sermon",
+   "date": "2027-11-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2888348168",
+   "title": "YA Staff Meeting",
+   "date": "2027-11-24",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4185487054",
+   "title": "Bible Study",
+   "date": "2027-11-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621954245",
+   "title": "Cooking - Love (S)",
+   "date": "2027-11-27",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963566",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-11-27",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4106365504",
+   "title": "YA All Together (E.Jonas)",
+   "date": "2027-11-27",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621921232",
+   "title": "All Together Fellowship",
+   "date": "2027-11-28",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2918901485",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-11-28",
+   "endDate": null,
+   "allDay": false,
+   "start": "11:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621905854",
+   "title": "Wed Sermon",
+   "date": "2027-12-01",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Church",
+   "source": "church"
+  }
+ ]
+}

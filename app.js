@@ -64,6 +64,9 @@ const state = {
   group: localStorageGet("group") || "all",
   dutiesOnly: false,
   events: [],
+  ownEvents: [],
+  churchEvents: [],
+  churchUpdated: null,
   user: null,
   editors: [],
   loaded: false
@@ -361,7 +364,10 @@ function openEvent(ev) {
     ev.location ? el("p", {}, el("b", { text: "Where: " }), ev.location) : null,
     ev.notes ? el("p", { class: "notes", text: ev.notes }) : null,
     ev.seriesId ? el("p", { class: "muted", text: "Part of a repeating series." }) : null,
-    isEditor() ? el("div", { class: "actions" },
+    ev.source === "church" ? el("p", { class: "muted", text: "From the church calendar (calendar.online). Updates automatically every day — change it there, not here." }) : null,
+    isEditor() && ev.source === "church" ? el("div", { class: "actions" },
+      el("button", { class: "btn", onclick: () => openForm({ ...ev, id: undefined, seriesId: undefined, source: undefined, category: undefined }), text: "Copy as my own event" })) : null,
+    isEditor() && ev.source !== "church" ? el("div", { class: "actions" },
       el("button", { class: "btn primary", onclick: () => openForm(ev), text: "Edit" }),
       el("button", { class: "btn", onclick: () => openForm({ ...ev, id: undefined, seriesId: undefined }), text: "Duplicate" }),
       el("button", { class: "btn danger", onclick: () => confirmDelete(ev), text: "Delete" })) : null
@@ -434,6 +440,7 @@ function openForm(ev) {
     if (!data.title) return showErr("Add a title.");
     if (!data.allDay && !data.start) data.allDay = true;
     try {
+      delete data.source;
       if (editing) {
         if (scope.value === "following" && series.length > 1) {
           await store.updateMany(series.map(s => ({ id: s.id, data: { ...data, date: s.date, endDate: s.endDate || null, seriesId: ev.seriesId } })));
@@ -627,6 +634,11 @@ $("#main").addEventListener("touchend", e => { if (tx == null) return; const dx 
     return;
   }
   store.onAuth(u => { state.user = u; render(); });
-  store.subscribe(evs => { state.events = evs; state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render(); },
+  const merge = () => { state.events = [...state.churchEvents, ...state.ownEvents]; };
+  if (!DEMO) fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return;
+    state.churchEvents = j.events || []; state.churchUpdated = j.updated; merge(); render();
+  }).catch(() => {});
+  store.subscribe(evs => { state.ownEvents = evs; merge(); state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render(); },
     e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
 })();
