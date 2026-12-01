@@ -1,0 +1,632 @@
+// LACC YA Calendar — shared calendar for YA, Faith and Love.
+// Everyone can view. Signed-in editors (owner + emails in config/editors) can change events.
+
+const OWNER = "noah72496@gmail.com";
+const firebaseConfig = {
+  apiKey: "AIzaSyAXdWH9ZLdZOnlZHGbVn3HZ3syfKtUrtBc",
+  authDomain: "lacc-ya-calendar.firebaseapp.com",
+  projectId: "lacc-ya-calendar",
+  storageBucket: "lacc-ya-calendar.firebasestorage.app",
+  messagingSenderId: "623512315344",
+  appId: "1:623512315344:web:218d0f963147c4608445d5"
+};
+const DEMO = new URLSearchParams(location.search).has("demo");
+const GROUPS = ["YA", "Faith", "Love"];
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+// ---------- date helpers (all local, dates stored as "YYYY-MM-DD") ----------
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const addMonths = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth() + n, 1); const last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(d.getDate(), last)); return x; };
+const startOfWeek = d => addDays(d, -d.getDay());
+const todayStr = () => ymd(new Date());
+function fmtTime(t, compact) {
+  if (!t) return "";
+  let [h, m] = t.split(":").map(Number);
+  const ap = h >= 12 ? (compact ? "p" : " PM") : (compact ? "a" : " AM");
+  h = h % 12 || 12;
+  return compact ? `${h}${m ? ":" + pad(m) : ""}${ap}` : `${h}:${pad(m)}${ap}`;
+}
+function fmtDateLong(s) {
+  const d = parse(s);
+  return `${DOW[d.getDay()]}, ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}, ${d.getFullYear()}`;
+}
+function whenText(ev) {
+  let t = fmtDateLong(ev.date);
+  if (ev.endDate && ev.endDate !== ev.date) t += ` – ${fmtDateLong(ev.endDate)}`;
+  if (!ev.allDay && ev.start) t += ` · ${fmtTime(ev.start)}${ev.end ? " – " + fmtTime(ev.end) : ""}`;
+  else t += " · All day";
+  return t;
+}
+
+// ---------- tiny DOM helper (text only, never HTML from data) ----------
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "text") n.textContent = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const $ = s => document.querySelector(s);
+
+// ---------- state ----------
+const state = {
+  view: localStorageGet("view") || "month",
+  cursor: new Date(),
+  group: localStorageGet("group") || "all",
+  dutiesOnly: false,
+  events: [],
+  user: null,
+  editors: [],
+  loaded: false
+};
+function localStorageGet(k) { try { return localStorage.getItem("yacal." + k); } catch { return null; } }
+function localStorageSet(k, v) { try { localStorage.setItem("yacal." + k, v); } catch {} }
+const isOwner = () => !!state.user && state.user.email?.toLowerCase() === OWNER;
+const isEditor = () => isOwner() || (!!state.user && state.editors.includes(state.user.email?.toLowerCase()));
+
+// ---------- event logic ----------
+function colorOf(ev) {
+  const g = ev.groups || [];
+  if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return "ya";
+  return g.includes("Faith") ? "faith" : "love";
+}
+function groupLabel(ev) {
+  const g = ev.groups || [];
+  if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return "YA";
+  return g.join(" · ");
+}
+function visible(ev) {
+  if (state.dutiesOnly && ev.kind !== "duty") return false;
+  if (state.group === "all") return true;
+  const g = ev.groups || [];
+  return !g.length || g.includes("YA") || g.includes(state.group);
+}
+function eventsOn(day) {
+  return state.events
+    .filter(ev => visible(ev) && ev.date <= day && (ev.endDate || ev.date) >= day)
+    .sort((a, b) => (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || (a.start || "").localeCompare(b.start || "") || a.title.localeCompare(b.title));
+}
+
+// ---------- stores ----------
+function clean(o) { const r = {}; for (const [k, v] of Object.entries(o)) if (v !== undefined && k !== "id") r[k] = v; return r; }
+
+async function firebaseStore() {
+  const fb = await import("./vendor/firebase.js");
+  const app = fb.initializeApp(firebaseConfig);
+  const auth = fb.getAuth(app);
+  const db = fb.getFirestore(app);
+  const evCol = fb.collection(db, "events");
+  const stamp = () => ({ updatedAt: fb.serverTimestamp(), updatedBy: auth.currentUser?.email || null });
+  let unsubEditors = null;
+  fb.getRedirectResult(auth).catch(() => {});
+  return {
+    subscribe(cb, onErr) {
+      const since = ymd(addDays(new Date(), -400));
+      return fb.onSnapshot(fb.query(evCol, fb.where("date", ">=", since)),
+        snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() }))), onErr);
+    },
+    onAuth(cb) {
+      fb.onAuthStateChanged(auth, u => {
+        if (unsubEditors) { unsubEditors(); unsubEditors = null; }
+        state.editors = [];
+        if (u) unsubEditors = fb.onSnapshot(fb.doc(db, "config", "editors"),
+          s => { state.editors = (s.data()?.emails || []).map(e => e.toLowerCase()); cb(u); },
+          () => cb(u));
+        cb(u);
+      });
+    },
+    async signIn() {
+      const p = new fb.GoogleAuthProvider();
+      p.setCustomParameters({ prompt: "select_account" });
+      try { await fb.signInWithPopup(auth, p); }
+      catch (e) {
+        if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/cancelled-popup-request"].includes(e.code)) await fb.signInWithRedirect(auth, p);
+        else if (e.code !== "auth/popup-closed-by-user") throw e;
+      }
+    },
+    signOut: () => fb.signOut(auth),
+    add: ev => fb.addDoc(evCol, { ...clean(ev), ...stamp() }),
+    async addMany(list) {
+      for (let i = 0; i < list.length; i += 400) {
+        const b = fb.writeBatch(db);
+        list.slice(i, i + 400).forEach(ev => b.set(fb.doc(evCol), { ...clean(ev), ...stamp() }));
+        await b.commit();
+      }
+    },
+    async updateMany(pairs) { // [{id, data}]
+      for (let i = 0; i < pairs.length; i += 400) {
+        const b = fb.writeBatch(db);
+        pairs.slice(i, i + 400).forEach(p => b.set(fb.doc(evCol, p.id), { ...clean(p.data), ...stamp() }));
+        await b.commit();
+      }
+    },
+    async removeMany(ids) {
+      for (let i = 0; i < ids.length; i += 400) {
+        const b = fb.writeBatch(db);
+        ids.slice(i, i + 400).forEach(id => b.delete(fb.doc(evCol, id)));
+        await b.commit();
+      }
+    },
+    setEditors: emails => fb.setDoc(fb.doc(db, "config", "editors"), { emails, updatedAt: fb.serverTimestamp() })
+  };
+}
+
+function demoStore() {
+  let events = sampleEvents(), listeners = [], authCb = null, n = 1000;
+  const emit = () => listeners.forEach(cb => cb(events.map(e => ({ ...e }))));
+  return {
+    subscribe(cb) { listeners.push(cb); setTimeout(() => cb(events.map(e => ({ ...e }))), 50); },
+    onAuth(cb) { authCb = cb; cb(null); },
+    async signIn() { state.editors = ["editor@example.com"]; authCb({ email: OWNER, displayName: "Noah (demo)" }); },
+    async signOut() { authCb(null); },
+    async add(ev) { events.push({ ...clean(ev), id: "d" + n++ }); emit(); },
+    async addMany(list) { list.forEach(ev => events.push({ ...clean(ev), id: "d" + n++ })); emit(); },
+    async updateMany(pairs) { pairs.forEach(p => { const i = events.findIndex(e => e.id === p.id); if (i >= 0) events[i] = { ...clean(p.data), id: p.id }; }); emit(); },
+    async removeMany(ids) { events = events.filter(e => !ids.includes(e.id)); emit(); },
+    async setEditors(emails) { state.editors = emails; authCb({ email: OWNER, displayName: "Noah (demo)" }); }
+  };
+}
+function sampleEvents() {
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  const out = [];
+  const d = (mm, dd) => ymd(new Date(y, m + mm, dd));
+  for (let mm = -1; mm <= 2; mm++) {
+    const first = new Date(y, m + mm, 1), days = new Date(y, m + mm + 1, 0).getDate();
+    let satIdx = 0;
+    for (let dd = 1; dd <= days; dd++) {
+      const day = new Date(first.getFullYear(), first.getMonth(), dd), dow = day.getDay(), s = ymd(day);
+      if (dow === 0) out.push({ title: "Sunday Service", date: s, allDay: false, start: "11:00", end: "12:30", groups: ["YA"], kind: "event", location: "Main sanctuary" });
+      if (dow === 3) out.push({ title: "YA Bible Study", date: s, allDay: false, start: "19:30", end: "21:00", groups: ["YA"], kind: "event" });
+      if (dow === 6) {
+        out.push({ title: "Saturday Fellowship", date: s, allDay: false, start: "17:00", end: "20:00", groups: ["YA"], kind: "event", notes: "Dinner at 5, fellowship after." });
+        out.push({ title: satIdx % 2 ? "Cooking – Love (S)" : "Cooking – Faith (B)", date: s, allDay: true, groups: [satIdx % 2 ? "Love" : "Faith"], kind: "duty", who: satIdx % 2 ? "S.Grace, S.Hannah" : "B.Noah, B.Daniel" });
+        out.push({ title: satIdx % 2 ? "Cleaning – Faith (S)" : "Cleaning – Love (B)", date: s, allDay: true, groups: [satIdx % 2 ? "Faith" : "Love"], kind: "duty", who: satIdx % 2 ? "S.Christiana, S.Ruth" : "B.Samuel, B.Joel" });
+        satIdx++;
+      }
+      if (dow === 5 && dd <= 7) out.push({ title: "Faith group prayer meeting", date: s, allDay: false, start: "20:00", end: "21:00", groups: ["Faith"], kind: "event" });
+      if (dow === 2 && dd > 7 && dd <= 14) out.push({ title: "Love group outing", date: s, allDay: false, start: "19:00", groups: ["Love"], kind: "event", location: "TBD" });
+    }
+  }
+  out.push({ title: "YA Staff meeting", date: d(0, 12), allDay: false, start: "14:00", end: "15:30", groups: ["YA"], kind: "event" });
+  out.push({ title: "Christmas Service", date: ymd(new Date(y, 11, 25)), allDay: false, start: "10:00", end: "12:00", groups: ["YA"], kind: "event" });
+  out.push({ title: "Winter retreat", date: d(1, 9), endDate: d(1, 11), allDay: true, groups: ["YA"], kind: "event", location: "Camp" });
+  return out.map((e, i) => ({ ...e, id: "s" + i }));
+}
+
+let store;
+
+// ---------- rendering ----------
+const mobile = () => matchMedia("(max-width: 640px)").matches;
+
+function render() {
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+  document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("on", b.dataset.group === state.group));
+  $("#dutyToggle").classList.toggle("on", state.dutiesOnly);
+  $("#dutyToggle").setAttribute("aria-pressed", String(state.dutiesOnly));
+  $("#fab").hidden = !isEditor();
+  renderAuth();
+  const main = $("#main");
+  main.replaceChildren();
+  const c = state.cursor;
+  if (state.view === "month") {
+    $("#period").textContent = `${MONTHS[c.getMonth()]} ${c.getFullYear()}`;
+    main.append(monthGrid(c, false));
+  } else if (state.view === "week") {
+    const s = startOfWeek(c), e = addDays(s, 6);
+    $("#period").textContent = s.getMonth() === e.getMonth()
+      ? `${MONTHS[s.getMonth()].slice(0, 3)} ${s.getDate()} – ${e.getDate()}, ${e.getFullYear()}`
+      : `${MONTHS[s.getMonth()].slice(0, 3)} ${s.getDate()} – ${MONTHS[e.getMonth()].slice(0, 3)} ${e.getDate()}, ${e.getFullYear()}`;
+    main.append(weekView(s));
+  } else {
+    $("#period").textContent = `${MONTHS[c.getMonth()]} ${c.getFullYear()}`;
+    main.append(listView(c));
+  }
+}
+
+function chip(ev, compact) {
+  const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
+  return el("button", {
+    class: `ev ${colorOf(ev)} ${ev.kind === "duty" ? "is-duty" : ""}`,
+    title: `${ev.title}${ev.who ? " — " + ev.who : ""}`,
+    onclick: e => { e.stopPropagation(); openEvent(ev); }
+  }, time ? el("span", { class: "t", text: time }) : null, el("span", { class: "n", text: ev.title }),
+     !compact && ev.who ? el("span", { class: "who", text: " · " + ev.who }) : null);
+}
+
+function monthGrid(c, forPrint) {
+  const first = new Date(c.getFullYear(), c.getMonth(), 1);
+  const start = startOfWeek(first);
+  const last = new Date(c.getFullYear(), c.getMonth() + 1, 0);
+  const weeks = Math.ceil((first.getDay() + last.getDate()) / 7);
+  const grid = el("div", { class: "month" + (forPrint ? " print" : "") });
+  if (forPrint) grid.style.setProperty("--ph", (6.7 / weeks).toFixed(2) + "in");
+  DOW.forEach(d => grid.append(el("div", { class: "dow", text: d })));
+  const t = todayStr(), max = forPrint ? 99 : (mobile() ? 3 : 4);
+  for (let i = 0; i < weeks * 7; i++) {
+    const day = addDays(start, i), s = ymd(day);
+    const out = day.getMonth() !== c.getMonth();
+    const evs = eventsOn(s);
+    const cell = el("div", {
+      class: `cell${out ? " out" : ""}${s === t && !forPrint ? " today" : ""}`,
+      onclick: forPrint ? null : () => openDay(s),
+      role: forPrint ? null : "button", tabindex: forPrint ? null : "0",
+      "aria-label": `${fmtDateLong(s)}, ${evs.length} item${evs.length === 1 ? "" : "s"}`
+    }, el("div", { class: "num", text: day.getDate() }));
+    if (forPrint) {
+      if (!out) evs.forEach(ev => cell.append(printLine(ev)));
+    } else {
+      evs.slice(0, max).forEach(ev => cell.append(chip(ev, true)));
+      if (evs.length > max) cell.append(el("div", { class: "more", text: `+${evs.length - max} more` }));
+    }
+    grid.append(cell);
+  }
+  return grid;
+}
+
+function printLine(ev) {
+  const tag = { ya: "YA", faith: "F", love: "L" }[colorOf(ev)];
+  const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
+  return el("div", { class: `pl ${ev.kind === "duty" ? "is-duty" : ""}` },
+    el("b", { text: `[${tag}] ` }), time, ev.title, ev.who ? el("span", { class: "who", text: " — " + ev.who }) : null);
+}
+
+function weekView(s) {
+  const wrap = el("div", { class: "week" }), t = todayStr();
+  for (let i = 0; i < 7; i++) {
+    const day = addDays(s, i), ds = ymd(day), evs = eventsOn(ds);
+    const col = el("div", { class: "wday" + (ds === t ? " today" : "") },
+      el("button", { class: "wh", onclick: () => openDay(ds) },
+        el("span", { class: "wd", text: DOW[day.getDay()] }), el("span", { class: "wn", text: day.getDate() })));
+    if (!evs.length) col.append(el("div", { class: "empty", text: "—" }));
+    evs.forEach(ev => col.append(chip(ev, false)));
+    wrap.append(col);
+  }
+  return wrap;
+}
+
+function listView(c) {
+  const wrap = el("div", { class: "list" });
+  const days = new Date(c.getFullYear(), c.getMonth() + 1, 0).getDate();
+  const t = todayStr();
+  let any = false;
+  for (let d = 1; d <= days; d++) {
+    const ds = ymd(new Date(c.getFullYear(), c.getMonth(), d)), evs = eventsOn(ds);
+    if (!evs.length) continue;
+    any = true;
+    const sec = el("section", { class: "lday" + (ds === t ? " today" : "") + (ds < t ? " past" : "") },
+      el("h3", { text: fmtDateLong(ds) + (ds === t ? " · Today" : "") }));
+    evs.forEach(ev => sec.append(el("button", { class: `lrow ${colorOf(ev)} ${ev.kind === "duty" ? "is-duty" : ""}`, onclick: () => openEvent(ev) },
+      el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
+      el("span", { class: "lb" },
+        el("span", { class: "ln", text: ev.title }),
+        el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who, ev.location].filter(Boolean).join(" · ") })))));
+    wrap.append(sec);
+  }
+  if (!any) wrap.append(el("p", { class: "empty big", text: state.loaded ? "Nothing scheduled this month." : "Loading…" }));
+  return wrap;
+}
+
+function renderAuth() {
+  const a = $("#auth");
+  a.replaceChildren();
+  if (!state.user) {
+    a.append(el("button", { class: "btn ghost small", onclick: () => store.signIn().catch(e => toast("Sign-in failed: " + (e.code || e.message))), text: DEMO ? "Editor sign in (demo)" : "Editor sign in" }));
+    return;
+  }
+  if (isEditor()) {
+    a.append(el("button", { class: "btn ghost small", onclick: openBulk, text: "Bulk add" }));
+    if (isOwner()) a.append(el("button", { class: "btn ghost small", onclick: openEditors, text: "Editors" }));
+  } else {
+    a.append(el("span", { class: "viewonly", text: "View only — ask Noah for edit access" }));
+  }
+  a.append(el("button", { class: "btn ghost small", title: state.user.email, onclick: () => store.signOut(), text: "Sign out" }));
+}
+
+// ---------- dialogs ----------
+const dlg = $("#dlg");
+function openDialog(...content) {
+  dlg.replaceChildren(el("button", { class: "x", "aria-label": "Close", onclick: () => dlg.close(), text: "×" }), ...content.flat().filter(Boolean));
+  if (!dlg.open) dlg.showModal();
+}
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+function openDay(ds) {
+  const evs = eventsOn(ds);
+  openDialog(
+    el("h2", { text: fmtDateLong(ds) }),
+    evs.length ? el("div", { class: "daylist" }, evs.map(ev => el("button", { class: `lrow ${colorOf(ev)} ${ev.kind === "duty" ? "is-duty" : ""}`, onclick: () => openEvent(ev) },
+      el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
+      el("span", { class: "lb" }, el("span", { class: "ln", text: ev.title }),
+        el("span", { class: "lm", text: [groupLabel(ev), ev.who].filter(Boolean).join(" · ") })))))
+      : el("p", { class: "empty", text: "Nothing scheduled." }),
+    isEditor() ? el("div", { class: "actions" }, el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" })) : null
+  );
+}
+
+function openEvent(ev) {
+  openDialog(
+    el("div", { class: `tagline ${colorOf(ev)}` }, el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null),
+    el("h2", { text: ev.title }),
+    el("p", { class: "when", text: whenText(ev) }),
+    ev.who ? el("p", {}, el("b", { text: "Who: " }), ev.who) : null,
+    ev.location ? el("p", {}, el("b", { text: "Where: " }), ev.location) : null,
+    ev.notes ? el("p", { class: "notes", text: ev.notes }) : null,
+    ev.seriesId ? el("p", { class: "muted", text: "Part of a repeating series." }) : null,
+    isEditor() ? el("div", { class: "actions" },
+      el("button", { class: "btn primary", onclick: () => openForm(ev), text: "Edit" }),
+      el("button", { class: "btn", onclick: () => openForm({ ...ev, id: undefined, seriesId: undefined }), text: "Duplicate" }),
+      el("button", { class: "btn danger", onclick: () => confirmDelete(ev), text: "Delete" })) : null
+  );
+}
+
+function confirmDelete(ev) {
+  const later = ev.seriesId ? state.events.filter(e => e.seriesId === ev.seriesId && e.date >= ev.date) : [];
+  openDialog(
+    el("h2", { text: "Delete event?" }),
+    el("p", { text: `${ev.title} — ${fmtDateLong(ev.date)}` }),
+    el("div", { class: "actions" },
+      el("button", { class: "btn danger", onclick: () => doDelete([ev.id]), text: "Delete this event" }),
+      later.length > 1 ? el("button", { class: "btn danger", onclick: () => doDelete(later.map(e => e.id)), text: `Delete this and ${later.length - 1} later` }) : null,
+      el("button", { class: "btn", onclick: () => openEvent(ev), text: "Cancel" }))
+  );
+}
+async function doDelete(ids) {
+  try { await store.removeMany(ids); dlg.close(); toast(ids.length > 1 ? `Deleted ${ids.length} events` : "Deleted"); }
+  catch (e) { toast("Couldn't delete: " + (e.code || e.message)); }
+}
+
+function field(label, input, cls) { return el("label", { class: "f " + (cls || "") }, el("span", { text: label }), input); }
+
+function openForm(ev) {
+  const editing = !!ev.id;
+  const f = {
+    title: el("input", { required: true, maxlength: 200, value: ev.title || "", placeholder: "e.g. Saturday Fellowship" }),
+    kind: el("select", {}, el("option", { value: "event", text: "Event" }), el("option", { value: "duty", text: "Duty (cooking, cleaning…)" })),
+    date: el("input", { type: "date", required: true, value: ev.date || todayStr() }),
+    endDate: el("input", { type: "date", value: ev.endDate && ev.endDate !== ev.date ? ev.endDate : "" }),
+    allDay: el("input", { type: "checkbox" }),
+    start: el("input", { type: "time", value: ev.start || "" }),
+    end: el("input", { type: "time", value: ev.end || "" }),
+    who: el("input", { maxlength: 300, value: ev.who || "", placeholder: "e.g. B.Noah, B.Daniel" }),
+    location: el("input", { maxlength: 200, value: ev.location || "" }),
+    notes: el("textarea", { rows: 3, maxlength: 2000 }),
+    repeat: el("select", {}, ["none:Doesn't repeat", "w1:Every week", "w2:Every 2 weeks", "m1:Every month (same date)"].map(o => { const [v, t] = o.split(":"); return el("option", { value: v, text: t }); })),
+    until: el("input", { type: "date", value: ymd(addMonths(parse(ev.date || todayStr()), 3)) })
+  };
+  f.kind.value = ev.kind || "event";
+  f.allDay.checked = ev.allDay ?? !ev.start;
+  f.notes.value = ev.notes || "";
+  const g = new Set(ev.groups && ev.groups.length ? ev.groups : ["YA"]);
+  const gBoxes = GROUPS.map(name => {
+    const b = el("input", { type: "checkbox", value: name });
+    b.checked = g.has(name);
+    return el("label", { class: `gpick ${name.toLowerCase() === "ya" ? "ya" : name.toLowerCase()}` }, b, name === "YA" ? "YA (everyone)" : name);
+  });
+  const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
+  const syncTime = () => { timeRow.hidden = f.allDay.checked; };
+  f.allDay.addEventListener("change", syncTime); syncTime();
+  const untilWrap = field("Repeat until", f.until);
+  const syncRep = () => { untilWrap.hidden = f.repeat.value === "none"; };
+  f.repeat.addEventListener("change", syncRep); syncRep();
+
+  const series = editing && ev.seriesId ? state.events.filter(e => e.seriesId === ev.seriesId && e.date >= ev.date) : [];
+  const scope = el("select", {}, el("option", { value: "one", text: "Only this event" }), el("option", { value: "following", text: `This and ${series.length - 1} later in the series` }));
+
+  const err = el("p", { class: "err", hidden: true });
+  const form = el("form", { class: "evform", onsubmit: async e => {
+    e.preventDefault();
+    const groups = gBoxes.map(l => l.querySelector("input")).filter(b => b.checked).map(b => b.value);
+    const data = {
+      title: f.title.value.trim(), kind: f.kind.value, date: f.date.value,
+      endDate: f.endDate.value && f.endDate.value > f.date.value ? f.endDate.value : null,
+      allDay: f.allDay.checked, start: f.allDay.checked ? null : (f.start.value || null), end: f.allDay.checked ? null : (f.end.value || null),
+      groups: groups.length ? groups : ["YA"], who: f.who.value.trim() || null, location: f.location.value.trim() || null, notes: f.notes.value.trim() || null
+    };
+    if (!data.title) return showErr("Add a title.");
+    if (!data.allDay && !data.start) data.allDay = true;
+    try {
+      if (editing) {
+        if (scope.value === "following" && series.length > 1) {
+          await store.updateMany(series.map(s => ({ id: s.id, data: { ...data, date: s.date, endDate: s.endDate || null, seriesId: ev.seriesId } })));
+          toast(`Updated ${series.length} events`);
+        } else {
+          await store.updateMany([{ id: ev.id, data: { ...data, seriesId: ev.seriesId || null } }]);
+          toast("Saved");
+        }
+      } else if (f.repeat.value !== "none") {
+        const dates = repeatDates(data.date, f.repeat.value, f.until.value);
+        if (dates.length > 200) return showErr("That's over 200 events — pick an earlier 'until' date.");
+        const span = data.endDate ? Math.round((parse(data.endDate) - parse(data.date)) / 864e5) : 0;
+        const seriesId = "s" + Date.now().toString(36);
+        await store.addMany(dates.map(d => ({ ...data, date: d, endDate: span ? ymd(addDays(parse(d), span)) : null, seriesId })));
+        toast(`Added ${dates.length} events`);
+      } else {
+        await store.add(data);
+        toast("Added");
+      }
+      dlg.close();
+    } catch (x) { showErr("Couldn't save: " + (x.code || x.message)); }
+  } },
+    field("Title", f.title, "wide"),
+    el("div", { class: "row" }, field("Type", f.kind), field("Who (for duties)", f.who)),
+    el("div", { class: "f wide" }, el("span", { text: "Group" }), el("div", { class: "gpicks" }, gBoxes)),
+    el("div", { class: "row" }, field("Date", f.date), field("End date (multi-day)", f.endDate)),
+    el("label", { class: "check" }, f.allDay, "All day"),
+    timeRow,
+    field("Location", f.location, "wide"),
+    field("Notes", f.notes, "wide"),
+    !editing ? el("div", { class: "row" }, field("Repeat", f.repeat), untilWrap) : null,
+    series.length > 1 ? field("Apply changes to", scope, "wide") : null,
+    err,
+    el("div", { class: "actions" },
+      el("button", { class: "btn primary", type: "submit", text: editing ? "Save" : "Add event" }),
+      el("button", { class: "btn", type: "button", onclick: () => dlg.close(), text: "Cancel" }))
+  );
+  function showErr(m) { err.textContent = m; err.hidden = false; }
+  openDialog(el("h2", { text: editing ? "Edit event" : "New event" }), form);
+  setTimeout(() => f.title.focus(), 30);
+}
+
+function repeatDates(start, rule, until) {
+  const out = [], end = until || start;
+  let d = parse(start), i = 0;
+  const base = parse(start);
+  while (ymd(d) <= end && out.length < 201) {
+    out.push(ymd(d));
+    i++;
+    d = rule === "w1" ? addDays(base, 7 * i) : rule === "w2" ? addDays(base, 14 * i) : addMonths(base, i);
+  }
+  return out;
+}
+
+// ---------- bulk add ----------
+function parseBulk(text) {
+  const rows = [], bad = [];
+  const yr = state.cursor.getFullYear();
+  text.split("\n").map(l => l.trim()).filter(Boolean).forEach((line, idx) => {
+    const p = line.split("|").map(s => s.trim());
+    const date = parseLooseDate(p[0], yr);
+    if (!date || !p[1]) { bad.push(idx + 1); return; }
+    const groups = (p[2] || "YA").split(/[,/&]| and /i).map(s => s.trim()).map(s => GROUPS.find(G => G.toLowerCase() === s.toLowerCase())).filter(Boolean);
+    const who = p[3] || null;
+    const tm = parseLooseTimes(p[4] || "");
+    rows.push({ title: p[1].slice(0, 200), date, endDate: null, groups: groups.length ? groups : ["YA"], who, kind: who ? "duty" : "event",
+      allDay: !tm.start, start: tm.start, end: tm.end, location: null, notes: null });
+  });
+  return { rows, bad };
+}
+function parseLooseDate(s, yr) {
+  if (!s) return null;
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) return ymd(new Date(+m[1], +m[2] - 1, +m[3]));
+  m = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/);
+  if (m) { let y = m[3] ? +m[3] : yr; if (y < 100) y += 2000; return ymd(new Date(y, +m[1] - 1, +m[2])); }
+  return null;
+}
+function parseLooseTimes(s) {
+  const parts = s.toLowerCase().replace(/\s/g, "").split(/[-–]/).filter(Boolean);
+  const one = (t, fallbackPm) => {
+    const m = t.match(/^(\d{1,2})(?::(\d{2}))?(am|pm|a|p)?$/); if (!m) return null;
+    let h = +m[1]; const ap = m[3] ? m[3][0] : fallbackPm;
+    if (ap === "p" && h < 12) h += 12; if (ap === "a" && h === 12) h = 0;
+    return `${pad(h)}:${m[2] || "00"}`;
+  };
+  const endAp = parts[1]?.match(/(am|pm|a|p)$/)?.[1]?.[0];
+  return { start: parts[0] ? one(parts[0], endAp || null) : null, end: parts[1] ? one(parts[1], null) : null };
+}
+function openBulk() {
+  const ta = el("textarea", { rows: 9, class: "mono", placeholder: "12/5 | Cooking – Faith (B) | Faith | B.Noah, B.Daniel\n12/5 | Saturday Fellowship | YA | | 5pm-8pm\n12/12 | Cleaning – Love (S) | Love | S.Grace, S.Hannah" });
+  const prev = el("p", { class: "muted" });
+  const go = el("button", { class: "btn primary", text: "Add events", disabled: true });
+  const update = () => {
+    const { rows, bad } = parseBulk(ta.value);
+    prev.textContent = (rows.length ? `${rows.length} event${rows.length > 1 ? "s" : ""} ready (${rows.filter(r => r.kind === "duty").length} duties).` : "Paste one event per line.") + (bad.length ? ` Can't read line ${bad.join(", ")}.` : "");
+    go.disabled = !rows.length || bad.length > 0;
+  };
+  ta.addEventListener("input", update);
+  go.addEventListener("click", async () => {
+    const { rows } = parseBulk(ta.value);
+    try { await store.addMany(rows); dlg.close(); toast(`Added ${rows.length} events`); }
+    catch (e) { prev.textContent = "Couldn't add: " + (e.code || e.message); }
+  });
+  openDialog(
+    el("h2", { text: "Bulk add" }),
+    el("p", { class: "muted", text: "One per line:  date | title | group | who | time.  Group is YA, Faith or Love (or Faith, Love). Lines with a 'who' become duties. Leave time blank for all day." }),
+    ta, prev, el("div", { class: "actions" }, go, el("button", { class: "btn", onclick: () => dlg.close(), text: "Cancel" })));
+}
+
+// ---------- editors (owner only) ----------
+function openEditors() {
+  let list = [...state.editors];
+  const box = el("div", { class: "editors" });
+  const input = el("input", { type: "email", placeholder: "name@gmail.com" });
+  const msg = el("p", { class: "muted" });
+  const draw = () => {
+    box.replaceChildren(
+      el("div", { class: "erow owner" }, el("span", { text: OWNER }), el("span", { class: "muted", text: "owner" })),
+      ...list.map(e => el("div", { class: "erow" }, el("span", { text: e }),
+        el("button", { class: "btn small danger", text: "Remove", onclick: () => save(list.filter(x => x !== e)) }))));
+  };
+  async function save(next) {
+    try { await store.setEditors(next); list = next; draw(); msg.textContent = "Saved."; }
+    catch (e) { msg.textContent = "Couldn't save: " + (e.code || e.message); }
+  }
+  const add = el("form", { class: "row addrow", onsubmit: e => {
+    e.preventDefault();
+    const v = input.value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { msg.textContent = "Enter a valid email."; return; }
+    if (v === OWNER || list.includes(v)) { msg.textContent = "Already an editor."; return; }
+    input.value = ""; save([...list, v]);
+  } }, input, el("button", { class: "btn primary", type: "submit", text: "Add" }));
+  draw();
+  openDialog(el("h2", { text: "Editors" }),
+    el("p", { class: "muted", text: "Editors sign in with this Google account to add and change events. Everyone else can view." }),
+    box, add, msg);
+}
+
+// ---------- misc ----------
+let toastT;
+function toast(m) {
+  let t = $(".toast"); if (!t) { t = el("div", { class: "toast" }); document.body.append(t); }
+  t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600);
+}
+function setStatus(m) { const s = $("#status"); s.textContent = m || ""; s.hidden = !m; }
+
+function printMonth() {
+  const c = state.cursor;
+  const label = state.group === "all" ? "All groups" : state.group + " + YA";
+  $("#printArea").replaceChildren(
+    el("div", { class: "phead" }, el("h1", { text: `YA Calendar — ${MONTHS[c.getMonth()]} ${c.getFullYear()}` }),
+      el("span", { text: `${label}${state.dutiesOnly ? " · duties only" : ""} · [YA] everyone  [F] Faith  [L] Love · italic = duty` })),
+    monthGrid(c, true));
+  window.print();
+}
+
+function shift(n) {
+  const c = state.cursor;
+  state.cursor = state.view === "week" ? addDays(c, 7 * n) : new Date(c.getFullYear(), c.getMonth() + n, 1);
+  render();
+}
+
+// ---------- wire up ----------
+$("#prev").onclick = () => shift(-1);
+$("#next").onclick = () => shift(1);
+$("#today").onclick = () => { state.cursor = new Date(); render(); };
+$("#fab").onclick = () => openForm({ date: state.view === "month" && state.cursor.getMonth() !== new Date().getMonth() ? ymd(new Date(state.cursor.getFullYear(), state.cursor.getMonth(), 1)) : todayStr() });
+$("#printBtn").onclick = printMonth;
+$("#dutyToggle").onclick = () => { state.dutiesOnly = !state.dutiesOnly; render(); };
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { state.view = b.dataset.view; localStorageSet("view", state.view); render(); });
+document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
+document.addEventListener("keydown", e => {
+  if (dlg.open || /input|textarea|select/i.test(e.target.tagName)) return;
+  if (e.key === "ArrowLeft") shift(-1); else if (e.key === "ArrowRight") shift(1); else if (e.key === "t") { state.cursor = new Date(); render(); }
+});
+let lastMobile = mobile();
+addEventListener("resize", () => { if (mobile() !== lastMobile) { lastMobile = mobile(); render(); } });
+// swipe between periods on phones
+let tx = null;
+$("#main").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+$("#main").addEventListener("touchend", e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) shift(dx < 0 ? 1 : -1); tx = null; });
+
+(async function start() {
+  render();
+  try {
+    store = DEMO ? demoStore() : await firebaseStore();
+    if (DEMO) setStatus("Demo mode — sample events, nothing is saved.");
+  } catch (e) {
+    setStatus("Couldn't connect to the calendar. Check your connection and reload.");
+    return;
+  }
+  store.onAuth(u => { state.user = u; render(); });
+  store.subscribe(evs => { state.events = evs; state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render(); },
+    e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
+})();

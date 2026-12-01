@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LACC YA Calendar</title>
+<meta name="theme-color" content="#1f2a44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YA Calendar">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a44'/%3E%3Crect x='12' y='18' width='40' height='34' rx='5' fill='%23fff'/%3E%3Crect x='12' y='18' width='40' height='9' rx='4' fill='%235b6ee1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>YA Calendar</h1>
+    <span class="sub">LA Central Church · YA · Faith · Love</span>
+  </div>
+  <div class="auth" id="auth"></div>
+</header>
+
+<nav class="toolbar">
+  <div class="nav-btns">
+    <button id="prev" class="icon-btn" aria-label="Previous">‹</button>
+    <button id="today" class="btn">Today</button>
+    <button id="next" class="icon-btn" aria-label="Next">›</button>
+    <h2 id="period"></h2>
+  </div>
+  <div class="views" role="tablist">
+    <button data-view="month" class="seg on">Month</button>
+    <button data-view="week" class="seg">Week</button>
+    <button data-view="list" class="seg">List</button>
+  </div>
+  <div class="filters" role="group" aria-label="Group filter">
+    <button data-group="all" class="chip on">All</button>
+    <button data-group="Faith" class="chip faith">Faith</button>
+    <button data-group="Love" class="chip love">Love</button>
+    <button id="dutyToggle" class="chip duty" aria-pressed="false">Duties only</button>
+    <button id="printBtn" class="btn ghost">🖨 Print month</button>
+  </div>
+</nav>
+
+<div id="status" class="status" hidden></div>
+<main id="main"></main>
+
+<div class="legend">
+  <span><i class="sw ya"></i>YA (everyone)</span>
+  <span><i class="sw faith"></i>Faith</span>
+  <span><i class="sw love"></i>Love</span>
+  <span><i class="sw dutysw"></i>Duty</span>
+</div>
+
+<button id="fab" class="fab" hidden aria-label="Add event">＋</button>
+
+<!-- print-only month -->
+<section id="printArea" class="print-area" aria-hidden="true"></section>
+
+<dialog id="dlg"></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
