@@ -84,6 +84,12 @@ main { padding: 14px 18px 12px; max-width: 1400px; margin: 0 auto; }
 .weekmode .wk .ev { white-space: normal; }
 .weekmode .wk .ev.span { white-space: nowrap; }
 
+/* scrolling months */
+.mscroll { display: flex; flex-direction: column; gap: 18px; }
+.mtitle { margin: 4px 2px 6px; font-size: 17px; }
+.bg.blank { background: #f6f7fa; cursor: default; }
+.bg.blank:hover { background: #f6f7fa; }
+
 /* week */
 .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .wday { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; min-height: 260px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }

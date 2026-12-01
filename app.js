@@ -73,7 +73,7 @@ const $ = s => document.querySelector(s);
 
 // ---------- state ----------
 const state = {
-  view: localStorageGet("view") || "month",
+  view: localStorageGet("view") === "list" ? "list" : "month",
   cursor: new Date(),
   group: localStorageGet("group") || "all",
   dutiesOnly: false,
@@ -226,9 +226,13 @@ let store;
 // ---------- rendering ----------
 const mobile = () => matchMedia("(max-width: 640px)").matches;
 
+const firstOf = d => new Date(d.getFullYear(), d.getMonth(), 1);
+const scroller = { first: null, last: null }; // months rendered in the scrolling month view
 function rebuild() {
   const c = state.cursor;
-  const from = ymd(addDays(new Date(c.getFullYear(), c.getMonth() - 1, 1), -7)), to = ymd(addDays(new Date(c.getFullYear(), c.getMonth() + 2, 0), 7));
+  const a0 = state.view === "month" && scroller.first ? scroller.first : new Date(c.getFullYear(), c.getMonth() - 1, 1);
+  const a1 = state.view === "month" && scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
+  const from = ymd(addDays(a0, -7)), to = ymd(addDays(new Date(a1.getFullYear(), a1.getMonth() + 1, 0), 7));
   // church events that editors changed/moved/deleted are replaced by a saved copy (replaces: <church id>)
   const replaced = new Set(state.ownEvents.filter(e => e.replaces).map(e => e.replaces));
   const own = state.ownEvents.filter(e => !e.deleted);
@@ -244,18 +248,12 @@ function render() {
   renderCatPanel();
   renderAuth();
   const main = $("#main");
-  main.replaceChildren();
   const c = state.cursor;
   if (state.view === "month") {
-    $("#period").textContent = `${MONTHS[c.getMonth()]} ${c.getFullYear()}`;
-    main.append(monthGrid(c, false));
-  } else if (state.view === "week") {
-    const s = startOfWeek(c), e = addDays(s, 6);
-    $("#period").textContent = s.getMonth() === e.getMonth()
-      ? `${MONTHS[s.getMonth()].slice(0, 3)} ${s.getDate()} – ${e.getDate()}, ${e.getFullYear()}`
-      : `${MONTHS[s.getMonth()].slice(0, 3)} ${s.getDate()} – ${MONTHS[e.getMonth()].slice(0, 3)} ${e.getDate()}, ${e.getFullYear()}`;
-    main.append(weekView(s));
+    renderMonthScroll();
   } else {
+    scroller.first = scroller.last = null;
+    main.replaceChildren();
     $("#period").textContent = `${MONTHS[c.getMonth()]} ${c.getFullYear()}`;
     main.append(listView(c));
   }
@@ -278,24 +276,29 @@ const dayIdx = (s, d0) => Math.round((parse(s) - d0) / 864e5);
 // One week row: day numbers, multi-day bars spanning across days, then single-day items per day.
 function weekRow(days, o) {
   const ws = ymd(days[0]), we = ymd(days[6]), t = todayStr();
-  const spans = state.events.filter(ev => visible(ev) && isMulti(ev) && ev.date <= we && ev.endDate >= ws)
+  const inM = d => o.month == null || d.getMonth() === o.month;
+  const cols = days.map((d, i) => i).filter(i => !o.hideOut || inM(days[i]));
+  const c0 = cols[0], c1 = cols[cols.length - 1];
+  const vs = ymd(days[c0]), ve = ymd(days[c1]);
+  const spans = state.events.filter(ev => visible(ev) && isMulti(ev) && ev.date <= ve && ev.endDate >= vs)
     .sort((a, b) => rank(a) - rank(b) || a.date.localeCompare(b.date) || b.endDate.localeCompare(a.endDate) || a.title.localeCompare(b.title));
   const lanes = [];
   const placed = spans.map(ev => {
-    const s = Math.max(0, dayIdx(ev.date, days[0])), e = Math.min(6, dayIdx(ev.endDate, days[0]));
+    const s = Math.max(c0, dayIdx(ev.date, days[0])), e = Math.min(c1, dayIdx(ev.endDate, days[0]));
     let lane = lanes.findIndex(end => end < s);
     if (lane < 0) { lane = lanes.length; lanes.push(-1); }
     lanes[lane] = e;
-    return { ev, s, e, lane, cl: ev.date < ws, cr: ev.endDate > we };
+    return { ev, s, e, lane, cl: ev.date < ymd(days[s]), cr: ev.endDate > ymd(days[e]) };
   });
   const L = lanes.length;
   const row = el("div", { class: "wk" + (o.tall ? " tall" : ""), style: `grid-template-rows: auto ${L ? `repeat(${L}, var(--lane))` : ""} 1fr` });
   days.forEach((d, i) => {
     const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
     row.append(el("div", {
-      class: `bg${i === 6 ? " last" : ""}${out ? " out" : ""}${s === t && !o.print && !o.still ? " today" : ""}`, style: `grid-column:${i + 1};grid-row:1 / -1`, "data-date": s,
-      onclick: o.print ? null : () => openDay(s), role: o.print ? null : "button", "aria-label": o.print ? null : fmtDateLong(s)
+      class: `bg${i === 6 ? " last" : ""}${out ? " out" : ""}${o.hideOut && out ? " blank" : ""}${s === t && !o.print && !o.still ? " today" : ""}`, style: `grid-column:${i + 1};grid-row:1 / -1`, "data-date": s,
+      onclick: o.print || (o.hideOut && out) ? null : () => openDay(s), role: o.print ? null : "button", "aria-label": o.print ? null : fmtDateLong(s)
     }));
+    if (o.hideOut && out) return;
     row.append(el("div", { class: "num" + (s === t && !o.print && !o.still ? " is-today" : "") + (out ? " out" : ""), style: `grid-column:${i + 1};grid-row:1`, text: d.getDate() }));
   });
   placed.forEach(p => {
@@ -310,7 +313,7 @@ function weekRow(days, o) {
   });
   days.forEach((d, i) => {
     const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
-    if (o.print && out) return;
+    if ((o.print || o.hideOut) && out) return;
     const evs = eventsOn(s).filter(ev => !isMulti(ev));
     // start right under the last multi-day bar that crosses THIS day (not the whole week)
     const occ = placed.reduce((m, p) => (p.s <= i && i <= p.e ? Math.max(m, p.lane + 1) : m), 0);
@@ -323,7 +326,7 @@ function weekRow(days, o) {
   return row;
 }
 
-function monthGrid(c, forPrint) {
+function monthGrid(c, forPrint, hideOut) {
   const first = new Date(c.getFullYear(), c.getMonth(), 1);
   const start = startOfWeek(first);
   const last = new Date(c.getFullYear(), c.getMonth() + 1, 0);
@@ -332,10 +335,70 @@ function monthGrid(c, forPrint) {
   if (forPrint) grid.style.setProperty("--ph", (6.6 / weeks).toFixed(2) + "in");
   for (let w = 0; w < weeks; w++) {
     const days = Array.from({ length: 7 }, (_, i) => addDays(start, w * 7 + i));
-    grid.append(weekRow(days, { month: c.getMonth(), limit: forPrint ? 0 : (mobile() ? 3 : 4), print: forPrint }));
+    grid.append(weekRow(days, { month: c.getMonth(), limit: forPrint ? 0 : (mobile() ? 3 : 4), print: forPrint, hideOut }));
   }
   return grid;
 }
+
+// ---------- vertical scrolling month view ----------
+function toolbarBottom() { return $(".toolbar").getBoundingClientRect().bottom; }
+function monthBlock(m) {
+  return el("section", { class: "mblock", "data-month": ymd(m) },
+    el("h3", { class: "mtitle", text: `${MONTHS[m.getMonth()]} ${m.getFullYear()}` }),
+    monthGrid(m, false, true));
+}
+function topBlock() {
+  const tb = toolbarBottom() + 40;
+  return [...document.querySelectorAll(".mblock")].find(b => b.getBoundingClientRect().bottom > tb) || null;
+}
+function renderMonthScroll(target) {
+  const main = $("#main");
+  // keep whatever month is at the top in place across re-renders
+  let anchor = target || null, offset = 0;
+  if (!anchor) {
+    const b = main.querySelector(".mscroll") && topBlock();
+    if (b) { anchor = parse(b.dataset.month); offset = toolbarBottom() - b.getBoundingClientRect().top; }
+    else anchor = firstOf(state.cursor);
+  }
+  if (!scroller.first || anchor < scroller.first || anchor > scroller.last) {
+    scroller.first = addMonths(anchor, -2); scroller.last = addMonths(anchor, 3);
+  }
+  rebuild();
+  const wrap = el("div", { class: "mscroll" });
+  for (let m = scroller.first; m <= scroller.last; m = addMonths(m, 1)) wrap.append(monthBlock(m));
+  main.replaceChildren(wrap);
+  scrollToMonth(anchor, offset, false);
+}
+let holdLoad = 0;
+function scrollToMonth(m, offset = 0, smooth = false) {
+  holdLoad = Date.now() + 400;
+  const b = document.querySelector(`.mblock[data-month="${ymd(firstOf(m))}"]`);
+  if (!b) return;
+  const y = b.getBoundingClientRect().top + scrollY - $(".toolbar").offsetHeight - 6 + offset;
+  window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+  setPeriod(firstOf(m));
+}
+function setPeriod(m) {
+  state.cursor = m;
+  $("#period").textContent = `${MONTHS[m.getMonth()]} ${m.getFullYear()}`;
+}
+let scrollBusy = false;
+addEventListener("scroll", () => {
+  if (state.view !== "month" || scrollBusy || Date.now() < holdLoad) return;
+  scrollBusy = true;
+  requestAnimationFrame(() => {
+    scrollBusy = false;
+    const wrap = $(".mscroll"); if (!wrap) return;
+    const b = topBlock(); if (b) { const m = parse(b.dataset.month); if (+m !== +firstOf(state.cursor)) setPeriod(m); }
+    const doc = document.documentElement;
+    if (scrollY + innerHeight > doc.scrollHeight - 1400) { // load the next month
+      scroller.last = addMonths(scroller.last, 1); rebuild(); wrap.append(monthBlock(scroller.last));
+    } else if (scrollY < 900) { // load the month before, keeping the view still
+      scroller.first = addMonths(scroller.first, -1); rebuild();
+      const h0 = doc.scrollHeight; wrap.prepend(monthBlock(scroller.first)); window.scrollBy(0, doc.scrollHeight - h0);
+    }
+  });
+}, { passive: true });
 
 function printLine(ev) {
   const tag = { ya: "YA", faith: "F", love: "L" }[groupKey(ev)];
@@ -344,25 +407,6 @@ function printLine(ev) {
     el("b", { text: `[${tag}] ` }), time, ev.title, ev.who ? el("span", { class: "who", text: " — " + ev.who }) : null);
 }
 
-function weekView(s) {
-  const days = Array.from({ length: 7 }, (_, i) => addDays(s, i));
-  if (!mobile()) {
-    return el("div", { class: "month weekmode" },
-      el("div", { class: "dowrow" }, DOW.map(d => el("div", { class: "dow", text: d }))),
-      weekRow(days, { full: true, tall: true }));
-  }
-  const wrap = el("div", { class: "week" }), t = todayStr();
-  days.forEach(day => {
-    const ds = ymd(day), evs = eventsOn(ds);
-    const col = el("div", { class: "wday" + (ds === t ? " today" : ""), "data-date": ds },
-      el("button", { class: "wh", onclick: () => openDay(ds) },
-        el("span", { class: "wd", text: DOW[day.getDay()] }), el("span", { class: "wn", text: day.getDate() })));
-    if (!evs.length) col.append(el("div", { class: "empty", text: "—" }));
-    evs.forEach(ev => col.append(chip(ev, false)));
-    wrap.append(col);
-  });
-  return wrap;
-}
 
 function listView(c) {
   const wrap = el("div", { class: "list" });
@@ -933,29 +977,40 @@ function printMonth() {
 
 function shift(n) {
   const c = state.cursor;
+  if (state.view === "month") { goMonth(addMonths(firstOf(c), n)); return; }
   state.cursor = state.view === "week" ? addDays(c, 7 * n) : new Date(c.getFullYear(), c.getMonth() + n, 1);
   render();
+}
+
+function goMonth(m) {
+  m = firstOf(m);
+  if (!scroller.first || m < scroller.first || m > scroller.last) { scroller.first = null; renderMonthScroll(m); }
+  scrollToMonth(m);
 }
 
 // ---------- wire up ----------
 $("#prev").onclick = () => shift(-1);
 $("#next").onclick = () => shift(1);
-$("#today").onclick = () => { state.cursor = new Date(); render(); };
+$("#today").onclick = () => { if (state.view === "month") goMonth(new Date()); else { state.cursor = new Date(); render(); } };
 $("#fab").onclick = () => openForm({ date: state.view === "month" && state.cursor.getMonth() !== new Date().getMonth() ? ymd(new Date(state.cursor.getFullYear(), state.cursor.getMonth(), 1)) : todayStr() });
 $("#printBtn").onclick = printMonth;
 $("#dutyToggle").onclick = () => { state.dutiesOnly = !state.dutiesOnly; render(); };
-document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { state.view = b.dataset.view; localStorageSet("view", state.view); render(); });
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
+  if (state.view === b.dataset.view) return;
+  state.view = b.dataset.view; localStorageSet("view", state.view);
+  if (state.view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); } else { render(); scrollTo(0, 0); }
+});
 document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
 document.addEventListener("keydown", e => {
   if (dlg.open || /input|textarea|select/i.test(e.target.tagName)) return;
-  if (e.key === "ArrowLeft") shift(-1); else if (e.key === "ArrowRight") shift(1); else if (e.key === "t") { state.cursor = new Date(); render(); }
+  if (e.key === "ArrowLeft") shift(-1); else if (e.key === "ArrowRight") shift(1); else if (e.key === "t") $("#today").click();
 });
 let lastMobile = mobile();
 addEventListener("resize", () => { if (mobile() !== lastMobile) { lastMobile = mobile(); render(); } });
 // swipe between periods on phones
 let tx = null;
 $("#main").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
-$("#main").addEventListener("touchend", e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) shift(dx < 0 ? 1 : -1); tx = null; });
+$("#main").addEventListener("touchend", e => { if (tx == null || state.view !== "list") return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) shift(dx < 0 ? 1 : -1); tx = null; });
 
 (async function start() {
   render();
