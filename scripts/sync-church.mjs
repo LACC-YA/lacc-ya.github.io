@@ -11,7 +11,7 @@ const TO = "2026-12-31";
 const OUT = new URL("../church-events.json", import.meta.url);
 
 // Titles to leave out (not part of YA / Faith / Love).
-const SKIP = [/^college ministry/i, /^daylight sav/i];
+const SKIP = [];
 
 const text = process.argv[2] ? readFileSync(process.argv[2], "utf8") : await (await fetch(FEED)).text();
 if (!text.includes("BEGIN:VCALENDAR")) throw new Error("Feed did not return a calendar");

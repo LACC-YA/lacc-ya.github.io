@@ -1,7 +1,24 @@
 {
- "updated": "2026-12-01T04:29:36.536Z",
+ "updated": "2026-12-01T04:30:42.765Z",
  "source": "calendar.online",
  "events": [
+  {
+   "id": "c_KDIG2031002398",
+   "title": "College Ministry @7:30",
+   "date": "2026-01-02",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
   {
    "id": "c_KDIG2031008634",
    "title": "YA All Together (E.Jonas)",
@@ -94,6 +111,23 @@
    "endDate": null,
    "allDay": false,
    "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030998205",
+   "title": "College Ministry @7:30",
+   "date": "2026-01-09",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
    "end": null,
    "groups": [
     "YA"
@@ -238,6 +272,23 @@
    "who": null,
    "location": null,
    "category": "Bible Seminar",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG2030994364",
+   "title": "College Ministry @7:30",
+   "date": "2026-01-16",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
    "source": "church"
   },
   {
@@ -2723,6 +2774,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG2030994185",
+   "title": "College Ministry @7:30",
+   "date": "2026-05-08",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2031009139",
    "title": "YA Group Fellowship (E.Jonas)",
    "date": "2026-05-09",
@@ -3114,6 +3182,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG2888609808",
+   "title": "College Ministry @7:30",
+   "date": "2026-05-29",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2073481383",
    "title": "Cooking - Faith (S)",
    "date": "2026-05-30",
@@ -3236,6 +3321,23 @@
    "id": "c_KDIG2030737054",
    "title": "Bible Study",
    "date": "2026-06-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964179",
+   "title": "College Ministry",
+   "date": "2026-06-05",
    "endDate": null,
    "allDay": false,
    "start": "19:30",
@@ -3403,6 +3505,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964180",
+   "title": "College Ministry",
+   "date": "2026-06-12",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2031009141",
    "title": "YA All Together (P.Ezra)",
    "date": "2026-06-13",
@@ -3542,6 +3661,23 @@
    "id": "c_KDIG2030737056",
    "title": "Bible Study",
    "date": "2026-06-18",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964181",
+   "title": "College Ministry",
+   "date": "2026-06-19",
    "endDate": null,
    "allDay": false,
    "start": "19:30",
@@ -3964,6 +4100,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964184",
+   "title": "College Ministry",
+   "date": "2026-07-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2031009144",
    "title": "YA Group Fellowship (P.Timothy)",
    "date": "2026-07-11",
@@ -4083,6 +4236,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964185",
+   "title": "College Ministry",
+   "date": "2026-07-17",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2031032173",
    "title": "YA+EM All Together Fellowship (P.Ezra)",
    "date": "2026-07-18",
@@ -4188,6 +4358,23 @@
    "id": "c_KDIG2030737061",
    "title": "Bible Study",
    "date": "2026-07-23",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964186",
+   "title": "College Ministry",
+   "date": "2026-07-24",
    "endDate": null,
    "allDay": false,
    "start": "19:30",
@@ -4324,6 +4511,23 @@
    "id": "c_KDIG2030737062",
    "title": "Bible Study",
    "date": "2026-07-30",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964187",
+   "title": "College Ministry",
+   "date": "2026-07-31",
    "endDate": null,
    "allDay": false,
    "start": "19:30",
@@ -4491,6 +4695,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964188",
+   "title": "College Ministry",
+   "date": "2026-08-07",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2031009147",
    "title": "YA+EM Fellowship (E.Jonas)",
    "date": "2026-08-08",
@@ -4613,6 +4834,23 @@
    "id": "c_KDIG2030737064",
    "title": "Bible Study",
    "date": "2026-08-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964189",
+   "title": "College Ministry",
+   "date": "2026-08-14",
    "endDate": null,
    "allDay": false,
    "start": "19:30",
@@ -5103,6 +5341,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964193",
+   "title": "College Ministry",
+   "date": "2026-09-11",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2031009149",
    "title": "YA Group Fellowship (P.Dongchan Moon)",
    "date": "2026-09-12",
@@ -5341,6 +5596,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964195",
+   "title": "College Ministry",
+   "date": "2026-09-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2031032630",
    "title": "YA Group Fellowship (E.Jonas)",
    "date": "2026-09-26",
@@ -5528,6 +5800,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964196",
+   "title": "College Ministry",
+   "date": "2026-10-02",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2073489972",
    "title": "Cooking - Faith (S)",
    "date": "2026-10-03",
@@ -5695,6 +5984,23 @@
    "who": null,
    "location": null,
    "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964197",
+   "title": "College Ministry",
+   "date": "2026-10-09",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
    "source": "church"
   },
   {
@@ -6157,6 +6463,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG2031331465",
+   "title": "Daylight Savings",
+   "date": "2026-11-01",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2918901429",
    "title": "Sunday Service (E.Jonas)",
    "date": "2026-11-01",
@@ -6273,6 +6596,23 @@
    "who": null,
    "location": null,
    "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964201",
+   "title": "College Ministry",
+   "date": "2026-11-06",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
    "source": "church"
   },
   {
@@ -6463,6 +6803,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964202",
+   "title": "College Ministry",
+   "date": "2026-11-13",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2073480242",
    "title": "Cooking - Love (B)",
    "date": "2026-11-14",
@@ -6602,6 +6959,23 @@
    "id": "c_KDIG2030737078",
    "title": "Bible Study",
    "date": "2026-11-19",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964203",
+   "title": "College Ministry",
+   "date": "2026-11-20",
    "endDate": null,
    "allDay": false,
    "start": "19:30",
@@ -6854,6 +7228,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG3178964205",
+   "title": "College Ministry (B.Noah)",
+   "date": "2026-12-04",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2073489974",
    "title": "Cooking - Faith (S)",
    "date": "2026-12-05",
@@ -6976,6 +7367,23 @@
    "id": "c_KDIG2030737081",
    "title": "Bible Study",
    "date": "2026-12-10",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964206",
+   "title": "College Ministry",
+   "date": "2026-12-11",
    "endDate": null,
    "allDay": false,
    "start": "19:30",
@@ -7242,6 +7650,23 @@
    "who": null,
    "location": null,
    "category": "Church",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG3178964208",
+   "title": "College Ministry",
+   "date": "2026-12-25",
+   "endDate": null,
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "Young Adults",
    "source": "church"
   },
   {
