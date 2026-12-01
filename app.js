@@ -229,7 +229,10 @@ const mobile = () => matchMedia("(max-width: 640px)").matches;
 function rebuild() {
   const c = state.cursor;
   const from = ymd(addDays(new Date(c.getFullYear(), c.getMonth() - 1, 1), -7)), to = ymd(addDays(new Date(c.getFullYear(), c.getMonth() + 2, 0), 7));
-  state.events = [...state.churchEvents, ...state.ownEvents.flatMap(ev => isRepeating(ev) ? occurrences(ev, from, to) : [ev])];
+  // church events that editors changed/moved/deleted are replaced by a saved copy (replaces: <church id>)
+  const replaced = new Set(state.ownEvents.filter(e => e.replaces).map(e => e.replaces));
+  const own = state.ownEvents.filter(e => !e.deleted);
+  state.events = [...state.churchEvents.filter(e => !replaced.has(e.id)), ...own.flatMap(ev => isRepeating(ev) ? occurrences(ev, from, to) : [ev])];
 }
 function render() {
   rebuild();
@@ -482,16 +485,21 @@ function openEvent(ev) {
     ev.who ? el("p", {}, el("b", { text: "Who: " }), ev.who) : null,
     ev.location ? el("p", {}, el("b", { text: "Where: " }), ev.location) : null,
     ev.notes ? el("p", { class: "notes", text: ev.notes }) : null,
-    ev.source === "church" ? el("p", { class: "muted", text: "From the church calendar (calendar.online). Updates automatically every day — change it there, not here." }) : null,
-    isEditor() && ev.source === "church" ? el("div", { class: "actions" },
-      el("button", { class: "btn", onclick: () => openForm(plainCopy(ev)), text: "Copy as my own event" })) : null,
-    isEditor() && ev.source !== "church" ? el("div", { class: "actions" },
+    ev.source === "church" ? el("p", { class: "muted", text: "From the church calendar (calendar.online). Changes you make here are kept even when the daily sync runs." }) : null,
+    ev.replaces ? el("p", { class: "muted", text: "Changed from the church calendar version." }) : null,
+    isEditor() ? el("div", { class: "actions" },
       el("button", { class: "btn primary", onclick: () => openForm(ev), text: "Edit" }),
       el("button", { class: "btn", onclick: () => openForm(plainCopy(ev)), text: "Duplicate" }),
-      el("button", { class: "btn danger", onclick: () => confirmDelete(ev), text: "Delete" })) : null
+      el("button", { class: "btn danger", onclick: () => confirmDelete(ev), text: "Delete" }),
+      ev.replaces && state.churchEvents.some(c => c.id === ev.replaces)
+        ? el("button", { class: "btn", text: "Restore church version", onclick: async () => {
+            try { await store.removeMany([ev.id]); dlg.close(); toast("Restored"); } catch (x) { toast("Couldn't restore: " + (x.code || x.message)); } } })
+        : null) : null
   );
 }
-function plainCopy(ev) { return { ...ev, id: undefined, masterId: undefined, repeat: undefined, seriesId: undefined, source: undefined, category: ev.source === "church" ? ev.category : ev.category }; }
+function plainCopy(ev) { return { ...ev, id: undefined, masterId: undefined, repeat: undefined, seriesId: undefined, source: undefined, replaces: undefined }; }
+// a saved copy that stands in for a church event (keeps working after each daily sync)
+const overrideOf = (ev, changes) => { const { id, source, masterId, ...rest } = ev; return { ...rest, ...changes, replaces: ev.id, repeat: null }; };
 const strip = ev => { const { id, masterId, ...rest } = ev; return rest; };
 
 function legacySeries(ev) { return ev.seriesId ? state.ownEvents.filter(e => e.seriesId === ev.seriesId) : []; }
@@ -500,6 +508,16 @@ function confirmDelete(ev) {
   const master = masterOf(ev);
   const rec = ev.masterId && master;
   const series = !rec ? legacySeries(ev) : [];
+  if (ev.source === "church") {
+    openDialog(
+      el("h2", { text: "Delete event?" }),
+      el("p", { text: `${ev.title} — ${fmtDateLong(ev.date)}` }),
+      el("p", { class: "muted", text: "It stays deleted here even when the church calendar syncs. You can't undo this from the page." }),
+      el("div", { class: "actions" },
+        el("button", { class: "btn danger", text: "Delete", onclick: () => run(() => store.add(overrideOf(ev, { deleted: true })), "Deleted") }),
+        el("button", { class: "btn", onclick: () => openEvent(ev), text: "Cancel" })));
+    return;
+  }
   if (series.length > 1) {
     const later = series.filter(e => e.date >= ev.date);
     openDialog(
@@ -589,7 +607,7 @@ function openForm(ev) {
     field("Repeat until", f.until, "wide"));
   const untilWrap = repWrap.lastChild;
   const syncRep = () => {
-    repWrap.hidden = (isOcc && scope.value === "one") || isLegacy;
+    repWrap.hidden = (isOcc && scope.value === "one") || isLegacy || ev.source === "church";
     f.ends.closest("label").hidden = f.repeat.value === "none";
     untilWrap.hidden = f.repeat.value === "none" || f.ends.value === "never";
   };
@@ -612,7 +630,10 @@ function openForm(ev) {
     };
     if (repeat && repeat.until && repeat.until < data.date) return showErr("'Repeat until' is before the start date.");
     try {
-      if (!editing) {
+      if (editing && ev.source === "church") {
+        await store.add({ ...data, replaces: ev.id, repeat });
+        toast("Saved");
+      } else if (!editing) {
         await store.add({ ...data, repeat });
         toast(repeat ? "Added repeating event" : "Added");
       } else if (isLegacy && scope.value !== "one") {
@@ -753,7 +774,7 @@ function openEditors() {
 // ---------- drag & drop (editors; mouse drag, or press-and-hold on phones) ----------
 let noClickUntil = 0;
 function draggable(ev, node) {
-  if (!isEditor() || ev.source === "church") return node;
+  if (!isEditor()) return node;
   node.classList.add("can-drag");
   node.addEventListener("pointerdown", e => startDrag(e, node, ev));
   return node;
@@ -818,6 +839,8 @@ async function moveEvent(ev, delta) {
       await store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, exdates: [...(master.repeat.exdates || []), ev.date] } } }]);
       const { repeat, ...rest } = strip(ev);
       await store.add({ ...rest, date: nd, endDate: ne, repeat: null });
+    } else if (ev.source === "church") {
+      await store.add(overrideOf(ev, { date: nd, endDate: ne }));
     } else {
       await store.updateMany([{ id: ev.id, data: { ...strip(ev), date: nd, endDate: ne } }]);
     }
@@ -933,7 +956,7 @@ $("#main").addEventListener("touchend", e => { if (tx == null) return; const dx 
   }
   store.onAuth(u => { state.user = u; render(); });
   const merge = () => {};
-  if (!DEMO) fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
+  fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
     state.churchEvents = j.events || []; state.churchUpdated = j.updated; merge(); render();
   }).catch(() => {});
