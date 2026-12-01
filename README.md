@@ -7,4 +7,4 @@ Shared calendar for LA Central Church YA, Faith and Love. Anyone with the link c
 - Data: Firebase project `lacc-ya-calendar` (Firestore `events` collection; editor list in `config/editors`)
 - Security rules: `firestore.rules`. Paste them into Firebase console → Firestore → Rules → Publish.
 - `vendor/firebase.js` is the Firebase JS SDK 13.4.0, bundled with esbuild.
-- Church schedule: `church-events.json`, built from the church's calendar.online feed by `scripts/sync-church.mjs`. A GitHub Action (`.github/workflows/sync-church.yml`) refreshes it every morning; run it any time from the Actions tab → "Sync church calendar" → Run workflow. Church events are read-only on the page.
+- Church schedule: `church-events.json`, built from the church's calendar.online feed by `scripts/sync-church.mjs`. A GitHub Action (`.github/workflows/sync-church.yml`) refreshes it every morning (only events between FROM and TO at the top of the script — currently all of 2026); run it any time from the Actions tab → "Sync church calendar" → Run workflow. Church events are read-only on the page.

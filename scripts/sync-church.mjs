@@ -3,7 +3,11 @@
 // With no argument it downloads the feed. Run daily by .github/workflows/sync-church.yml.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
-const FEED = "https://export.calendar.online/ics/0/99447ac1698422f982f3/entirecalendar.ics?past_months=3&future_months=13";
+const FEED = "https://export.calendar.online/ics/0/99447ac1698422f982f3/entirecalendar.ics?past_months=13&future_months=13";
+
+// Only events in this date range are kept. Change these when you want a new year.
+const FROM = "2026-01-01";
+const TO = "2026-12-31";
 const OUT = new URL("../church-events.json", import.meta.url);
 
 // Titles to leave out (not part of YA / Faith / Love).
@@ -76,6 +80,7 @@ for (const block of unfold.split("BEGIN:VEVENT").slice(1)) {
   const dish = title.match(/^dish:\s*(.+)$/i);
   if (dish) { kind = "duty"; who = dish[1].trim(); }
 
+  if ((endDate || s.date) < FROM || s.date > TO) continue;
   events.push({
     id: "c_" + (f.UID || `${s.date}_${title}`).replace(/[^\w-]/g, ""),
     title, date: s.date, endDate, allDay, start: allDay ? null : start, end: allDay ? null : end,
