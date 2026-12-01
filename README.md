@@ -1,4 +1,4 @@
-# LACC YA Calendar
+# Young Adult Calendar (LACC)
 
 Shared calendar for LA Central Church YA, Faith and Love. Anyone with the link can view it. Editors sign in with Google to add and change events.
 
