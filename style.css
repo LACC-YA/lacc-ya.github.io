@@ -92,8 +92,10 @@ main { padding: 14px 18px 12px; max-width: 1400px; margin: 0 auto; }
 
 /* faint church logo behind each month */
 .month { position: relative; }
-.month::after { content: ""; position: absolute; left: 0; right: 0; top: 30px; bottom: 0; z-index: 0; pointer-events: none;
-  background: url("logo.svg") center / min(420px, 60%) auto no-repeat; opacity: .09; }
+.month::after { content: ""; position: absolute; z-index: 0; pointer-events: none;
+  /* the globe sits left of the image's middle (42% across, 55% down) — line that point up with the calendar's center */
+  width: min(420px, 60%); aspect-ratio: 40 / 38; left: 50%; top: calc(50% + 15px); transform: translate(-42%, -55.5%);
+  background: url("logo.svg") center / contain no-repeat; opacity: .09; }
 .bg { position: relative; z-index: auto; }
 
 /* scrolling months */
