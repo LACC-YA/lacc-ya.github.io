@@ -303,8 +303,10 @@ function weekRow(days, o) {
     const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
     if (o.print && out) return;
     const evs = eventsOn(s).filter(ev => !isMulti(ev));
-    const box = el("div", { class: "singles", style: `grid-column:${i + 1};grid-row:${L + 2}` });
-    const max = o.limit ? Math.max(1, o.limit - L) : 999;
+    // start right under the last multi-day bar that crosses THIS day (not the whole week)
+    const occ = placed.reduce((m, p) => (p.s <= i && i <= p.e ? Math.max(m, p.lane + 1) : m), 0);
+    const box = el("div", { class: "singles", style: `grid-column:${i + 1};grid-row:${occ + 2} / -1` });
+    const max = o.limit ? Math.max(1, o.limit - occ) : 999;
     evs.slice(0, max).forEach(ev => box.append(o.print ? printLine(ev) : chip(ev, !o.full)));
     if (evs.length > max) box.append(el("div", { class: "more", text: `+${evs.length - max} more` }));
     row.append(box);
