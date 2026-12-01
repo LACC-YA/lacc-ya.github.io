@@ -254,7 +254,7 @@ function render() {
   } else {
     scroller.first = scroller.last = null;
     main.replaceChildren();
-    $("#period").textContent = `${MONTHS[c.getMonth()]} ${c.getFullYear()}`;
+    showPeriod(c);
     main.append(listView(c));
   }
 }
@@ -380,7 +380,7 @@ function scrollToMonth(m, offset = 0, smooth = false) {
 }
 function setPeriod(m) {
   state.cursor = m;
-  $("#period").textContent = `${MONTHS[m.getMonth()]} ${m.getFullYear()}`;
+  showPeriod(m);
 }
 let scrollBusy = false;
 addEventListener("scroll", () => {
@@ -987,6 +987,25 @@ function goMonth(m) {
   if (!scroller.first || m < scroller.first || m > scroller.last) { scroller.first = null; renderMonthScroll(m); }
   scrollToMonth(m);
 }
+
+// month + year pickers in the toolbar
+function showPeriod(d) {
+  const pm = $("#pMonth"), py = $("#pYear"), y = d.getFullYear(), now = new Date().getFullYear();
+  if (!pm.options.length) MONTHS.forEach((n, i) => pm.append(el("option", { value: i, text: n })));
+  const lo = Math.min(now - 2, y), hi = Math.max(now + 3, y);
+  if (py.dataset.range !== `${lo}-${hi}`) {
+    py.replaceChildren(...Array.from({ length: hi - lo + 1 }, (_, i) => el("option", { value: lo + i, text: lo + i })));
+    py.dataset.range = `${lo}-${hi}`;
+  }
+  pm.value = d.getMonth(); py.value = y;
+}
+function pickPeriod() {
+  const d = new Date(+$("#pYear").value, +$("#pMonth").value, 1);
+  if (state.view === "month") goMonth(d); else { state.cursor = d; render(); }
+  document.activeElement?.blur?.();
+}
+$("#pMonth").onchange = pickPeriod;
+$("#pYear").onchange = pickPeriod;
 
 // ---------- wire up ----------
 $("#prev").onclick = () => shift(-1);

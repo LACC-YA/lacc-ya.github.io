@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="YA Calendar">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="stylesheet" href="style.css?v=202611302127">
+<link rel="stylesheet" href="style.css?v=202611302131">
 </head>
 <body>
 <header class="topbar">
@@ -28,7 +28,10 @@
     <button id="prev" class="icon-btn" aria-label="Previous">‹</button>
     <button id="today" class="btn">Today</button>
     <button id="next" class="icon-btn" aria-label="Next">›</button>
-    <h2 id="period"></h2>
+    <div class="period" id="period">
+      <select id="pMonth" aria-label="Month"></select>
+      <select id="pYear" aria-label="Year"></select>
+    </div>
   </div>
   <div class="views" role="tablist">
     <button data-view="month" class="seg on">Month</button>
@@ -68,6 +71,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202611302127"></script>
+<script type="module" src="app.js?v=202611302131"></script>
 </body>
 </html>
