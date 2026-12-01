@@ -13,13 +13,19 @@ const firebaseConfig = {
 const DEMO = new URLSearchParams(location.search).has("demo");
 const GROUPS = ["YA", "Faith", "Love"];
 const CATEGORIES = [
-  { name: "Young Adults", color: "#5b6ee1" },
-  { name: "Church", color: "#b23a3a" },
-  { name: "Bible Seminar", color: "#7a8c2e" },
-  { name: "Details", color: "#555b66" },
-  { name: "STAFF", color: "#2f7f99" }
+  { name: "Young Adults", bg: "#dde5f0", fg: "#1f2a3d", accent: "#7d93b8" },
+  { name: "Church", bg: "#f2dcd8", fg: "#6b2a22", accent: "#b4544a" },
+  { name: "Bible Seminar", bg: "#4e5c2e", fg: "#ffffff", accent: "#4e5c2e" },
+  { name: "Details", bg: "#ffffff", fg: "#111111", accent: "#9aa0aa" },
+  { name: "STAFF", bg: "#4b8297", fg: "#ffffff", accent: "#4b8297" }
 ];
 const catOf = ev => CATEGORIES.some(c => c.name === ev.category) ? ev.category : "Young Adults";
+const catInfo = name => CATEGORIES.find(c => c.name === name) || CATEGORIES[0];
+const catVars = ev => { const c = catInfo(catOf(ev)); return `--bg:${c.bg};--fg:${c.fg};--ac:${c.accent}`; };
+const isMulti = ev => !!ev.endDate && ev.endDate > ev.date;
+// events first, then duties / Details underneath
+const rank = ev => (ev.kind === "duty" || catOf(ev) === "Details") ? 1 : 0;
+const sortEvs = (a, b) => rank(a) - rank(b) || (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || (a.start || "").localeCompare(b.start || "") || a.title.localeCompare(b.title);
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -86,7 +92,7 @@ const isOwner = () => !!state.user && state.user.email?.toLowerCase() === OWNER;
 const isEditor = () => isOwner() || (!!state.user && state.editors.includes(state.user.email?.toLowerCase()));
 
 // ---------- event logic ----------
-function colorOf(ev) {
+function groupKey(ev) {
   const g = ev.groups || [];
   if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return "ya";
   return g.includes("Faith") ? "faith" : "love";
@@ -106,7 +112,7 @@ function visible(ev) {
 function eventsOn(day) {
   return state.events
     .filter(ev => visible(ev) && ev.date <= day && (ev.endDate || ev.date) >= day)
-    .sort((a, b) => (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || (a.start || "").localeCompare(b.start || "") || a.title.localeCompare(b.title));
+    .sort(sortEvs);
 }
 
 // ---------- stores ----------
@@ -246,14 +252,64 @@ function render() {
   }
 }
 
+function gdot(ev) { const g = groupKey(ev); return g === "ya" ? null : el("i", { class: "gdot " + g, title: g === "faith" ? "Faith" : "Love" }); }
+
 function chip(ev, compact) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return el("button", {
-    class: `ev ${colorOf(ev)} ${ev.kind === "duty" ? "is-duty" : ""}`,
+    class: `ev${ev.kind === "duty" ? " is-duty" : ""}`, style: catVars(ev),
     title: `${ev.title}${ev.who ? " — " + ev.who : ""}`,
     onclick: e => { e.stopPropagation(); openEvent(ev); }
-  }, time ? el("span", { class: "t", text: time }) : null, el("span", { class: "n", text: ev.title }),
+  }, gdot(ev), time ? el("span", { class: "t", text: time }) : null, el("span", { class: "n", text: ev.title }),
      !compact && ev.who ? el("span", { class: "who", text: " · " + ev.who }) : null);
+}
+
+const dayIdx = (s, d0) => Math.round((parse(s) - d0) / 864e5);
+
+// One week row: day numbers, multi-day bars spanning across days, then single-day items per day.
+function weekRow(days, o) {
+  const ws = ymd(days[0]), we = ymd(days[6]), t = todayStr();
+  const spans = state.events.filter(ev => visible(ev) && isMulti(ev) && ev.date <= we && ev.endDate >= ws)
+    .sort((a, b) => rank(a) - rank(b) || a.date.localeCompare(b.date) || b.endDate.localeCompare(a.endDate) || a.title.localeCompare(b.title));
+  const lanes = [];
+  const placed = spans.map(ev => {
+    const s = Math.max(0, dayIdx(ev.date, days[0])), e = Math.min(6, dayIdx(ev.endDate, days[0]));
+    let lane = lanes.findIndex(end => end < s);
+    if (lane < 0) { lane = lanes.length; lanes.push(-1); }
+    lanes[lane] = e;
+    return { ev, s, e, lane, cl: ev.date < ws, cr: ev.endDate > we };
+  });
+  const L = lanes.length;
+  const row = el("div", { class: "wk" + (o.tall ? " tall" : ""), style: `grid-template-rows: auto ${L ? `repeat(${L}, var(--lane))` : ""} 1fr` });
+  days.forEach((d, i) => {
+    const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
+    row.append(el("div", {
+      class: `bg${i === 6 ? " last" : ""}${out ? " out" : ""}${s === t && !o.print ? " today" : ""}`, style: `grid-column:${i + 1};grid-row:1 / -1`,
+      onclick: o.print ? null : () => openDay(s), role: o.print ? null : "button", "aria-label": o.print ? null : fmtDateLong(s)
+    }));
+    row.append(el("div", { class: "num" + (s === t && !o.print ? " is-today" : "") + (out ? " out" : ""), style: `grid-column:${i + 1};grid-row:1`, text: d.getDate() }));
+  });
+  placed.forEach(p => {
+    const ev = p.ev, time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
+    const style = `grid-column:${p.s + 1} / ${p.e + 2};grid-row:${p.lane + 2};${catVars(ev)}`;
+    const cls = `ev span${ev.kind === "duty" ? " is-duty" : ""}${p.cl ? " cl" : ""}${p.cr ? " cr" : ""}`;
+    row.append(o.print
+      ? el("div", { class: "pl " + cls, style }, el("b", { text: `[${{ ya: "YA", faith: "F", love: "L" }[groupKey(ev)]}] ` }), time, ev.title)
+      : el("button", { class: cls, style, title: ev.title, onclick: e => { e.stopPropagation(); openEvent(ev); } },
+          p.cl ? el("span", { class: "arr", text: "◂ " }) : null, gdot(ev), time ? el("span", { class: "t", text: time }) : null,
+          el("span", { class: "n", text: ev.title }), p.cr ? el("span", { class: "arr r", text: " ▸" }) : null));
+  });
+  days.forEach((d, i) => {
+    const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
+    if (o.print && out) return;
+    const evs = eventsOn(s).filter(ev => !isMulti(ev));
+    const box = el("div", { class: "singles", style: `grid-column:${i + 1};grid-row:${L + 2}` });
+    const max = o.limit ? Math.max(1, o.limit - L) : 999;
+    evs.slice(0, max).forEach(ev => box.append(o.print ? printLine(ev) : chip(ev, !o.full)));
+    if (evs.length > max) box.append(el("div", { class: "more", text: `+${evs.length - max} more` }));
+    row.append(box);
+  });
+  return row;
 }
 
 function monthGrid(c, forPrint) {
@@ -261,49 +317,39 @@ function monthGrid(c, forPrint) {
   const start = startOfWeek(first);
   const last = new Date(c.getFullYear(), c.getMonth() + 1, 0);
   const weeks = Math.ceil((first.getDay() + last.getDate()) / 7);
-  const grid = el("div", { class: "month" + (forPrint ? " print" : "") });
-  if (forPrint) grid.style.setProperty("--ph", (6.7 / weeks).toFixed(2) + "in");
-  DOW.forEach(d => grid.append(el("div", { class: "dow", text: d })));
-  const t = todayStr(), max = forPrint ? 99 : (mobile() ? 3 : 4);
-  for (let i = 0; i < weeks * 7; i++) {
-    const day = addDays(start, i), s = ymd(day);
-    const out = day.getMonth() !== c.getMonth();
-    const evs = eventsOn(s);
-    const cell = el("div", {
-      class: `cell${out ? " out" : ""}${s === t && !forPrint ? " today" : ""}`,
-      onclick: forPrint ? null : () => openDay(s),
-      role: forPrint ? null : "button", tabindex: forPrint ? null : "0",
-      "aria-label": `${fmtDateLong(s)}, ${evs.length} item${evs.length === 1 ? "" : "s"}`
-    }, el("div", { class: "num", text: day.getDate() }));
-    if (forPrint) {
-      if (!out) evs.forEach(ev => cell.append(printLine(ev)));
-    } else {
-      evs.slice(0, max).forEach(ev => cell.append(chip(ev, true)));
-      if (evs.length > max) cell.append(el("div", { class: "more", text: `+${evs.length - max} more` }));
-    }
-    grid.append(cell);
+  const grid = el("div", { class: "month" + (forPrint ? " print" : "") }, el("div", { class: "dowrow" }, DOW.map(d => el("div", { class: "dow", text: d }))));
+  if (forPrint) grid.style.setProperty("--ph", (6.6 / weeks).toFixed(2) + "in");
+  for (let w = 0; w < weeks; w++) {
+    const days = Array.from({ length: 7 }, (_, i) => addDays(start, w * 7 + i));
+    grid.append(weekRow(days, { month: c.getMonth(), limit: forPrint ? 0 : (mobile() ? 3 : 4), print: forPrint }));
   }
   return grid;
 }
 
 function printLine(ev) {
-  const tag = { ya: "YA", faith: "F", love: "L" }[colorOf(ev)];
+  const tag = { ya: "YA", faith: "F", love: "L" }[groupKey(ev)];
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return el("div", { class: `pl ${ev.kind === "duty" ? "is-duty" : ""}` },
     el("b", { text: `[${tag}] ` }), time, ev.title, ev.who ? el("span", { class: "who", text: " — " + ev.who }) : null);
 }
 
 function weekView(s) {
+  const days = Array.from({ length: 7 }, (_, i) => addDays(s, i));
+  if (!mobile()) {
+    return el("div", { class: "month weekmode" },
+      el("div", { class: "dowrow" }, DOW.map(d => el("div", { class: "dow", text: d }))),
+      weekRow(days, { full: true, tall: true }));
+  }
   const wrap = el("div", { class: "week" }), t = todayStr();
-  for (let i = 0; i < 7; i++) {
-    const day = addDays(s, i), ds = ymd(day), evs = eventsOn(ds);
+  days.forEach(day => {
+    const ds = ymd(day), evs = eventsOn(ds);
     const col = el("div", { class: "wday" + (ds === t ? " today" : "") },
       el("button", { class: "wh", onclick: () => openDay(ds) },
         el("span", { class: "wd", text: DOW[day.getDay()] }), el("span", { class: "wn", text: day.getDate() })));
     if (!evs.length) col.append(el("div", { class: "empty", text: "—" }));
     evs.forEach(ev => col.append(chip(ev, false)));
     wrap.append(col);
-  }
+  });
   return wrap;
 }
 
@@ -318,7 +364,7 @@ function listView(c) {
     any = true;
     const sec = el("section", { class: "lday" + (ds === t ? " today" : "") + (ds < t ? " past" : "") },
       el("h3", { text: fmtDateLong(ds) + (ds === t ? " · Today" : "") }));
-    evs.forEach(ev => sec.append(el("button", { class: `lrow ${colorOf(ev)} ${ev.kind === "duty" ? "is-duty" : ""}`, onclick: () => openEvent(ev) },
+    evs.forEach(ev => sec.append(el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
       el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
       el("span", { class: "lb" },
         el("span", { class: "ln", text: ev.title }),
@@ -357,7 +403,7 @@ function openDay(ds) {
   const evs = eventsOn(ds);
   openDialog(
     el("h2", { text: fmtDateLong(ds) }),
-    evs.length ? el("div", { class: "daylist" }, evs.map(ev => el("button", { class: `lrow ${colorOf(ev)} ${ev.kind === "duty" ? "is-duty" : ""}`, onclick: () => openEvent(ev) },
+    evs.length ? el("div", { class: "daylist" }, evs.map(ev => el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
       el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
       el("span", { class: "lb" }, el("span", { class: "ln", text: ev.title }),
         el("span", { class: "lm", text: [groupLabel(ev), ev.who].filter(Boolean).join(" · ") })))))
@@ -368,8 +414,8 @@ function openDay(ds) {
 
 function openEvent(ev) {
   openDialog(
-    el("div", { class: `tagline ${colorOf(ev)}` }, el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
-      el("span", { class: "gtag cat", style: `background:${CATEGORIES.find(c => c.name === catOf(ev)).color}`, text: catOf(ev) })),
+    el("div", { class: `tagline ${groupKey(ev)}` }, el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
+      el("span", { class: "gtag cat", style: catVars(ev), text: catOf(ev) })),
     el("h2", { text: ev.title }),
     el("p", { class: "when", text: whenText(ev) }),
     ev.who ? el("p", {}, el("b", { text: "Who: " }), ev.who) : null,
@@ -423,6 +469,8 @@ function openForm(ev) {
   };
   f.kind.value = ev.kind || "event";
   f.category.value = catOf(ev);
+  const paintCat = () => { const c = catInfo(f.category.value); f.category.style.background = c.bg; f.category.style.color = c.fg; };
+  f.category.addEventListener("change", paintCat); paintCat();
   f.allDay.checked = ev.allDay ?? !ev.start;
   f.notes.value = ev.notes || "";
   const g = new Set(ev.groups && ev.groups.length ? ev.groups : ["YA"]);
@@ -606,7 +654,7 @@ function renderCatPanel() {
       localStorageSet("hiddenCats", JSON.stringify([...state.hiddenCats]));
       render();
     });
-    return el("label", { class: "catrow", style: `--c:${c.color}` }, el("span", { text: c.name }), box);
+    return el("label", { class: "catrow", style: `--bg:${c.bg};--fg:${c.fg};--ac:${c.accent}` }, el("span", { text: c.name }), box);
   }), el("div", { class: "catbtns" },
     el("button", { class: "btn small", text: "Show all", onclick: () => { state.hiddenCats.clear(); localStorageSet("hiddenCats", "[]"); renderCatPanel(); render(); } })));
   const hidden = state.hiddenCats.size;
