@@ -807,20 +807,54 @@ function startDrag(e, node, ev) {
   addEventListener("touchmove", blockScroll, { passive: false });
 }
 async function moveEvent(ev, delta) {
-  const nd = ymd(addDays(parse(ev.date), delta));
-  const ne = ev.endDate ? ymd(addDays(parse(ev.endDate), delta)) : null;
-  try {
-    if (ev.masterId) {
-      const master = masterOf(ev);
+  const shiftD = (ds, n) => ds ? ymd(addDays(parse(ds), n)) : null;
+  const nd = shiftD(ev.date, delta), ne = shiftD(ev.endDate, delta);
+  const master = ev.masterId ? masterOf(ev) : null;
+  const legacy = !master ? legacySeries(ev) : [];
+  const repeating = !!master || legacy.length > 1;
+
+  const moveOne = async () => {
+    if (master) {
       await store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, exdates: [...(master.repeat.exdates || []), ev.date] } } }]);
       const { repeat, ...rest } = strip(ev);
       await store.add({ ...rest, date: nd, endDate: ne, repeat: null });
-      toast(`Moved to ${fmtDateLong(nd)} (just this one)`);
     } else {
       await store.updateMany([{ id: ev.id, data: { ...strip(ev), date: nd, endDate: ne } }]);
-      toast(`Moved to ${fmtDateLong(nd)}`);
     }
-  } catch (x) { toast("Couldn't move: " + (x.code || x.message)); }
+  };
+  const moveLater = async () => {
+    if (master) {
+      const r = master.repeat;
+      const exLater = (r.exdates || []).filter(x => x >= ev.date).map(x => shiftD(x, delta));
+      if (ev.date <= master.date) { // first one: shift the whole series
+        await store.updateMany([{ id: master.id, data: { ...strip(master), date: shiftD(master.date, delta), endDate: shiftD(master.endDate, delta),
+          repeat: { ...r, until: r.until ? shiftD(r.until, delta) : null, exdates: exLater } } }]);
+      } else { // end the old series the day before, start a new one at the new date
+        await store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...r, until: shiftD(ev.date, -1), exdates: (r.exdates || []).filter(x => x < ev.date) } } }]);
+        const { repeat, ...rest } = strip(ev);
+        await store.add({ ...rest, date: nd, endDate: ne, repeat: { rule: r.rule, until: r.until ? shiftD(r.until, delta) : null, exdates: exLater } });
+      }
+    } else {
+      const later = legacy.filter(x => x.date >= ev.date);
+      await store.updateMany(later.map(x => ({ id: x.id, data: { ...strip(x), date: shiftD(x.date, delta), endDate: shiftD(x.endDate, delta) } })));
+    }
+  };
+  const go = async (fn, msg) => {
+    try { await fn(); if (dlg.open) dlg.close(); toast(msg); }
+    catch (x) { toast("Couldn't move: " + (x.code || x.message)); }
+  };
+  if (!repeating) return go(moveOne, `Moved to ${fmtDateLong(nd)}`);
+
+  const dir = delta > 0 ? `${delta} day${delta > 1 ? "s" : ""} later` : `${-delta} day${delta < -1 ? "s" : ""} earlier`;
+  const laterCount = master ? null : legacy.filter(x => x.date >= ev.date).length;
+  openDialog(
+    el("h2", { text: "Move repeating event" }),
+    el("p", { text: `${ev.title}: ${fmtDateLong(ev.date)} → ${fmtDateLong(nd)}` }),
+    el("p", { class: "muted", text: `Move just this one, or this and every later repeat (each moves ${dir})?` }),
+    el("div", { class: "actions" },
+      el("button", { class: "btn primary", text: "Just this one", onclick: () => go(moveOne, `Moved to ${fmtDateLong(nd)} (just this one)`) }),
+      el("button", { class: "btn primary", text: laterCount ? `This and all later (${laterCount})` : "This and all later", onclick: () => go(moveLater, "Moved this and all later") }),
+      el("button", { class: "btn", text: "Cancel", onclick: () => dlg.close() })));
 }
 
 // ---------- category filter ----------
