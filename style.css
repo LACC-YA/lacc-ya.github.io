@@ -132,6 +132,7 @@ dialog p { margin: 6px 0; line-height: 1.45; }
 .daylist { margin-top: 8px; }
 
 .evform { display: flex; flex-direction: column; gap: 10px; }
+.repbox { display: flex; flex-direction: column; gap: 10px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; }
 .f { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
 .f > span { font-size: 12px; font-weight: 600; color: var(--muted); }
 .row { display: flex; gap: 10px; }

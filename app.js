@@ -40,7 +40,7 @@ const todayStr = () => ymd(new Date());
 function fmtTime(t, compact) {
   if (!t) return "";
   let [h, m] = t.split(":").map(Number);
-  const ap = h >= 12 ? (compact ? "p" : " PM") : (compact ? "a" : " AM");
+  const ap = h >= 12 ? (compact ? "pm" : " PM") : (compact ? "am" : " AM");
   h = h % 12 || 12;
   return compact ? `${h}${m ? ":" + pad(m) : ""}${ap}` : `${h}:${pad(m)}${ap}`;
 }
@@ -129,8 +129,7 @@ async function firebaseStore() {
   fb.getRedirectResult(auth).catch(() => {});
   return {
     subscribe(cb, onErr) {
-      const since = ymd(addDays(new Date(), -400));
-      return fb.onSnapshot(fb.query(evCol, fb.where("date", ">=", since)),
+      return fb.onSnapshot(evCol,
         snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() }))), onErr);
     },
     onAuth(cb) {
@@ -226,7 +225,13 @@ let store;
 // ---------- rendering ----------
 const mobile = () => matchMedia("(max-width: 640px)").matches;
 
+function rebuild() {
+  const c = state.cursor;
+  const from = ymd(addDays(new Date(c.getFullYear(), c.getMonth() - 1, 1), -7)), to = ymd(addDays(new Date(c.getFullYear(), c.getMonth() + 2, 0), 7));
+  state.events = [...state.churchEvents, ...state.ownEvents.flatMap(ev => isRepeating(ev) ? occurrences(ev, from, to) : [ev])];
+}
 function render() {
+  rebuild();
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
   document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("on", b.dataset.group === state.group));
   $("#dutyToggle").classList.toggle("on", state.dutiesOnly);
@@ -414,46 +419,109 @@ function openDay(ds) {
   );
 }
 
+// ---------- repeating events ----------
+// A repeating event is ONE document with repeat: { rule, until (date or null = never ends), exdates: [skipped dates] }.
+const REPEATS = [
+  ["none", "Doesn't repeat"], ["d1", "Every day"], ["w1", "Every week"], ["w2", "Every 2 weeks"],
+  ["w3", "Every 3 weeks"], ["w4", "Every 4 weeks"], ["m1", "Every month (same date)"],
+  ["mw", "Every month (same weekday)"], ["y1", "Every year"]
+];
+const ORD = ["1st", "2nd", "3rd", "4th", "last"];
+const daysIn = (y, m) => new Date(y, m + 1, 0).getDate();
+function nthInfo(d) {
+  const n = Math.ceil(d.getDate() / 7);
+  return { n: d.getDate() + 7 > daysIn(d.getFullYear(), d.getMonth()) ? 5 : n, dow: d.getDay() };
+}
+function repeatLabel(rule, start) {
+  if (rule === "mw") { const d = parse(start), { n, dow } = nthInfo(d); return `Every month on the ${ORD[Math.min(n, 5) - 1]} ${DOW[dow]}`; }
+  return (REPEATS.find(r => r[0] === rule) || [, ""])[1];
+}
+function stepDate(base, rule, i) {
+  if (rule === "d1") return addDays(base, i);
+  if (rule[0] === "w") return addDays(base, 7 * +rule[1] * i);
+  if (rule === "m1") return addMonths(base, i);
+  if (rule === "y1") return addMonths(base, 12 * i);
+  if (rule === "mw") {
+    const { n, dow } = nthInfo(base);
+    const y = base.getFullYear(), m = base.getMonth() + i, first = new Date(y, m, 1);
+    if (n >= 5) { const last = new Date(y, m + 1, 0); return addDays(last, -((last.getDay() - dow + 7) % 7)); }
+    return addDays(first, ((dow - first.getDay() + 7) % 7) + 7 * (n - 1));
+  }
+  return base;
+}
+function occurrences(ev, from, to) {
+  const r = ev.repeat, base = parse(ev.date), out = [];
+  const span = isMulti(ev) ? dayIdx(ev.endDate, base) : 0;
+  const until = r.until || "9999-12-31", ex = new Set(r.exdates || []);
+  let i = 0;
+  const stepDays = r.rule === "d1" ? 1 : r.rule[0] === "w" ? 7 * +r.rule[1] : 0;
+  if (stepDays) i = Math.max(0, Math.floor((dayIdx(from, base) - span) / stepDays) - 1);
+  for (let guard = 0; guard < 2000; guard++, i++) {
+    const d = stepDate(base, r.rule, i), ds = ymd(d);
+    if (ds > until || ds > to) break;
+    const de = span ? ymd(addDays(d, span)) : null;
+    if ((de || ds) < from || ex.has(ds)) continue;
+    out.push({ ...ev, id: ev.id + "@" + ds, masterId: ev.id, date: ds, endDate: de });
+  }
+  return out;
+}
+const isRepeating = ev => !!(ev.repeat && ev.repeat.rule && ev.repeat.rule !== "none");
+const masterOf = ev => ev.masterId ? state.ownEvents.find(m => m.id === ev.masterId) : ev;
+
 function openEvent(ev) {
+  const master = masterOf(ev);
+  const rep = master && isRepeating(master)
+    ? `Repeats: ${repeatLabel(master.repeat.rule, master.date)}${master.repeat.until ? ` until ${fmtDateLong(master.repeat.until)}` : " — no end date"}` : null;
   openDialog(
     el("div", { class: `tagline ${groupKey(ev)}` }, el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
       el("span", { class: "gtag cat", style: catVars(ev), text: catOf(ev) })),
     el("h2", { text: ev.title }),
     el("p", { class: "when", text: whenText(ev) }),
+    rep ? el("p", { class: "muted", text: "🔁 " + rep }) : null,
     ev.who ? el("p", {}, el("b", { text: "Who: " }), ev.who) : null,
     ev.location ? el("p", {}, el("b", { text: "Where: " }), ev.location) : null,
     ev.notes ? el("p", { class: "notes", text: ev.notes }) : null,
-    ev.seriesId ? el("p", { class: "muted", text: "Part of a repeating series." }) : null,
     ev.source === "church" ? el("p", { class: "muted", text: "From the church calendar (calendar.online). Updates automatically every day — change it there, not here." }) : null,
     isEditor() && ev.source === "church" ? el("div", { class: "actions" },
-      el("button", { class: "btn", onclick: () => openForm({ ...ev, id: undefined, seriesId: undefined, source: undefined, category: undefined }), text: "Copy as my own event" })) : null,
+      el("button", { class: "btn", onclick: () => openForm(plainCopy(ev)), text: "Copy as my own event" })) : null,
     isEditor() && ev.source !== "church" ? el("div", { class: "actions" },
       el("button", { class: "btn primary", onclick: () => openForm(ev), text: "Edit" }),
-      el("button", { class: "btn", onclick: () => openForm({ ...ev, id: undefined, seriesId: undefined }), text: "Duplicate" }),
+      el("button", { class: "btn", onclick: () => openForm(plainCopy(ev)), text: "Duplicate" }),
       el("button", { class: "btn danger", onclick: () => confirmDelete(ev), text: "Delete" })) : null
   );
 }
+function plainCopy(ev) { return { ...ev, id: undefined, masterId: undefined, repeat: undefined, seriesId: undefined, source: undefined, category: ev.source === "church" ? ev.category : ev.category }; }
+const strip = ev => { const { id, masterId, ...rest } = ev; return rest; };
 
 function confirmDelete(ev) {
-  const later = ev.seriesId ? state.events.filter(e => e.seriesId === ev.seriesId && e.date >= ev.date) : [];
+  const master = masterOf(ev);
+  const rec = ev.masterId && master;
+  const dayBefore = ds => ymd(addDays(parse(ds), -1));
   openDialog(
     el("h2", { text: "Delete event?" }),
     el("p", { text: `${ev.title} — ${fmtDateLong(ev.date)}` }),
     el("div", { class: "actions" },
-      el("button", { class: "btn danger", onclick: () => doDelete([ev.id]), text: "Delete this event" }),
-      later.length > 1 ? el("button", { class: "btn danger", onclick: () => doDelete(later.map(e => e.id)), text: `Delete this and ${later.length - 1} later` }) : null,
+      rec
+        ? el("button", { class: "btn danger", text: "Only this one", onclick: () => run(() => store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, exdates: [...(master.repeat.exdates || []), ev.date] } } }]), "Deleted") })
+        : el("button", { class: "btn danger", text: "Delete", onclick: () => run(() => store.removeMany([ev.id]), "Deleted") }),
+      rec && ev.date > master.date
+        ? el("button", { class: "btn danger", text: "This and all later", onclick: () => run(() => store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, until: dayBefore(ev.date) } } }]), "Deleted") })
+        : null,
+      rec ? el("button", { class: "btn danger", text: "Every repeat", onclick: () => run(() => store.removeMany([master.id]), "Deleted all") }) : null,
       el("button", { class: "btn", onclick: () => openEvent(ev), text: "Cancel" }))
   );
-}
-async function doDelete(ids) {
-  try { await store.removeMany(ids); dlg.close(); toast(ids.length > 1 ? `Deleted ${ids.length} events` : "Deleted"); }
-  catch (e) { toast("Couldn't delete: " + (e.code || e.message)); }
+  async function run(fn, msg) {
+    try { await fn(); dlg.close(); toast(msg); } catch (e) { toast("Couldn't delete: " + (e.code || e.message)); }
+  }
 }
 
 function field(label, input, cls) { return el("label", { class: "f " + (cls || "") }, el("span", { text: label }), input); }
 
 function openForm(ev) {
   const editing = !!ev.id;
+  const master = editing ? masterOf(ev) : null;
+  const isOcc = editing && !!ev.masterId && !!master;
+  const mRep = isOcc && isRepeating(master) ? master.repeat : (editing && isRepeating(ev) ? ev.repeat : null);
   const f = {
     title: el("input", { required: true, maxlength: 200, value: ev.title || "", placeholder: "e.g. Saturday Fellowship" }),
     kind: el("select", {}, el("option", { value: "event", text: "Event" }), el("option", { value: "duty", text: "Duty (cooking, cleaning…)" })),
@@ -466,9 +534,17 @@ function openForm(ev) {
     who: el("input", { maxlength: 300, value: ev.who || "", placeholder: "e.g. B.Noah, B.Daniel" }),
     location: el("input", { maxlength: 200, value: ev.location || "" }),
     notes: el("textarea", { rows: 3, maxlength: 2000 }),
-    repeat: el("select", {}, ["none:Doesn't repeat", "w1:Every week", "w2:Every 2 weeks", "m1:Every month (same date)"].map(o => { const [v, t] = o.split(":"); return el("option", { value: v, text: t }); })),
-    until: el("input", { type: "date", value: ymd(addMonths(parse(ev.date || todayStr()), 3)) })
+    repeat: el("select", {}),
+    ends: el("select", {}, el("option", { value: "never", text: "Never" }), el("option", { value: "on", text: "On a date" })),
+    until: el("input", { type: "date", value: mRep?.until || ymd(addMonths(parse(ev.date || todayStr()), 3)) })
   };
+  const fillRepeat = () => {
+    const keep = f.repeat.value || mRep?.rule || "none";
+    f.repeat.replaceChildren(...REPEATS.map(([v, t]) => el("option", { value: v, text: v === "mw" && f.date.value ? repeatLabel("mw", f.date.value) : t })));
+    f.repeat.value = keep;
+  };
+  fillRepeat(); f.date.addEventListener("change", fillRepeat);
+  f.ends.value = mRep && mRep.until ? "on" : "never";
   f.kind.value = ev.kind || "event";
   f.category.value = catOf(ev);
   const paintCat = () => { const c = catInfo(f.category.value); f.category.style.background = c.bg; f.category.style.color = c.fg; };
@@ -484,12 +560,21 @@ function openForm(ev) {
   const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
   const syncTime = () => { timeRow.hidden = f.allDay.checked; };
   f.allDay.addEventListener("change", syncTime); syncTime();
-  const untilWrap = field("Repeat until", f.until);
-  const syncRep = () => { untilWrap.hidden = f.repeat.value === "none"; };
-  f.repeat.addEventListener("change", syncRep); syncRep();
 
-  const series = editing && ev.seriesId ? state.events.filter(e => e.seriesId === ev.seriesId && e.date >= ev.date) : [];
-  const scope = el("select", {}, el("option", { value: "one", text: "Only this event" }), el("option", { value: "following", text: `This and ${series.length - 1} later in the series` }));
+  const scope = el("select", {},
+    el("option", { value: "one", text: "Only this one" }),
+    isOcc && ev.date > master.date ? el("option", { value: "following", text: "This and all later" }) : null,
+    el("option", { value: "all", text: "Every repeat" }));
+  const repWrap = el("div", { class: "repbox" },
+    el("div", { class: "row" }, field("Repeat", f.repeat), field("Ends", f.ends)),
+    field("Repeat until", f.until, "wide"));
+  const untilWrap = repWrap.lastChild;
+  const syncRep = () => {
+    repWrap.hidden = isOcc && scope.value === "one";
+    f.ends.closest("label").hidden = f.repeat.value === "none";
+    untilWrap.hidden = f.repeat.value === "none" || f.ends.value === "never";
+  };
+  [f.repeat, f.ends, scope].forEach(x => x.addEventListener("change", syncRep)); syncRep();
 
   const err = el("p", { class: "err", hidden: true });
   const form = el("form", { class: "evform", onsubmit: async e => {
@@ -503,26 +588,32 @@ function openForm(ev) {
     };
     if (!data.title) return showErr("Add a title.");
     if (!data.allDay && !data.start) data.allDay = true;
+    const repeat = f.repeat.value === "none" ? null : {
+      rule: f.repeat.value, until: f.ends.value === "on" ? f.until.value || null : null, exdates: []
+    };
+    if (repeat && repeat.until && repeat.until < data.date) return showErr("'Repeat until' is before the start date.");
     try {
-      delete data.source;
-      if (editing) {
-        if (scope.value === "following" && series.length > 1) {
-          await store.updateMany(series.map(s => ({ id: s.id, data: { ...data, date: s.date, endDate: s.endDate || null, seriesId: ev.seriesId } })));
-          toast(`Updated ${series.length} events`);
-        } else {
-          await store.updateMany([{ id: ev.id, data: { ...data, seriesId: ev.seriesId || null } }]);
-          toast("Saved");
-        }
-      } else if (f.repeat.value !== "none") {
-        const dates = repeatDates(data.date, f.repeat.value, f.until.value);
-        if (dates.length > 200) return showErr("That's over 200 events — pick an earlier 'until' date.");
-        const span = data.endDate ? Math.round((parse(data.endDate) - parse(data.date)) / 864e5) : 0;
-        const seriesId = "s" + Date.now().toString(36);
-        await store.addMany(dates.map(d => ({ ...data, date: d, endDate: span ? ymd(addDays(parse(d), span)) : null, seriesId })));
-        toast(`Added ${dates.length} events`);
-      } else {
-        await store.add(data);
-        toast("Added");
+      if (!editing) {
+        await store.add({ ...data, repeat });
+        toast(repeat ? "Added repeating event" : "Added");
+      } else if (!isOcc) {
+        await store.updateMany([{ id: ev.id, data: { ...data, repeat: repeat ? { ...repeat, exdates: ev.repeat?.exdates || [] } : null } }]);
+        toast("Saved");
+      } else if (scope.value === "one") {
+        await store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, exdates: [...(master.repeat.exdates || []), ev.date] } } }]);
+        await store.add({ ...data, repeat: null });
+        toast("Saved this one");
+      } else if (scope.value === "following") {
+        await store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, until: ymd(addDays(parse(ev.date), -1)) } } }]);
+        await store.add({ ...data, repeat });
+        toast("Saved this and later");
+      } else { // all: keep the series' first date, shifted by however much this date moved
+        const shift = dayIdx(data.date, parse(ev.date));
+        const newStart = ymd(addDays(parse(master.date), shift));
+        const span = data.endDate ? dayIdx(data.endDate, parse(data.date)) : 0;
+        await store.updateMany([{ id: master.id, data: { ...data, date: newStart, endDate: span ? ymd(addDays(parse(newStart), span)) : null,
+          repeat: repeat ? { ...repeat, exdates: master.repeat.exdates || [] } : null } }]);
+        toast("Saved every repeat");
       }
       dlg.close();
     } catch (x) { showErr("Couldn't save: " + (x.code || x.message)); }
@@ -536,8 +627,8 @@ function openForm(ev) {
     timeRow,
     field("Location", f.location, "wide"),
     field("Notes", f.notes, "wide"),
-    !editing ? el("div", { class: "row" }, field("Repeat", f.repeat), untilWrap) : null,
-    series.length > 1 ? field("Apply changes to", scope, "wide") : null,
+    isOcc ? field("This is a repeating event — apply changes to", scope, "wide") : null,
+    repWrap,
     err,
     el("div", { class: "actions" },
       el("button", { class: "btn primary", type: "submit", text: editing ? "Save" : "Add event" }),
@@ -546,18 +637,6 @@ function openForm(ev) {
   function showErr(m) { err.textContent = m; err.hidden = false; }
   openDialog(el("h2", { text: editing ? "Edit event" : "New event" }), form);
   setTimeout(() => f.title.focus(), 30);
-}
-
-function repeatDates(start, rule, until) {
-  const out = [], end = until || start;
-  let d = parse(start), i = 0;
-  const base = parse(start);
-  while (ymd(d) <= end && out.length < 201) {
-    out.push(ymd(d));
-    i++;
-    d = rule === "w1" ? addDays(base, 7 * i) : rule === "w2" ? addDays(base, 14 * i) : addMonths(base, i);
-  }
-  return out;
 }
 
 // ---------- bulk add ----------
@@ -720,7 +799,7 @@ $("#main").addEventListener("touchend", e => { if (tx == null) return; const dx 
     return;
   }
   store.onAuth(u => { state.user = u; render(); });
-  const merge = () => { state.events = [...state.churchEvents, ...state.ownEvents]; };
+  const merge = () => {};
   if (!DEMO) fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
     state.churchEvents = j.events || []; state.churchUpdated = j.updated; merge(); render();
