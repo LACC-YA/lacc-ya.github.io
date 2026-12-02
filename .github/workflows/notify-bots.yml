@@ -5,7 +5,12 @@ name: Notify OpenBot bots
 on:
   schedule:
     - cron: "7 * * * *"   # every hour at :07
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      ping:
+        description: "Send a test ping to each bot (they ignore it)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -28,6 +33,7 @@ jobs:
           STEPHEN_SECRET: ${{ secrets.STEPHEN_SECRET }}
           BARUCH_SECRET: ${{ secrets.BARUCH_SECRET }}
           NEHEMIAH_SECRET: ${{ secrets.NEHEMIAH_SECRET }}
+          TEST_PING: ${{ inputs.ping }}
         run: node scripts/notify-bots.mjs "$RUNNER_TEMP/state.json"
       - name: Save state
         if: always()

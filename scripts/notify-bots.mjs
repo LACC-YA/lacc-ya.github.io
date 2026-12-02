@@ -200,9 +200,12 @@ for (const [key, k] of Object.entries(state.kicked)) {
   if (k.end < ymd(addDays(today, -14))) delete state.kicked[key];
 }
 
+// ---------- test ping (manual run with "ping" ticked): bots ignore type "ping" ----------
+if (process.env.TEST_PING === "true") for (const bot of Object.keys(BOTS)) outbox.push({ bot, id: `ping-${bot}-${Date.now()}`, type: "ping", data: {} });
+
 // ---------- send + save ----------
 let failed = 0;
-for (const m of outbox) { const ok = await send(m); if (ok) state.sent[m.id] = now.date; else if (ok === false) failed++; }
+for (const m of outbox) { const ok = await send(m); if (ok && m.type !== "ping") state.sent[m.id] = now.date; else if (ok === false) failed++; }
 const cutoff = ymd(addDays(today, -60));
 for (const [id, d] of Object.entries(state.sent)) if (d < cutoff) delete state.sent[id];
 state.snapshot = snapshot; state.winTo = WIN_TO;
