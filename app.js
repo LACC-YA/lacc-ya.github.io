@@ -335,7 +335,7 @@ function monthGrid(c, forPrint, hideOut) {
   if (forPrint) grid.style.setProperty("--ph", (6.6 / weeks).toFixed(2) + "in");
   for (let w = 0; w < weeks; w++) {
     const days = Array.from({ length: 7 }, (_, i) => addDays(start, w * 7 + i));
-    grid.append(weekRow(days, { month: c.getMonth(), limit: forPrint ? 0 : (mobile() ? 3 : 4), print: forPrint, hideOut }));
+    grid.append(weekRow(days, { month: c.getMonth(), limit: forPrint ? 0 : 5, print: forPrint, hideOut }));
   }
   return grid;
 }

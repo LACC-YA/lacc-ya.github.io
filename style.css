@@ -61,7 +61,7 @@ main { padding: 14px 18px 12px; max-width: 1400px; margin: 0 auto; }
 .month { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
 .dowrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
 .dow { background: #fafbfe; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); padding: 7px 0; text-transform: uppercase; letter-spacing: .5px; }
-.wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); --lane: 23px; min-height: 124px; border-bottom: 1px solid var(--line); }
+.wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); --lane: 23px; min-height: 156px; border-bottom: 1px solid var(--line); }
 .wk:last-child { border-bottom: 0; }
 .wk.tall { min-height: 420px; }
 .bg { background: var(--card); border-right: 1px solid var(--line); cursor: pointer; }
@@ -194,7 +194,7 @@ textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size
   #printBtn { display: none; }
   .catpanel { right: auto; left: 0; }
   main { padding: 8px 6px 10px; }
-  .wk { min-height: 88px; --lane: 18px; }
+  .wk { min-height: 116px; --lane: 18px; }
   .num { font-size: 12px; width: 21px; height: 21px; margin: 2px 0 1px 2px; }
   .singles { padding: 1px 1px 0; }
   .ev { font-size: 10.5px; padding: 1px 3px; border-left-width: 2px; }
