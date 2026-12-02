@@ -1026,26 +1026,70 @@ async function undoBatch(b, label) {
   } catch (e) { toast("Couldn't undo: " + (e.code || e.message), true); }
 }
 
+// readable one-line description of when an event happens
+function histWhen(e) {
+  if (!e || !e.date) return "";
+  let t = fmtDateLong(e.date).replace(/, \d{4}$/, "");
+  if (e.endDate && e.endDate > e.date) t += " – " + fmtDateLong(e.endDate).replace(/, \d{4}$/, "");
+  if (!e.allDay && e.start) t += " · " + fmtTime(e.start, true) + (e.end ? "–" + fmtTime(e.end, true) : "");
+  return t;
+}
+// what changed between two versions of an event, as short "Field: old → new" lines
+function histDiff(b, a) {
+  const out = [], short = d => d ? fmtDateLong(d).replace(/, \d{4}$/, "") : "none";
+  const t = e => e.allDay || !e.start ? "all day" : fmtTime(e.start, true) + (e.end ? "–" + fmtTime(e.end, true) : "");
+  const rep = e => e.repeat && e.repeat.rule && e.repeat.rule !== "none" ? repeatLabel(e.repeat.rule, e.date).toLowerCase() + (e.repeat.until ? " until " + short(e.repeat.until) : "") : "doesn't repeat";
+  const same = (x, y) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null);
+  if (!same(b.title, a.title)) out.push(`Title: “${b.title || ""}” → “${a.title || ""}”`);
+  if (!same(b.date, a.date)) out.push(`Date: ${short(b.date)} → ${short(a.date)}`);
+  if (!same(b.endDate || null, a.endDate || null)) out.push(`Ends: ${short(b.endDate)} → ${short(a.endDate)}`);
+  if (t(b) !== t(a)) out.push(`Time: ${t(b)} → ${t(a)}`);
+  if (!same(b.category || "Young Adults", a.category || "Young Adults")) out.push(`Category: ${b.category || "Young Adults"} → ${a.category || "Young Adults"}`);
+  if (!same((b.groups || ["YA"]).join(), (a.groups || ["YA"]).join())) out.push(`Group: ${(b.groups || ["YA"]).join(", ")} → ${(a.groups || ["YA"]).join(", ")}`);
+  if (!same(b.kind || "event", a.kind || "event")) out.push(`Type: ${b.kind || "event"} → ${a.kind || "event"}`);
+  for (const [k, n] of [["who", "Who"], ["location", "Where"], ["notes", "Notes"]])
+    if (!same(b[k] || "", a[k] || "")) out.push(`${n}: ${b[k] ? "“" + b[k] + "”" : "none"} → ${a[k] ? "“" + a[k] + "”" : "none"}`);
+  if (rep(b) !== rep(a)) out.push(`Repeats: ${rep(b)} → ${rep(a)}`);
+  const exB = b.repeat?.exdates || [], exA = a.repeat?.exdates || [];
+  const skipped = exA.filter(x => !exB.includes(x));
+  if (skipped.length) out.push(`Skipped: ${skipped.map(short).join(", ")}`);
+  return out;
+}
+// turn one stored change into { kind: added|edited|removed, title, when, details[] }
+function histItem(c) {
+  const after = c.after || null, before = c.before || null;
+  const feedOrig = after?.replaces ? [...state.churchEvents, ...state.masterEvents].find(x => x.id === after.replaces) : null;
+  if (c.type === "remove") return { kind: "removed", ev: before || {}, details: [] };
+  if (c.type === "restore") return { kind: "added", ev: after || {}, details: ["Brought back"] };
+  if (c.type === "add" && after?.deleted) return { kind: "removed", ev: feedOrig || after, details: ["From the church calendar"] };
+  if (c.type === "add" && after?.replaces) return { kind: "edited", ev: after, details: [...(feedOrig ? histDiff(feedOrig, after) : []), "From the church calendar"] };
+  if (c.type === "add") return { kind: "added", ev: after || {}, details: [] };
+  const d = before && after ? histDiff(before, after) : [];
+  return { kind: "edited", ev: after || before || {}, details: d.length ? d : ["No visible change"] };
+}
+
 function openHistory() {
   const box = el("div", { class: "hist" }, el("p", { class: "muted", text: "Loading…" }));
-  openDialog(el("h2", { text: "Change history" }), el("p", { class: "muted", text: "The last 150 changes made by editors. Deleted events can be brought back from here." }), box);
+  openDialog(el("h2", { text: "Change history" }), el("p", { class: "muted", text: "The last 150 changes editors made. Removed events can be brought back from here." }), box);
   store.loadHistory().then(list => {
     if (!list.length) { box.replaceChildren(el("p", { class: "muted", text: "No changes recorded yet." })); return; }
     box.replaceChildren(...list.map(h => {
-      const when = h.at.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      const when = h.at.toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       const who = (h.by || "someone").split("@")[0];
+      const undo = /^Undid/.test(h.label || "");
+      const items = (h.changes || []).map(histItem);
       const removed = (h.changes || []).filter(c => c.type === "remove" && c.before);
-      const lines = (h.changes || []).slice(0, 6).map(c => {
-        const e = c.after || c.before || {};
-        const verb = { add: "Added", update: "Changed", remove: "Removed", restore: "Restored" }[c.type] || c.type;
-        const moved = c.type === "update" && c.before && c.after && c.before.date !== c.after.date ? ` (${c.before.date} → ${c.after.date})` : "";
-        return el("li", { text: `${verb}: ${e.title || "event"}${e.date && !moved ? " · " + e.date : ""}${moved}` });
-      });
-      if ((h.count || 0) > 6) lines.push(el("li", { class: "muted", text: `…and ${h.count - 6} more` }));
+      const shown = items.slice(0, 8);
       return el("div", { class: "hrow" },
-        el("div", { class: "hhead" }, el("b", { text: h.label || "Change" }), el("span", { class: "muted", text: ` · ${who} · ${when}` })),
-        el("ul", {}, lines),
-        removed.length ? el("button", { class: "btn small", text: removed.length > 1 ? `Bring back ${removed.length} deleted` : "Bring back deleted event", onclick: async () => {
+        el("div", { class: "hhead" }, el("b", { text: who }), el("span", { class: "muted", text: " · " + when }), undo ? el("span", { class: "hbadge undo", text: "Undo" }) : null),
+        ...shown.map(it => el("div", { class: "hitem" },
+          el("span", { class: "hbadge " + it.kind, text: { added: "Added", edited: "Edited", removed: "Removed" }[it.kind] }),
+          el("div", { class: "hbody" },
+            el("div", { class: "htitle", text: it.ev.title || "Event" }),
+            el("div", { class: "muted", text: histWhen(it.ev) }),
+            it.details.length ? el("ul", {}, it.details.map(d => el("li", { text: d }))) : null))),
+        (h.count || items.length) > shown.length ? el("div", { class: "muted", text: `…and ${(h.count || items.length) - shown.length} more` }) : null,
+        removed.length && !undo ? el("button", { class: "btn small", text: removed.length > 1 ? `Bring back ${removed.length} removed` : "Bring back", onclick: async () => {
           try { await store.updateMany(removed.map(c => ({ id: c.id, data: stripMeta(c.before) }))); toast(`Brought back ${removed.length} event${removed.length > 1 ? "s" : ""}`); }
           catch (e) { toast("Couldn't restore: " + (e.code || e.message), true); }
         } }) : null);

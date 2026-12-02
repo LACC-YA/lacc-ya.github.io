@@ -314,3 +314,14 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   .authlist .btn { text-align: left; font-size: 14px; padding: 8px 12px; }
   .brand h1 { font-size: 17px; }
 }
+
+/* history entries */
+.hhead { margin-bottom: 6px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.hitem { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-top: 1px dashed var(--line); }
+.hbadge { flex: none; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; padding: 2px 7px; border-radius: 999px; margin-top: 2px; }
+.hbadge.added { background: #dff3e4; color: #1d6b35; } .hbadge.edited { background: #e3e9fb; color: #2f47a8; }
+.hbadge.removed { background: #fbe1df; color: #a1261d; } .hbadge.undo { background: #eee; color: #555; margin-left: 6px; }
+.hbody { min-width: 0; } .htitle { font-weight: 600; }
+.hitem ul { margin: 3px 0 0; padding-left: 16px; font-size: 13px; }
+html[data-theme="dark"] .hbadge.added { background: #1f3b28; color: #9be3b0; } html[data-theme="dark"] .hbadge.edited { background: #24305a; color: #b9c6ff; }
+html[data-theme="dark"] .hbadge.removed { background: #4a2220; color: #ffb3ac; } html[data-theme="dark"] .hbadge.undo { background: #2a3142; color: #c9cfdd; }
