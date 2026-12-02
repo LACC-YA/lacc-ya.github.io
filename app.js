@@ -450,19 +450,22 @@ function renderAuth() {
   const a = $("#auth");
   a.replaceChildren();
   if (!state.user) {
-    a.append(el("button", { class: "btn ghost small", onclick: () => store.signIn().catch(e => toast("Sign-in failed: " + (e.code || e.message))), text: DEMO ? "Editor sign in (demo)" : "Editor sign in" }));
+    a.append(el("button", { class: "btn ghost small", onclick: () => store.signIn().catch(e => toast("Sign-in failed: " + (e.code || e.message), true)), text: DEMO ? "Editor sign in (demo)" : "Editor sign in" }));
     return;
   }
+  // on phones these fold into a "Menu" dropdown so the pinned header stays short
+  const list = el("div", { class: "authlist" });
+  const item = (text, fn) => el("button", { class: "btn ghost small", text, onclick: () => { list.classList.remove("open"); fn(); } });
   if (isEditor()) {
-    a.append(el("button", { class: "btn ghost small", onclick: openAnnouncement, text: "Announcement" }));
-    a.append(el("button", { class: "btn ghost small", onclick: openHistory, text: "History" }));
-    a.append(el("button", { class: "btn ghost small", onclick: openBulk, text: "Bulk add" }));
-    if (isOwner()) a.append(el("button", { class: "btn ghost small", onclick: openEditors, text: "Editors" }));
+    list.append(item("Announcement", openAnnouncement), item("History", openHistory), item("Bulk add", openBulk));
+    if (isOwner()) list.append(item("Editors", openEditors));
   } else {
-    a.append(el("span", { class: "viewonly", text: "View only — ask Noah for edit access" }));
+    list.append(el("span", { class: "viewonly", text: "View only — ask Noah for edit access" }));
   }
-  a.append(el("button", { class: "btn ghost small", title: state.user.email, onclick: () => store.signOut(), text: "Sign out" }));
+  list.append(el("button", { class: "btn ghost small", title: state.user.email, onclick: () => store.signOut(), text: "Sign out" }));
+  a.append(el("button", { class: "btn ghost small menu-toggle", text: "☰ Menu", onclick: e => { e.stopPropagation(); list.classList.toggle("open"); } }), list);
 }
+document.addEventListener("click", e => { const l = document.querySelector(".authlist.open"); if (l && !l.contains(e.target)) l.classList.remove("open"); });
 
 // ---------- dialogs ----------
 const dlg = $("#dlg");
