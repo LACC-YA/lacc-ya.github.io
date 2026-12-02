@@ -1,0 +1,43 @@
+name: Notify OpenBot bots
+# Hourly check: wakes Stephen / Baruch / Nehemiah only when the calendar gives them work.
+# Needs repo secrets STEPHEN_SECRET, BARUCH_SECRET, NEHEMIAH_SECRET (OpenBot webhook signing secrets).
+# State (last snapshot + signals already sent) lives on the "bot-state" branch, not on main.
+on:
+  schedule:
+    - cron: "7 * * * *"   # every hour at :07
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: notify-bots
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Load state
+        run: |
+          git fetch origin bot-state 2>/dev/null && git show origin/bot-state:state.json > "$RUNNER_TEMP/state.json" || echo '{}' > "$RUNNER_TEMP/state.json"
+          sha256sum "$RUNNER_TEMP/state.json" > "$RUNNER_TEMP/before.sha"
+      - name: Check calendar and notify
+        env:
+          STEPHEN_SECRET: ${{ secrets.STEPHEN_SECRET }}
+          BARUCH_SECRET: ${{ secrets.BARUCH_SECRET }}
+          NEHEMIAH_SECRET: ${{ secrets.NEHEMIAH_SECRET }}
+        run: node scripts/notify-bots.mjs "$RUNNER_TEMP/state.json"
+      - name: Save state
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --quiet -c "$RUNNER_TEMP/before.sha" 2>/dev/null && { echo "state unchanged"; exit 0; }
+          mkdir -p "$RUNNER_TEMP/st" && cd "$RUNNER_TEMP/st"
+          git init -q -b bot-state
+          cp "$RUNNER_TEMP/state.json" state.json
+          git add state.json
+          git -c user.name="bot-notify" -c user.email="actions@users.noreply.github.com" commit -qm "Bot notify state"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bot-state
