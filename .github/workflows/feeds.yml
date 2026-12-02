@@ -1,6 +1,5 @@
 name: Calendar feed and backups
-# Hourly: refresh the 2027 YA Master duties (if its CSV links are set), rebuild calendar.ics (subscribe link),
-# and back up every saved event to backups/. "Run workflow" on the Actions tab refreshes right away.
+# Hourly: rebuild calendar.ics (subscribe link) and back up every saved event to backups/. "Run workflow" on the Actions tab refreshes right away.
 on:
   schedule:
     - cron: "37 * * * *"
@@ -18,16 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Sync 2027 YA Master list
-        if: ${{ vars.MASTER_SCHEDULE_CSV != '' }}
-        env:
-          MASTER_SCHEDULE_CSV: ${{ vars.MASTER_SCHEDULE_CSV }}
-          MASTER_ROLES_CSV: ${{ vars.MASTER_ROLES_CSV }}
-        run: node scripts/sync-master.mjs
       - run: node scripts/build-feeds.mjs
       - name: Commit if changed
         run: |
-          git add -A calendar.ics backups master-events.json
+          git add -A calendar.ics backups
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git -c user.name="calendar-feeds" -c user.email="actions@users.noreply.github.com" commit -qm "Update calendar feed and backup"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done

@@ -552,7 +552,6 @@ function openEvent(ev) {
     ev.location ? el("p", {}, el("b", { text: "Where: " }), ev.location) : null,
     ev.notes ? el("p", { class: "notes", text: ev.notes }) : null,
     ev.source === "church" ? el("p", { class: "muted", text: "From the church calendar (calendar.online). Changes you make here are kept even when the daily sync runs." }) : null,
-    ev.source === "master" ? el("p", { class: "muted", text: "From the 2027 YA Master list (Schedule tab). Changes you make here are kept even when the list syncs." }) : null,
     ev.replaces ? el("p", { class: "muted", text: "Changed from the church calendar version." }) : null,
     isEditor() ? el("div", { class: "actions" },
       el("button", { class: "btn primary", onclick: () => openForm(ev), text: "Edit" }),
@@ -1186,10 +1185,6 @@ $("#main").addEventListener("touchend", e => { if (tx == null || state.view !== 
   fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
     state.churchEvents = j.events || []; state.churchUpdated = j.updated; merge(); render();
-  }).catch(() => {});
-  fetch("master-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
-    if (!j) return;
-    state.masterEvents = j.events || []; render();
   }).catch(() => {});
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
   store.subscribe(evs => { state.ownEvents = evs; merge(); state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render(); },

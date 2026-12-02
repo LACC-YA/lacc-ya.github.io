@@ -104,7 +104,7 @@ for (const f of readdirSync(new URL("backups/", ROOT))) if (/^\d{4}-\d{2}-\d{2}\
 const FROM = ymd(addDays(parse(today), -120)), TO = ymd(addDays(parse(today), 400));
 const replaced = new Set(own.filter(e => e.replaces).map(e => e.replaces));
 const all = [
-  ...feed("church-events.json"), ...feed("master-events.json")
+  ...feed("church-events.json")
 ].filter(e => !replaced.has(e.id)).concat(
   own.filter(e => !e.deleted).flatMap(ev => isRepeating(ev) ? occurrences(ev, FROM, TO) : [ev])
 ).filter(e => e.date && e.title && (e.endDate || e.date) >= FROM && e.date <= TO)

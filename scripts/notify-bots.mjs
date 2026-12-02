@@ -106,7 +106,7 @@ async function loadOwn() {
   return out;
 }
 const feedFile = f => existsSync(new URL(f, import.meta.url)) ? (JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8")).events || []) : [];
-const church = [...feedFile("../church-events.json"), ...feedFile("../master-events.json")]; // church calendar + 2027 YA Master list
+const church = feedFile("../church-events.json");
 const own = await loadOwn();
 const replaced = new Set(own.filter(e => e.replaces).map(e => e.replaces));
 const all = [
