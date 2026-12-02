@@ -1,0 +1,2868 @@
+{
+ "updated": "2026-12-02T08:49:12.611Z",
+ "source": "2027 YA Master",
+ "events": [
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-02_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-01-02",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-02_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-01-02",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-01-02_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-01-02",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-09_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-01-09",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-09_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-01-09",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-01-09_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-01-09",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": "2027-01-15",
+   "location": null,
+   "notes": "KR-P.Pedro / SPA-E.Jon / ENG-E.Shin",
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Bible Seminar",
+   "id": "m_2027-01-11_grand-bible-seminar",
+   "title": "Grand Bible Seminar",
+   "date": "2027-01-11",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-16_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-01-16",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-16_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-01-16",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-01-16_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-01-16",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-23_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-01-23",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-23_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-01-23",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-01-23_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-01-23",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-30_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-01-30",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-01-30_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-01-30",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-01-30_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-01-30",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-02-06_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-02-06",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-02-06_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-02-06",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-02-06_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-02-06",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": "2027-02-13",
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "STAFF",
+   "id": "m_2027-02-11_wc-staff-retreat",
+   "title": "WC Staff Retreat",
+   "date": "2027-02-11",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-02-13_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-02-13",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-02-13_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-02-13",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-02-13_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-02-13",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-02-20_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-02-20",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-02-20_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-02-20",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-02-20_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-02-20",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": "2027-02-28",
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "STAFF",
+   "id": "m_2027-02-26_usya-staff-retreat",
+   "title": "USYA Staff Retreat",
+   "date": "2027-02-26",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-02-27_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-02-27",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-02-27_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-02-27",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-02-27_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-02-27",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-03-06_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-03-06",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-03-06_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-03-06",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-03-06_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-03-06",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-03-13_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-03-13",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-03-13_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-03-13",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-03-13_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-03-13",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-03-20_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-03-20",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-03-20_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-03-20",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-03-20_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-03-20",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-03-27_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-03-27",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-03-27_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-03-27",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-03-27_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-03-27",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-04-03_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-04-03",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-04-03_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-04-03",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-04-03_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-04-03",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-04-10_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-04-10",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-04-10_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-04-10",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-04-10_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-04-10",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-04-17_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-04-17",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-04-17_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-04-17",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-04-17_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-04-17",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-04-24_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-04-24",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-04-24_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-04-24",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-04-24_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-04-24",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-01_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-05-01",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-01_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-05-01",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-05-01_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-05-01",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-08_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-05-08",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-08_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-05-08",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-05-08_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-05-08",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-15_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-05-15",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-15_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-05-15",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-05-15_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-05-15",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-22_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-05-22",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-22_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-05-22",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-05-22_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-05-22",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-29_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-05-29",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-05-29_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-05-29",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-05-29_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-05-29",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-06-05_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-06-05",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-06-05_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-06-05",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-06-05_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-06-05",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-06-12_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-06-12",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-06-12_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-06-12",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-06-12_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-06-12",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-06-19_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-06-19",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-06-19_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-06-19",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-06-19_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-06-19",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-06-26_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-06-26",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-06-26_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-06-26",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-06-26_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-06-26",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-03_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-07-03",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-03_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-07-03",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-07-03_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-07-03",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-10_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-07-10",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-10_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-07-10",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-07-10_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-07-10",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-17_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-07-17",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-17_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-07-17",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-07-17_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-07-17",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-24_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-07-24",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-24_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-07-24",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-07-24_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-07-24",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-31_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-07-31",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-07-31_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-07-31",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-07-31_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-07-31",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-08-07_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-08-07",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-08-07_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-08-07",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-08-07_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-08-07",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-08-14_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-08-14",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-08-14_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-08-14",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-08-14_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-08-14",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-08-21_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-08-21",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-08-21_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-08-21",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-08-21_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-08-21",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-08-28_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-08-28",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-08-28_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-08-28",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-08-28_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-08-28",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-09-04_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-09-04",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-09-04_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-09-04",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-09-04_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-09-04",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-09-11_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-09-11",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-09-11_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-09-11",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-09-11_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-09-11",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-09-18_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-09-18",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-09-18_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-09-18",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-09-18_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-09-18",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-09-25_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-09-25",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-09-25_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-09-25",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-09-25_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-09-25",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-02_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-10-02",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-02_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-10-02",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-10-02_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-10-02",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-09_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-10-09",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-09_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-10-09",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-10-09_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-10-09",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-16_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-10-16",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-16_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-10-16",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-10-16_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-10-16",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-23_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-10-23",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-23_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-10-23",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-10-23_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-10-23",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-30_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-10-30",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-10-30_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-10-30",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-10-30_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-10-30",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-11-06_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-11-06",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-11-06_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-11-06",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-11-06_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-11-06",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-11-13_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-11-13",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-11-13_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-11-13",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-11-13_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-11-13",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-11-20_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-11-20",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-11-20_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-11-20",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-11-20_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-11-20",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-11-27_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-11-27",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-11-27_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-11-27",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-11-27_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-11-27",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-12-04_cook",
+   "title": "Cooking - Faith (S)",
+   "date": "2027-12-04",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-12-04_clean",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-12-04",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-12-04_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-12-04",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Brothers",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-12-11_cook",
+   "title": "Cooking - Faith (B)",
+   "date": "2027-12-11",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-12-11_clean",
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-12-11",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-12-11_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-12-11",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-12-18_cook",
+   "title": "Cooking - Love (B)",
+   "date": "2027-12-18",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-12-18_clean",
+   "title": "Cleaning - Love (S)",
+   "date": "2027-12-18",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-12-18_ya-all-together",
+   "title": "YA All Together (E. Jonas)",
+   "date": "2027-12-18",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Sisters",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-12-25_cook",
+   "title": "Cooking - Love (S)",
+   "date": "2027-12-25",
+   "source": "master"
+  },
+  {
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": "Love Brothers",
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "category": "Details",
+   "id": "m_2027-12-25_clean",
+   "title": "Cleaning - Love (B)",
+   "date": "2027-12-25",
+   "source": "master"
+  },
+  {
+   "allDay": false,
+   "start": "19:30",
+   "end": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "category": "Young Adults",
+   "id": "m_2027-12-25_ya-group-fellowship",
+   "title": "YA Group Fellowship (E. Jonas)",
+   "date": "2027-12-25",
+   "source": "master"
+  }
+ ]
+}

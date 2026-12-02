@@ -81,6 +81,8 @@ const state = {
   events: [],
   ownEvents: [],
   churchEvents: [],
+  masterEvents: [],
+  announcement: null,
   churchUpdated: null,
   user: null,
   editors: [],
@@ -152,13 +154,22 @@ async function firebaseStore() {
       }
     },
     signOut: () => fb.signOut(auth),
-    add: ev => fb.addDoc(evCol, { ...clean(ev), ...stamp() }),
+    add: async ev => (await fb.addDoc(evCol, { ...clean(ev), ...stamp() })).id,
     async addMany(list) {
+      const ids = [];
       for (let i = 0; i < list.length; i += 400) {
         const b = fb.writeBatch(db);
-        list.slice(i, i + 400).forEach(ev => b.set(fb.doc(evCol), { ...clean(ev), ...stamp() }));
+        list.slice(i, i + 400).forEach(ev => { const r = fb.doc(evCol); ids.push(r.id); b.set(r, { ...clean(ev), ...stamp() }); });
         await b.commit();
       }
+      return ids;
+    },
+    subscribeAnnouncement: cb => fb.onSnapshot(fb.doc(db, "config", "announcement"), s => cb(s.exists() ? s.data() : null), () => cb(null)),
+    setAnnouncement: data => fb.setDoc(fb.doc(db, "config", "announcement"), { ...data, updatedAt: fb.serverTimestamp(), updatedBy: auth.currentUser?.email || null }),
+    logHistory: entry => fb.addDoc(fb.collection(db, "history"), { ...entry, at: fb.serverTimestamp(), by: auth.currentUser?.email || null }),
+    async loadHistory() {
+      const s = await fb.getDocs(fb.query(fb.collection(db, "history"), fb.orderBy("at", "desc"), fb.limit(150)));
+      return s.docs.map(d => { const x = d.data(); return { id: d.id, ...x, at: x.at?.toDate ? x.at.toDate() : new Date() }; });
     },
     async updateMany(pairs) { // [{id, data}]
       for (let i = 0; i < pairs.length; i += 400) {
@@ -179,16 +190,21 @@ async function firebaseStore() {
 }
 
 function demoStore() {
-  let events = sampleEvents(), listeners = [], authCb = null, n = 1000;
+  let events = sampleEvents(), listeners = [], authCb = null, n = 1000, ann = null, annCb = null;
+  const hist = [];
   const emit = () => listeners.forEach(cb => cb(events.map(e => ({ ...e }))));
   return {
     subscribe(cb) { listeners.push(cb); setTimeout(() => cb(events.map(e => ({ ...e }))), 50); },
     onAuth(cb) { authCb = cb; cb(null); },
     async signIn() { state.editors = ["editor@example.com"]; authCb({ email: OWNER, displayName: "Noah (demo)" }); },
     async signOut() { authCb(null); },
-    async add(ev) { events.push({ ...clean(ev), id: "d" + n++ }); emit(); },
-    async addMany(list) { list.forEach(ev => events.push({ ...clean(ev), id: "d" + n++ })); emit(); },
-    async updateMany(pairs) { pairs.forEach(p => { const i = events.findIndex(e => e.id === p.id); if (i >= 0) events[i] = { ...clean(p.data), id: p.id }; }); emit(); },
+    async add(ev) { const id = "d" + n++; events.push({ ...clean(ev), id }); emit(); return id; },
+    async addMany(list) { const ids = list.map(ev => { const id = "d" + n++; events.push({ ...clean(ev), id }); return id; }); emit(); return ids; },
+    subscribeAnnouncement(cb) { annCb = cb; setTimeout(() => cb(ann), 60); },
+    async setAnnouncement(data) { ann = data.text ? data : null; annCb && annCb(ann); },
+    async logHistory(entry) { hist.unshift({ ...entry, id: "h" + n++, at: new Date(), by: OWNER }); },
+    async loadHistory() { return hist; },
+    async updateMany(pairs) { pairs.forEach(p => { const i = events.findIndex(e => e.id === p.id); if (i >= 0) events[i] = { ...clean(p.data), id: p.id }; else events.push({ ...clean(p.data), id: p.id }); }); emit(); },
     async removeMany(ids) { events = events.filter(e => !ids.includes(e.id)); emit(); },
     async setEditors(emails) { state.editors = emails; authCb({ email: OWNER, displayName: "Noah (demo)" }); }
   };
@@ -236,7 +252,7 @@ function rebuild() {
   // church events that editors changed/moved/deleted are replaced by a saved copy (replaces: <church id>)
   const replaced = new Set(state.ownEvents.filter(e => e.replaces).map(e => e.replaces));
   const own = state.ownEvents.filter(e => !e.deleted);
-  state.events = [...state.churchEvents.filter(e => !replaced.has(e.id)), ...own.flatMap(ev => isRepeating(ev) ? occurrences(ev, from, to) : [ev])];
+  state.events = [...state.churchEvents, ...state.masterEvents].filter(e => !replaced.has(e.id)).concat(own.flatMap(ev => isRepeating(ev) ? occurrences(ev, from, to) : [ev]));
 }
 function render() {
   rebuild();
@@ -438,6 +454,8 @@ function renderAuth() {
     return;
   }
   if (isEditor()) {
+    a.append(el("button", { class: "btn ghost small", onclick: openAnnouncement, text: "Announcement" }));
+    a.append(el("button", { class: "btn ghost small", onclick: openHistory, text: "History" }));
     a.append(el("button", { class: "btn ghost small", onclick: openBulk, text: "Bulk add" }));
     if (isOwner()) a.append(el("button", { class: "btn ghost small", onclick: openEditors, text: "Editors" }));
   } else {
@@ -513,6 +531,7 @@ function occurrences(ev, from, to) {
   }
   return out;
 }
+const isFeed = ev => ev.source === "church" || ev.source === "master";
 const isRepeating = ev => !!(ev.repeat && ev.repeat.rule && ev.repeat.rule !== "none");
 const masterOf = ev => ev.masterId ? state.ownEvents.find(m => m.id === ev.masterId) : ev;
 
@@ -530,13 +549,14 @@ function openEvent(ev) {
     ev.location ? el("p", {}, el("b", { text: "Where: " }), ev.location) : null,
     ev.notes ? el("p", { class: "notes", text: ev.notes }) : null,
     ev.source === "church" ? el("p", { class: "muted", text: "From the church calendar (calendar.online). Changes you make here are kept even when the daily sync runs." }) : null,
+    ev.source === "master" ? el("p", { class: "muted", text: "From the 2027 YA Master list (Schedule tab). Changes you make here are kept even when the list syncs." }) : null,
     ev.replaces ? el("p", { class: "muted", text: "Changed from the church calendar version." }) : null,
     isEditor() ? el("div", { class: "actions" },
       el("button", { class: "btn primary", onclick: () => openForm(ev), text: "Edit" }),
       el("button", { class: "btn", onclick: () => openForm(plainCopy(ev)), text: "Duplicate" }),
       el("button", { class: "btn danger", onclick: () => confirmDelete(ev), text: "Delete" }),
-      ev.replaces && state.churchEvents.some(c => c.id === ev.replaces)
-        ? el("button", { class: "btn", text: "Restore church version", onclick: async () => {
+      ev.replaces && [...state.churchEvents, ...state.masterEvents].some(c => c.id === ev.replaces)
+        ? el("button", { class: "btn", text: state.masterEvents.some(c => c.id === ev.replaces) ? "Restore master list version" : "Restore church version", onclick: async () => {
             try { await store.removeMany([ev.id]); dlg.close(); toast("Restored"); } catch (x) { toast("Couldn't restore: " + (x.code || x.message)); } } })
         : null) : null
   );
@@ -552,7 +572,7 @@ function confirmDelete(ev) {
   const master = masterOf(ev);
   const rec = ev.masterId && master;
   const series = !rec ? legacySeries(ev) : [];
-  if (ev.source === "church") {
+  if (isFeed(ev)) {
     openDialog(
       el("h2", { text: "Delete event?" }),
       el("p", { text: `${ev.title} — ${fmtDateLong(ev.date)}` }),
@@ -651,7 +671,7 @@ function openForm(ev) {
     field("Repeat until", f.until, "wide"));
   const untilWrap = repWrap.lastChild;
   const syncRep = () => {
-    repWrap.hidden = (isOcc && scope.value === "one") || isLegacy || ev.source === "church";
+    repWrap.hidden = (isOcc && scope.value === "one") || isLegacy || isFeed(ev);
     f.ends.closest("label").hidden = f.repeat.value === "none";
     untilWrap.hidden = f.repeat.value === "none" || f.ends.value === "never";
   };
@@ -674,7 +694,7 @@ function openForm(ev) {
     };
     if (repeat && repeat.until && repeat.until < data.date) return showErr("'Repeat until' is before the start date.");
     try {
-      if (editing && ev.source === "church") {
+      if (editing && isFeed(ev)) {
         await store.add({ ...data, replaces: ev.id, repeat });
         toast("Saved");
       } else if (!editing) {
@@ -883,7 +903,7 @@ async function moveEvent(ev, delta) {
       await store.updateMany([{ id: master.id, data: { ...strip(master), repeat: { ...master.repeat, exdates: [...(master.repeat.exdates || []), ev.date] } } }]);
       const { repeat, ...rest } = strip(ev);
       await store.add({ ...rest, date: nd, endDate: ne, repeat: null });
-    } else if (ev.source === "church") {
+    } else if (isFeed(ev)) {
       await store.add(overrideOf(ev, { date: nd, endDate: ne }));
     } else {
       await store.updateMany([{ id: ev.id, data: { ...strip(ev), date: nd, endDate: ne } }]);
@@ -945,11 +965,128 @@ function renderCatPanel() {
 $("#catBtn").onclick = e => { e.stopPropagation(); const p = $("#catPanel"); p.hidden = !p.hidden; if (!p.hidden) renderCatPanel(); };
 document.addEventListener("click", e => { const p = $("#catPanel"); if (!p.hidden && !p.contains(e.target)) p.hidden = true; });
 
+// ---------- undo + change history ----------
+// Every change goes through the store; we remember what each change replaced so it can be undone,
+// and record it (who / when / what) in the "history" collection for editors.
+let batch = null; // changes since the last toast
+const snap = id => { const e = state.ownEvents.find(x => x.id === id); return e ? JSON.parse(JSON.stringify(e)) : null; };
+const brief = e => e ? { title: e.title || "", date: e.date || "", deleted: !!e.deleted } : null;
+function instrument(s) {
+  const raw = { ...s };
+  const rec = c => { (batch ||= { changes: [], at: Date.now() }).changes.push(c); };
+  s.add = async ev => { const id = await raw.add(ev); rec({ type: "add", id, after: ev }); return id; };
+  s.addMany = async list => { const ids = await raw.addMany(list); ids.forEach((id, i) => rec({ type: "add", id, after: list[i] })); return ids; };
+  s.updateMany = async pairs => { const before = pairs.map(p => snap(p.id)); await raw.updateMany(pairs); pairs.forEach((p, i) => rec({ type: before[i] ? "update" : "add", id: p.id, before: before[i], after: p.data })); };
+  s.removeMany = async ids => { const before = ids.map(snap); await raw.removeMany(ids); ids.forEach((id, i) => rec({ type: "remove", id, before: before[i] })); };
+  s.raw = raw;
+  return s;
+}
+// Closes the current batch: saves it to history and returns it (for the Undo button).
+function closeBatch(label) {
+  const b = batch; batch = null;
+  if (!b || !b.changes.length) return null;
+  const changes = b.changes.map(c => ({ type: c.type, id: c.id, before: c.before ? cleanForLog(c.before) : null, after: c.after ? cleanForLog(c.after) : null }));
+  store.logHistory?.({ label, changes: changes.slice(0, 60), count: changes.length }).catch(() => {});
+  return b;
+}
+const cleanForLog = e => { const o = {}; for (const [k, v] of Object.entries(e)) if (v !== undefined && !["updatedAt", "id", "masterId"].includes(k)) o[k] = v; return o; };
+const stripMeta = e => { const { id, masterId, updatedAt, updatedBy, ...rest } = e; return rest; };
+async function undoBatch(b, label) {
+  // reverse order: re-create what was removed, put back what was changed, remove what was added
+  const restore = [], remove = [];
+  for (const c of [...b.changes].reverse()) {
+    if (c.type === "add") remove.push(c.id);
+    else if (c.before) restore.push({ id: c.id, data: stripMeta(c.before) });
+  }
+  try {
+    if (restore.length) await store.raw.updateMany(restore);
+    if (remove.length) await store.raw.removeMany(remove);
+    store.logHistory?.({ label: "Undid: " + label, changes: [...restore.map(r => ({ type: "restore", id: r.id, after: cleanForLog(r.data) })), ...remove.map(id => ({ type: "remove", id }))].slice(0, 60), count: restore.length + remove.length }).catch(() => {});
+    toast("Undone", true);
+  } catch (e) { toast("Couldn't undo: " + (e.code || e.message), true); }
+}
+
+function openHistory() {
+  const box = el("div", { class: "hist" }, el("p", { class: "muted", text: "Loading…" }));
+  openDialog(el("h2", { text: "Change history" }), el("p", { class: "muted", text: "The last 150 changes made by editors. Deleted events can be brought back from here." }), box);
+  store.loadHistory().then(list => {
+    if (!list.length) { box.replaceChildren(el("p", { class: "muted", text: "No changes recorded yet." })); return; }
+    box.replaceChildren(...list.map(h => {
+      const when = h.at.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      const who = (h.by || "someone").split("@")[0];
+      const removed = (h.changes || []).filter(c => c.type === "remove" && c.before);
+      const lines = (h.changes || []).slice(0, 6).map(c => {
+        const e = c.after || c.before || {};
+        const verb = { add: "Added", update: "Changed", remove: "Removed", restore: "Restored" }[c.type] || c.type;
+        const moved = c.type === "update" && c.before && c.after && c.before.date !== c.after.date ? ` (${c.before.date} → ${c.after.date})` : "";
+        return el("li", { text: `${verb}: ${e.title || "event"}${e.date && !moved ? " · " + e.date : ""}${moved}` });
+      });
+      if ((h.count || 0) > 6) lines.push(el("li", { class: "muted", text: `…and ${h.count - 6} more` }));
+      return el("div", { class: "hrow" },
+        el("div", { class: "hhead" }, el("b", { text: h.label || "Change" }), el("span", { class: "muted", text: ` · ${who} · ${when}` })),
+        el("ul", {}, lines),
+        removed.length ? el("button", { class: "btn small", text: removed.length > 1 ? `Bring back ${removed.length} deleted` : "Bring back deleted event", onclick: async () => {
+          try { await store.updateMany(removed.map(c => ({ id: c.id, data: stripMeta(c.before) }))); toast(`Brought back ${removed.length} event${removed.length > 1 ? "s" : ""}`); }
+          catch (e) { toast("Couldn't restore: " + (e.code || e.message), true); }
+        } }) : null);
+    }));
+  }).catch(e => box.replaceChildren(el("p", { class: "err", text: "Couldn't load history: " + (e.code || e.message) })));
+}
+
+// ---------- announcement banner ----------
+function renderAnnouncement() {
+  const bar = $("#announce"), a = state.announcement;
+  const dismissed = localStorageGet("annDismissed");
+  const key = a ? (a.text + "|" + (a.until || "")) : "";
+  const expired = a && a.until && a.until < todayStr();
+  if (!a || !a.text || expired || dismissed === key) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.replaceChildren(el("span", { class: "aicon", text: "📣" }), el("span", { class: "atext", text: a.text }),
+    el("button", { class: "ax", "aria-label": "Hide announcement", text: "×", onclick: () => { localStorageSet("annDismissed", key); renderAnnouncement(); } }));
+}
+function openAnnouncement() {
+  const a = state.announcement || {};
+  const text = el("textarea", { rows: 3, maxlength: 300, placeholder: "e.g. Winter retreat sign-ups are due this Friday!" });
+  text.value = a.text || "";
+  const until = el("input", { type: "date", value: a.until || "" });
+  const msg = el("p", { class: "err", hidden: true });
+  const save = async data => {
+    try { await store.setAnnouncement(data); localStorageSet("annDismissed", ""); dlg.close(); toast(data.text ? "Announcement posted" : "Announcement removed", true); }
+    catch (e) { msg.textContent = "Couldn't save: " + (e.code || e.message); msg.hidden = false; }
+  };
+  openDialog(el("h2", { text: "Announcement" }),
+    el("p", { class: "muted", text: "Shows at the top of the calendar for everyone. Leave the date empty to keep it up until you remove it." }),
+    field("Message", text, "wide"), field("Hide after (optional)", until, "wide"), msg,
+    el("div", { class: "actions" },
+      el("button", { class: "btn primary", text: "Post", onclick: () => text.value.trim() ? save({ text: text.value.trim(), until: until.value || null }) : (msg.textContent = "Write a message first.", msg.hidden = false) }),
+      a.text ? el("button", { class: "btn danger", text: "Remove", onclick: () => save({ text: "", until: null }) }) : null,
+      el("button", { class: "btn", text: "Cancel", onclick: () => dlg.close() })));
+}
+
+// ---------- subscribe in Google / Apple calendar ----------
+function openSubscribe() {
+  const https = new URL("calendar.ics", location.href).href.split("?")[0];
+  const webcal = https.replace(/^https?:/, "webcal:");
+  const copy = el("button", { class: "btn", text: "Copy link", onclick: async () => {
+    try { await navigator.clipboard.writeText(https); copy.textContent = "Copied ✓"; } catch { prompt("Copy this link:", https); } } });
+  openDialog(el("h2", { text: "Add to my calendar" }),
+    el("p", { text: "Subscribe once and the YA calendar shows up inside your own calendar app. It updates by itself." }),
+    el("div", { class: "subrow" }, el("b", { text: "iPhone, iPad or Mac" }), el("a", { class: "btn primary", href: webcal, text: "Subscribe" })),
+    el("div", { class: "subrow" }, el("b", { text: "Google Calendar" }),
+      el("a", { class: "btn primary", href: "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal), target: "_blank", rel: "noopener", text: "Add to Google" })),
+    el("p", { class: "muted", text: "On an Android phone, open the Google link in a browser (not the app), add it there, and it will sync to your phone. Google can take up to a day to pick up changes; Apple checks about every hour." }),
+    el("div", { class: "subrow" }, el("b", { text: "Other apps (Outlook…)" }), copy),
+    el("p", { class: "muted", text: "Paste the link into your app's \"Subscribe from web / Add calendar from URL\" option." }));
+}
+
 // ---------- misc ----------
 let toastT;
-function toast(m) {
+// Every change ends with a toast; that is where its history entry is saved and Undo is offered.
+function toast(m, noUndo) {
+  const b = noUndo ? (batch = null) : closeBatch(m);
   let t = $(".toast"); if (!t) { t = el("div", { class: "toast" }); document.body.append(t); }
-  t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600);
+  t.replaceChildren(...[el("span", { text: m }), b ? el("button", { class: "undo", text: "Undo", onclick: () => { t.classList.remove("on"); undoBatch(b, m); } }) : null].filter(Boolean));
+  t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), b ? 7000 : 2600);
 }
 function setStatus(m) { const s = $("#status"); s.textContent = m || ""; s.hidden = !m; }
 
@@ -1013,6 +1150,7 @@ $("#next").onclick = () => shift(1);
 $("#today").onclick = () => { if (state.view === "month") goMonth(new Date()); else { state.cursor = new Date(); render(); } };
 $("#fab").onclick = () => openForm({ date: state.view === "month" && state.cursor.getMonth() !== new Date().getMonth() ? ymd(new Date(state.cursor.getFullYear(), state.cursor.getMonth(), 1)) : todayStr() });
 $("#printBtn").onclick = printMonth;
+$("#subBtn").onclick = openSubscribe;
 $("#dutyToggle").onclick = () => { state.dutiesOnly = !state.dutiesOnly; render(); };
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
   if (state.view === b.dataset.view) return;
@@ -1034,7 +1172,7 @@ $("#main").addEventListener("touchend", e => { if (tx == null || state.view !== 
 (async function start() {
   render();
   try {
-    store = DEMO ? demoStore() : await firebaseStore();
+    store = instrument(DEMO ? demoStore() : await firebaseStore());
     if (DEMO) setStatus("Demo mode — sample events, nothing is saved.");
   } catch (e) {
     setStatus("Couldn't connect to the calendar. Check your connection and reload.");
@@ -1046,6 +1184,11 @@ $("#main").addEventListener("touchend", e => { if (tx == null || state.view !== 
     if (!j) return;
     state.churchEvents = j.events || []; state.churchUpdated = j.updated; merge(); render();
   }).catch(() => {});
+  fetch("master-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return;
+    state.masterEvents = j.events || []; render();
+  }).catch(() => {});
+  store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
   store.subscribe(evs => { state.ownEvents = evs; merge(); state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render(); },
     e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
 })();

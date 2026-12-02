@@ -105,7 +105,8 @@ async function loadOwn() {
   } while (pageToken);
   return out;
 }
-const church = JSON.parse(readFileSync(new URL("../church-events.json", import.meta.url), "utf8")).events || [];
+const feedFile = f => existsSync(new URL(f, import.meta.url)) ? (JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8")).events || []) : [];
+const church = [...feedFile("../church-events.json"), ...feedFile("../master-events.json")]; // church calendar + 2027 YA Master list
 const own = await loadOwn();
 const replaced = new Set(own.filter(e => e.replaces).map(e => e.replaces));
 const all = [

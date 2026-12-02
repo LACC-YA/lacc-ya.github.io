@@ -238,3 +238,22 @@ textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size
 body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; }
 .drag-ghost { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: .9; box-shadow: 0 8px 20px rgba(0,0,0,.25); margin: 0 !important; }
 .bg.drop, .wday.drop { background: #e4e9ff !important; outline: 2px dashed var(--accent); outline-offset: -2px; }
+
+/* announcement banner */
+.announce { display: flex; align-items: center; gap: 10px; padding: 9px 18px; background: #fff4d1; border-bottom: 1px solid #f0dd9c; color: #5a4300; font-size: 14px; font-weight: 600; }
+.announce .atext { flex: 1; white-space: pre-wrap; }
+.announce .ax { border: 0; background: none; font-size: 20px; color: #8a6d1a; line-height: 1; padding: 0 4px; }
+
+/* toast with undo */
+.toast { display: flex; align-items: center; gap: 14px; }
+.toast.on { pointer-events: auto; }
+.toast .undo { border: 0; background: none; color: #9fb4ff; font-weight: 700; font-size: 14px; padding: 0; }
+
+/* history + subscribe dialogs */
+.hist { display: flex; flex-direction: column; gap: 10px; max-height: 60vh; overflow: auto; margin-top: 8px; }
+.hrow { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.hrow ul { margin: 4px 0 6px; padding-left: 18px; font-size: 13px; }
+.subrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.subrow a.btn { text-decoration: none; }
+@media (max-width: 640px) { .announce { padding: 7px 12px; font-size: 13px; } }
+@media print { .announce { display: none !important; } }

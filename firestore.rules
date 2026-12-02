@@ -34,6 +34,19 @@ service cloud.firestore {
       allow write: if isOwner() && request.resource.data.emails is list;
     }
 
+    // Announcement banner: everyone can read it; editors post or remove it.
+    match /config/announcement {
+      allow read: if true;
+      allow write: if isEditor() && request.resource.data.text is string && request.resource.data.text.size() <= 300;
+    }
+
+    // Change history: editors add entries and read them; nobody can edit or erase them.
+    match /history/{id} {
+      allow read: if isEditor();
+      allow create: if isEditor();
+      allow update, delete: if false;
+    }
+
     // Everything else is locked.
     match /{document=**} {
       allow read, write: if false;
