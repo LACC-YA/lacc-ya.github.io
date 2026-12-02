@@ -473,7 +473,11 @@ function openDialog(...content) {
   dlg.replaceChildren(el("button", { class: "x", "aria-label": "Close", onclick: () => dlg.close(), text: "×" }), ...content.flat().filter(Boolean));
   if (!dlg.open) dlg.showModal();
 }
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+// close when clicking the dark backdrop — but only if the press also started there,
+// so selecting text in a field and releasing outside the box doesn't close it
+let downOnBackdrop = false;
+dlg.addEventListener("pointerdown", e => { downOnBackdrop = e.target === dlg; });
+dlg.addEventListener("click", e => { if (e.target === dlg && downOnBackdrop) dlg.close(); downOnBackdrop = false; });
 
 function openDay(ds) {
   const evs = eventsOn(ds);
