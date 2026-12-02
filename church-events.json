@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T04:30:42.765Z",
+ "updated": "2026-12-02T10:59:08.819Z",
  "source": "calendar.online",
  "events": [
   {
@@ -7313,6 +7313,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG4624318529",
+   "title": "Dish: B.Anthony",
+   "date": "2026-12-06",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "who": "B.Anthony",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2918901434",
    "title": "Sunday Service (P.Ezra)",
    "date": "2026-12-06",
@@ -7466,6 +7483,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG4624320089",
+   "title": "Dish: B.Jason",
+   "date": "2026-12-13",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "who": "B.Jason",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2918901435",
    "title": "Sunday Service (P.Jacob)",
    "date": "2026-12-13",
@@ -7563,6 +7597,23 @@
    ],
    "kind": "event",
    "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4624320342",
+   "title": "Dish: B.Carlos",
+   "date": "2026-12-20",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "who": "B.Carlos",
    "location": null,
    "category": "Details",
    "source": "church"
@@ -7733,6 +7784,23 @@
    ],
    "kind": "event",
    "who": null,
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4624322495",
+   "title": "Dish: B.Noel",
+   "date": "2026-12-27",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "who": "B.Noel",
    "location": null,
    "category": "Details",
    "source": "church"
