@@ -645,6 +645,16 @@ function openForm(ev) {
     f.repeat.value = keep;
   };
   fillRepeat(); f.date.addEventListener("change", fillRepeat);
+  // End date / Repeat until: open their pickers in the start date's month, not today's
+  const syncDates = () => {
+    const s = f.date.value; if (!s) return;
+    f.endDate.min = s; f.until.min = s;
+    if (f.endDate.value && f.endDate.value < s) f.endDate.value = "";
+    if (f.until.value < s) f.until.value = ymd(addMonths(parse(s), 3));
+  };
+  const primeEnd = () => { if (!f.endDate.value && f.date.value) f.endDate.value = f.date.value; };
+  ["pointerdown", "focus", "keydown"].forEach(t => f.endDate.addEventListener(t, primeEnd));
+  f.date.addEventListener("change", syncDates); syncDates();
   f.ends.value = mRep && mRep.until ? "on" : "never";
   f.kind.value = ev.kind || "event";
   f.category.value = catOf(ev);
@@ -1150,7 +1160,10 @@ $("#pYear").onchange = pickPeriod;
 $("#prev").onclick = () => shift(-1);
 $("#next").onclick = () => shift(1);
 $("#today").onclick = () => { if (state.view === "month") goMonth(new Date()); else { state.cursor = new Date(); render(); } };
-$("#fab").onclick = () => openForm({ date: state.view === "month" && state.cursor.getMonth() !== new Date().getMonth() ? ymd(new Date(state.cursor.getFullYear(), state.cursor.getMonth(), 1)) : todayStr() });
+$("#fab").onclick = () => {
+  const c = state.cursor, now = new Date();
+  openForm({ date: c.getFullYear() === now.getFullYear() && c.getMonth() === now.getMonth() ? todayStr() : ymd(new Date(c.getFullYear(), c.getMonth(), 1)) });
+};
 $("#printBtn").onclick = printMonth;
 $("#subBtn").onclick = openSubscribe;
 $("#dutyToggle").onclick = () => { state.dutiesOnly = !state.dutiesOnly; render(); };
