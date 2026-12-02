@@ -233,6 +233,49 @@ textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size
   .print-area .legend { padding: 6px 0 0; margin: 0; font-size: 9px; }
 }
 
+/* ---------- dark mode (html[data-theme="dark"]; set from the device setting or the ☀/☾ button) ---------- */
+html[data-theme="dark"] { color-scheme: dark;
+  --bg: #0e1320; --card: #161c2a; --ink: #e5e8f0; --muted: #98a1b6; --line: #283043;
+  --brand: #0a1020; --accent: #7f8ff0; --today: #2a2816; }
+html[data-theme="dark"] body { background: var(--bg); }
+html[data-theme="dark"] .icon-btn, html[data-theme="dark"] .btn, html[data-theme="dark"] .seg, html[data-theme="dark"] .chip,
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { background-color: #1c2333; color: var(--ink); }
+html[data-theme="dark"] .period select { background-color: transparent; }
+html[data-theme="dark"] .period select:hover { background-color: #1c2333; }
+html[data-theme="dark"] .btn.primary { background: var(--accent); color: #0b1020; }
+html[data-theme="dark"] .btn.danger { color: #ff8a80; border-color: #5a2a2a; }
+html[data-theme="dark"] .seg.on, html[data-theme="dark"] .chip.on { background: #3a4a7a; border-color: #3a4a7a; color: #fff; }
+html[data-theme="dark"] .chip.faith.on { background: var(--faith); } html[data-theme="dark"] .chip.love.on { background: var(--love); }
+html[data-theme="dark"] .chip.duty.on { background: #555; }
+html[data-theme="dark"] .catpanel { background: #161c2a; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+html[data-theme="dark"] .dow { background: #121827; }
+html[data-theme="dark"] .bg:hover { background: #1a2131; }
+html[data-theme="dark"] .bg.out, html[data-theme="dark"] .bg.blank, html[data-theme="dark"] .bg.blank:hover { background: #111725; }
+html[data-theme="dark"] .bg.today { background: var(--today); }
+html[data-theme="dark"] .num.out, html[data-theme="dark"] .empty { color: #4d5670; }
+html[data-theme="dark"] .num.is-today { color: #0b1020; }
+html[data-theme="dark"] .ev[style*="--bg:#232a3a"] { border-color: #3a4357; border-left-color: var(--ac); }
+html[data-theme="dark"] .gdot { box-shadow: 0 0 0 1.5px #161c2a; }
+html[data-theme="dark"] .bg.drop, html[data-theme="dark"] .wday.drop { background: #26305a !important; }
+html[data-theme="dark"] .month::after { opacity: .13; }
+html[data-theme="dark"] dialog { background: #161c2a; color: var(--ink); }
+html[data-theme="dark"] .notes { background: #1c2333; }
+html[data-theme="dark"] .gtag.duty { background: #2a3142 !important; color: #c9cfdd !important; }
+html[data-theme="dark"] .lrow { background: var(--card); }
+html[data-theme="dark"] .status, html[data-theme="dark"] .announce { background: #3a3110; border-color: #5c4d18; color: #ffe28a; }
+html[data-theme="dark"] .announce .ax { color: #ffe28a; }
+html[data-theme="dark"] .toast { background: #e5e8f0; color: #0e1320; }
+html[data-theme="dark"] .toast .undo { color: #3b4fd0; }
+html[data-theme="dark"] .sw.dutysw { background: #161c2a; }
+html[data-theme="dark"] .sticky-head { box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.theme-btn { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font-size: 17px; line-height: 1; display: inline-grid; place-items: center; }
+.theme-btn:hover { background: rgba(255,255,255,.12); }
+.top-right { display: flex; align-items: center; gap: 8px; }
+@media print { html[data-theme="dark"] { --bg: #f6f7fb; --card: #fff; --ink: #1c2233; --muted: #6a7187; --line: #e3e6ef; --brand: #1f2a44; --today: #fff6d6; } html[data-theme="dark"] .print-area .dow { background: #fafbfe; color: #6a7187; }
+  html[data-theme="dark"] .print-area .bg { background: #fff; } html[data-theme="dark"] .print-area .bg.out { background: #f8f9fc; }
+  html[data-theme="dark"] .print-area .num.out { color: #b5bacb; } html[data-theme="dark"] .print-area .month::after { opacity: .09; }
+  html[data-theme="dark"] .print-area .legend .sw.dutysw { background: #fff; } }
+
 /* drag & drop */
 .can-drag { cursor: grab; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; }

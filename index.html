@@ -10,7 +10,12 @@
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="alternate icon" type="image/png" href="logo.png">
-<link rel="stylesheet" href="style.css?v=202612021050">
+<script>
+  (function () { try { var t = localStorage.getItem("yacal.theme"); } catch (e) {}
+    var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
+</script>
+<link rel="stylesheet" href="style.css?v=202612021417">
 </head>
 <body>
 <div class="sticky-head">
@@ -22,7 +27,7 @@
     <span class="sub">YA · Faith · Love</span>
     </div>
   </div>
-  <div class="auth" id="auth"></div>
+  <div class="top-right"><button id="themeBtn" class="theme-btn" aria-label="Switch light or dark mode"></button><div class="auth" id="auth"></div></div>
 </header>
 
 <nav class="toolbar">
@@ -76,6 +81,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612021050"></script>
+<script type="module" src="app.js?v=202612021417"></script>
 </body>
 </html>

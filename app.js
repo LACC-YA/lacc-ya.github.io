@@ -12,16 +12,19 @@ const firebaseConfig = {
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
 const GROUPS = ["YA", "Faith", "Love"];
-const CATEGORIES = [ // display order everywhere
-  { name: "Bible Seminar", bg: "#4e5c2e", fg: "#ffffff", accent: "#4e5c2e" },
-  { name: "Church", bg: "#f2dcd8", fg: "#6b2a22", accent: "#b4544a" },
-  { name: "Young Adults", bg: "#dde5f0", fg: "#1f2a3d", accent: "#7d93b8" },
-  { name: "Details", bg: "#ffffff", fg: "#111111", accent: "#9aa0aa" },
-  { name: "STAFF", bg: "#4b8297", fg: "#ffffff", accent: "#4b8297" }
+const CATEGORIES = [ // display order everywhere; d* = dark mode colors
+  { name: "Bible Seminar", bg: "#4e5c2e", fg: "#ffffff", accent: "#4e5c2e", dbg: "#4e5c2e", dfg: "#ffffff", dac: "#8fa35a" },
+  { name: "Church", bg: "#f2dcd8", fg: "#6b2a22", accent: "#b4544a", dbg: "#4a2622", dfg: "#f7d9d3", dac: "#c9685d" },
+  { name: "Young Adults", bg: "#dde5f0", fg: "#1f2a3d", accent: "#7d93b8", dbg: "#28354d", dfg: "#dde6f5", dac: "#7d93b8" },
+  { name: "Details", bg: "#ffffff", fg: "#111111", accent: "#9aa0aa", dbg: "#232a3a", dfg: "#e5e8f0", dac: "#8a92a3" },
+  { name: "STAFF", bg: "#4b8297", fg: "#ffffff", accent: "#4b8297", dbg: "#3d6f82", dfg: "#ffffff", dac: "#6fb0c8" }
 ];
 const catOf = ev => CATEGORIES.some(c => c.name === ev.category) ? ev.category : "Young Adults";
 const catInfo = name => CATEGORIES.find(c => c.name === name) || CATEGORIES[2];
-const catVars = ev => { const c = catInfo(catOf(ev)); return `--bg:${c.bg};--fg:${c.fg};--ac:${c.accent}`; };
+let forceLight = false; // the printed page is always light
+const isDark = () => !forceLight && document.documentElement.dataset.theme === "dark";
+const colorsOf = c => isDark() ? { bg: c.dbg, fg: c.dfg, ac: c.dac } : { bg: c.bg, fg: c.fg, ac: c.accent };
+const catVars = ev => { const c = colorsOf(catInfo(catOf(ev))); return `--bg:${c.bg};--fg:${c.fg};--ac:${c.ac}`; };
 const isMulti = ev => !!ev.endDate && ev.endDate > ev.date;
 // order: Bible Seminar, Church, Young Adults, Details, STAFF; within a category, events before duties
 const rank = ev => CATEGORIES.findIndex(c => c.name === catOf(ev)) * 2 + (ev.kind === "duty" ? 1 : 0);
@@ -662,7 +665,7 @@ function openForm(ev) {
   f.ends.value = mRep && mRep.until ? "on" : "never";
   f.kind.value = ev.kind || "event";
   f.category.value = catOf(ev);
-  const paintCat = () => { const c = catInfo(f.category.value); f.category.style.background = c.bg; f.category.style.color = c.fg; };
+  const paintCat = () => { const c = colorsOf(catInfo(f.category.value)); f.category.style.background = c.bg; f.category.style.color = c.fg; };
   f.category.addEventListener("change", paintCat); paintCat();
   f.allDay.checked = ev.allDay ?? !ev.start;
   f.notes.value = ev.notes || "";
@@ -971,7 +974,8 @@ function renderCatPanel() {
       localStorageSet("hiddenCats", JSON.stringify([...state.hiddenCats]));
       render();
     });
-    return el("label", { class: "catrow", style: `--bg:${c.bg};--fg:${c.fg};--ac:${c.accent}` }, el("span", { text: c.name }), box);
+    const k = colorsOf(c);
+    return el("label", { class: "catrow", style: `--bg:${k.bg};--fg:${k.fg};--ac:${k.ac}` }, el("span", { text: c.name }), box);
   }), el("div", { class: "catbtns" },
     el("button", { class: "btn small", text: "Show all", onclick: () => { state.hiddenCats.clear(); localStorageSet("hiddenCats", "[]"); renderCatPanel(); render(); } })));
   const hidden = state.hiddenCats.size;
@@ -1107,6 +1111,10 @@ function toast(m, noUndo) {
 function setStatus(m) { const s = $("#status"); s.textContent = m || ""; s.hidden = !m; }
 
 function printMonth() {
+  forceLight = true;
+  try { buildPrint(); } finally { forceLight = false; }
+}
+function buildPrint() {
   // looks like the screen: header with logo, the colored month grid and the legend (no toolbar or filters)
   const c = state.cursor;
   const first = new Date(c.getFullYear(), c.getMonth(), 1), start = startOfWeek(first);
@@ -1159,6 +1167,27 @@ function pickPeriod() {
 }
 $("#pMonth").onchange = pickPeriod;
 $("#pYear").onchange = pickPeriod;
+
+// ---------- light / dark ----------
+// Follows the device setting until someone taps ☀/☾; picking the same as the device goes back to automatic.
+const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme() {
+  const saved = localStorageGet("theme");
+  const dark = saved ? saved === "dark" : darkMQ.matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a1020" : "#1f2a44");
+  const b = $("#themeBtn");
+  b.textContent = dark ? "☀" : "☾";
+  b.title = (dark ? "Switch to light mode" : "Switch to dark mode") + (saved ? "" : " (now following this device)");
+}
+$("#themeBtn").onclick = () => {
+  const nowDark = document.documentElement.dataset.theme === "dark";
+  const want = nowDark ? "light" : "dark";
+  localStorageSet("theme", (want === "dark") === darkMQ.matches ? "" : want);
+  applyTheme(); render();
+};
+darkMQ.addEventListener?.("change", () => { if (!localStorageGet("theme")) { applyTheme(); render(); } });
+applyTheme();
 
 // ---------- wire up ----------
 $("#prev").onclick = () => shift(-1);
