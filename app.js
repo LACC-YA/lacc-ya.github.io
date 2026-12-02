@@ -1127,7 +1127,7 @@ function buildPrint() {
   $("#printArea").replaceChildren(
     el("header", { class: "topbar ptop" },
       el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.svg", alt: "" }),
-        el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "YA · Faith · Love" + (filters ? " · " + filters : "") }))),
+        el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "Young Adult · Faith · Love" + (filters ? " · " + filters : "") }))),
       el("div", { class: "pmonth", text: `${MONTHS[c.getMonth()]} ${c.getFullYear()}` })),
     grid,
     document.querySelector(".legend").cloneNode(true));
