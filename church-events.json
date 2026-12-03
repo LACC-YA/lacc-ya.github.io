@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T10:59:08.819Z",
+ "updated": "2026-12-03T15:08:36.976Z",
  "source": "calendar.online",
  "events": [
   {
@@ -7211,6 +7211,23 @@
    "source": "church"
   },
   {
+   "id": "c_KDIG2888348143",
+   "title": "YA Staff Meeting",
+   "date": "2026-12-02",
+   "endDate": null,
+   "allDay": false,
+   "start": "21:00",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "location": null,
+   "category": "STAFF",
+   "source": "church"
+  },
+  {
    "id": "c_KDIG2030737080",
    "title": "Bible Study",
    "date": "2026-12-03",
@@ -7361,23 +7378,6 @@
    "who": null,
    "location": null,
    "category": "Church",
-   "source": "church"
-  },
-  {
-   "id": "c_KDIG2888348143",
-   "title": "YA Staff Meeting",
-   "date": "2026-12-09",
-   "endDate": null,
-   "allDay": false,
-   "start": "21:00",
-   "end": null,
-   "groups": [
-    "YA"
-   ],
-   "kind": "event",
-   "who": null,
-   "location": null,
-   "category": "STAFF",
    "source": "church"
   },
   {
@@ -7569,7 +7569,7 @@
   },
   {
    "id": "c_KDIG4187716145",
-   "title": "🏕️YA CAMP (w corona)",
+   "title": "YA CAMP (W Corona)",
    "date": "2026-12-18",
    "endDate": "2026-12-19",
    "allDay": true,
@@ -7580,7 +7580,7 @@
    ],
    "kind": "event",
    "who": null,
-   "location": null,
+   "location": "Central",
    "category": "Young Adults",
    "source": "church"
   },
