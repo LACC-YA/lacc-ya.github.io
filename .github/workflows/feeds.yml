@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "37 * * * *"
   workflow_dispatch: {}
+  workflow_run:              # also right after the daily church calendar sync
+    workflows: ["Sync church calendar"]
+    types: [completed]
 permissions:
   contents: write
 concurrency:
