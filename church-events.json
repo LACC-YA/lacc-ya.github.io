@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T15:08:36.976Z",
+ "updated": "2026-12-04T20:58:44.519Z",
  "source": "calendar.online",
  "events": [
   {
@@ -7225,23 +7225,6 @@
    "who": null,
    "location": null,
    "category": "STAFF",
-   "source": "church"
-  },
-  {
-   "id": "c_KDIG2030737080",
-   "title": "Bible Study",
-   "date": "2026-12-03",
-   "endDate": null,
-   "allDay": false,
-   "start": "19:30",
-   "end": null,
-   "groups": [
-    "YA"
-   ],
-   "kind": "event",
-   "who": null,
-   "location": null,
-   "category": "Young Adults",
    "source": "church"
   },
   {
