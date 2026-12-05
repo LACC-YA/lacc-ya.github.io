@@ -12,12 +12,12 @@ const firebaseConfig = {
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
 const GROUPS = ["YA", "Faith", "Love"];
-const CATEGORIES = [ // display order everywhere; d* = dark mode colors
-  { name: "Bible Seminar", bg: "#4e5c2e", fg: "#ffffff", accent: "#4e5c2e", dbg: "#4e5c2e", dfg: "#ffffff", dac: "#8fa35a" },
-  { name: "Church", bg: "#f2dcd8", fg: "#6b2a22", accent: "#b4544a", dbg: "#4a2622", dfg: "#f7d9d3", dac: "#c9685d" },
-  { name: "Young Adults", bg: "#dde5f0", fg: "#1f2a3d", accent: "#7d93b8", dbg: "#28354d", dfg: "#dde6f5", dac: "#7d93b8" },
-  { name: "Details", bg: "#ffffff", fg: "#111111", accent: "#9aa0aa", dbg: "#232a3a", dfg: "#e5e8f0", dac: "#8a92a3" },
-  { name: "STAFF", bg: "#4b8297", fg: "#ffffff", accent: "#4b8297", dbg: "#3d6f82", dfg: "#ffffff", dac: "#6fb0c8" }
+const CATEGORIES = [ // display order everywhere; d* = dark mode colors (white text passes contrast on all fills)
+  { name: "Bible Seminar", bg: "#2e7d4f", fg: "#ffffff", accent: "#1f5c39", dbg: "#2e7d4f", dfg: "#ffffff", dac: "#5fbf86" },
+  { name: "Church", bg: "#b03a48", fg: "#ffffff", accent: "#852a36", dbg: "#b03a48", dfg: "#ffffff", dac: "#e07a87" },
+  { name: "Young Adults", bg: "#0f6fb3", fg: "#ffffff", accent: "#0a5185", dbg: "#0f6fb3", dfg: "#ffffff", dac: "#5aaee8" },
+  { name: "Details", bg: "#ffffff", fg: "#1c2233", accent: "#9aa3b2", dbg: "#263148", dfg: "#e5e8f0", dac: "#6f7d96" },
+  { name: "STAFF", bg: "#5b4bb7", fg: "#ffffff", accent: "#433690", dbg: "#5b4bb7", dfg: "#ffffff", dac: "#9a8cf0" }
 ];
 const catOf = ev => CATEGORIES.some(c => c.name === ev.category) ? ev.category : "Young Adults";
 const catInfo = name => CATEGORIES.find(c => c.name === name) || CATEGORIES[2];

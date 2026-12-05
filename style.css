@@ -252,7 +252,7 @@ html[data-theme="dark"] .bg.out, html[data-theme="dark"] .bg.blank, html[data-th
 html[data-theme="dark"] .bg.today { background: var(--today); }
 html[data-theme="dark"] .num.out, html[data-theme="dark"] .empty { color: #4d5670; }
 html[data-theme="dark"] .num.is-today { color: #0b1020; }
-html[data-theme="dark"] .ev[style*="--bg:#232a3a"] { border-color: #3a4357; border-left-color: var(--ac); }
+html[data-theme="dark"] .ev[style*="--bg:#263148"] { border-color: #3a4660; border-left-color: var(--ac); }
 html[data-theme="dark"] .gdot { box-shadow: 0 0 0 1.5px #161c2a; }
 html[data-theme="dark"] .bg.drop, html[data-theme="dark"] .wday.drop { background: #26305a !important; }
 
