@@ -328,7 +328,7 @@ html[data-theme="dark"] .hbadge.removed { background: #4a2220; color: #ffb3ac; }
 .tools { display: flex; gap: 8px; margin-left: auto; align-items: center; }
 .dd { position: relative; }
 .ddpanel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 25; width: 280px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
-  background: rgba(250,252,255,.97);
+  background: #f8fbff;
   border: 1px solid rgba(255,255,255,.8); border-radius: 18px; box-shadow: 0 14px 40px rgba(0,40,90,.22); }
 .ddpanel.narrow { width: 220px; }
 .ddsec { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-top: 2px; }
@@ -337,7 +337,7 @@ html[data-theme="dark"] .hbadge.removed { background: #4a2220; color: #ffb3ac; }
 .ddbtn { text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
 .ddbtn:hover { background: rgba(0,86,149,.08); }
 #filterBtn.on { background: var(--brand) !important; color: #fff !important; }
-html[data-theme="dark"] .ddpanel { background: rgba(14,24,42,.97); border-color: rgba(255,255,255,.12); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+html[data-theme="dark"] .ddpanel { background: #0f1a2c; border-color: rgba(255,255,255,.12); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
 html[data-theme="dark"] .ddbtn:hover { background: rgba(255,255,255,.08); }
 @media (max-width: 640px) { .ddpanel { position: fixed; left: 12px; right: 12px; top: auto; width: auto; margin-top: 8px; } .views { order: 5; } .tools { order: 6; } }
 
