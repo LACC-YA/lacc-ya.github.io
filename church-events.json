@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T20:58:44.519Z",
+ "updated": "2026-12-05T20:40:44.981Z",
  "source": "calendar.online",
  "events": [
   {
@@ -7233,7 +7233,7 @@
    "date": "2026-12-04",
    "endDate": null,
    "allDay": false,
-   "start": "19:30",
+   "start": "18:00",
    "end": null,
    "groups": [
     "YA"
