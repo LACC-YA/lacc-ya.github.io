@@ -375,10 +375,10 @@ function topBlock() {
 function renderMonthScroll(target) {
   const main = $("#main");
   // keep whatever month is at the top in place across re-renders
-  let anchor = target || null, offset = 0;
+  let anchor = target || null, offset = 0, restored = false;
   if (!anchor) {
     const b = main.querySelector(".mscroll") && topBlock();
-    if (b) { anchor = parse(b.dataset.month); offset = toolbarBottom() - b.getBoundingClientRect().top; }
+    if (b) { anchor = parse(b.dataset.month); offset = toolbarBottom() - b.getBoundingClientRect().top; restored = true; }
     else anchor = firstOf(state.cursor);
   }
   if (!scroller.first || anchor < scroller.first || anchor > scroller.last) {
@@ -388,14 +388,15 @@ function renderMonthScroll(target) {
   const wrap = el("div", { class: "mscroll" });
   for (let m = scroller.first; m <= scroller.last; m = addMonths(m, 1)) wrap.append(monthBlock(m));
   main.replaceChildren(wrap);
-  scrollToMonth(anchor, offset, false);
+  scrollToMonth(anchor, offset, false, restored);
 }
 let holdLoad = 0;
-function scrollToMonth(m, offset = 0, smooth = false) {
+function scrollToMonth(m, offset = 0, smooth = false, keep = false) {
   holdLoad = Date.now() + 400;
   const b = document.querySelector(`.mblock[data-month="${ymd(firstOf(m))}"]`);
   if (!b) return;
-  const y = b.getBoundingClientRect().top + scrollY - $(".sticky-head").offsetHeight - 6 + offset;
+  // keep = put the month back exactly where it was (re-render); otherwise leave a small gap under the header
+  const y = b.getBoundingClientRect().top + scrollY - toolbarBottom() + offset - (keep ? 0 : 6);
   window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
   setPeriod(firstOf(m));
 }

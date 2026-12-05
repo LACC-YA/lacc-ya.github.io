@@ -373,7 +373,7 @@ html[data-theme="dark"] .announce { background: rgba(58,49,16,.8); }
 .btn, .icon-btn, .chip, .views { background: rgba(255,255,255,.55) !important; border-color: var(--glass-line) !important; border-radius: 999px !important; }
 html[data-theme="dark"] .btn, html[data-theme="dark"] .icon-btn, html[data-theme="dark"] .chip, html[data-theme="dark"] .views { background: rgba(255,255,255,.07) !important; }
 .btn.primary { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
-html[data-theme="dark"] .btn.primary { color: #04121f !important; }
+html[data-theme="dark"] .btn.primary { background: var(--accent) !important; border-color: var(--accent) !important; color: #04121f !important; font-weight: 700; }
 .btn.danger { color: #b3261e !important; } html[data-theme="dark"] .btn.danger { color: #ff8a80 !important; }
 .auth .btn.ghost, .theme-btn { background: rgba(255,255,255,.10) !important; border-color: rgba(255,255,255,.35) !important; }
 .views { padding: 2px; } .seg { border: 0 !important; border-radius: 999px !important; background: transparent !important; }
