@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LA Central Young Adult Calendar</title>
-<meta name="theme-color" content="#1f2a44">
+<meta name="theme-color" content="#0b3d6b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA Calendar">
 <link rel="apple-touch-icon" href="logo.png">
@@ -15,7 +15,7 @@
     var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
-<link rel="stylesheet" href="style.css?v=202612021427">
+<link rel="stylesheet" href="style.css?v=202612050030">
 </head>
 <body>
 <div class="sticky-head">
@@ -44,23 +44,35 @@
     <button data-view="month" class="seg on">Month</button>
     <button data-view="list" class="seg">List</button>
   </div>
-  <div class="filters" role="group" aria-label="Group filter">
-    <button data-group="all" class="chip on">All</button>
-    <button data-group="Faith" class="chip faith">Faith</button>
-    <button data-group="Love" class="chip love">Love</button>
-    <button id="dutyToggle" class="chip duty" aria-pressed="false">Duties only</button>
-    <div class="catwrap">
-      <button id="catBtn" class="chip">Categories</button>
-      <div id="catPanel" class="catpanel" hidden></div>
+  <div class="tools">
+    <div class="dd">
+      <button id="filterBtn" class="btn" aria-haspopup="true">Filters ▾</button>
+      <div id="filterPanel" class="ddpanel" hidden>
+        <div class="ddsec">Show</div>
+        <div class="filters" role="group" aria-label="Group filter">
+          <button data-group="all" class="chip on">All</button>
+          <button data-group="Faith" class="chip faith">🕊️ Faith</button>
+          <button data-group="Love" class="chip love">❤️ Love</button>
+        </div>
+        <label class="ddcheck"><input type="checkbox" id="dutyToggle"> Duties only</label>
+        <div class="ddsec">Categories</div>
+        <div id="catPanel" class="catpanel"></div>
+      </div>
     </div>
-    <button id="subBtn" class="btn ghost">📅 Subscribe</button>
-    <button id="printBtn" class="btn ghost">🖨 Print</button>
+    <div class="dd">
+      <button id="moreBtn" class="btn" aria-haspopup="true" aria-label="More options">⋯</button>
+      <div id="morePanel" class="ddpanel narrow" hidden>
+        <button id="subBtn" class="ddbtn">📅 Add to my calendar</button>
+        <button id="printBtn" class="ddbtn">🖨 Print this month</button>
+      </div>
+    </div>
   </div>
 </nav>
 <div id="announce" class="announce" hidden></div>
 </div>
 
 <div id="status" class="status" hidden></div>
+<div id="watermark" aria-hidden="true"></div>
 <main id="main"></main>
 
 <div class="legend">
@@ -69,8 +81,8 @@
   <span><i class="sw" style="background:#dde5f0;border:1px solid #b9c6da"></i>Young Adults</span>
   <span><i class="sw" style="background:#fff;border:1px solid #bbb"></i>Details</span>
   <span><i class="sw" style="background:#4b8297"></i>STAFF</span>
-  <span><i class="gdot faith"></i>Faith</span>
-  <span><i class="gdot love"></i>Love</span>
+  <span>🕊️ Faith</span>
+  <span>❤️ Love</span>
   <span><i>Italic</i> = duty</span>
 </div>
 
@@ -81,6 +93,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612021427"></script>
+<script type="module" src="app.js?v=202612050030"></script>
 </body>
 </html>

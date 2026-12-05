@@ -261,8 +261,10 @@ function render() {
   rebuild();
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
   document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("on", b.dataset.group === state.group));
-  $("#dutyToggle").classList.toggle("on", state.dutiesOnly);
-  $("#dutyToggle").setAttribute("aria-pressed", String(state.dutiesOnly));
+  $("#dutyToggle").checked = state.dutiesOnly;
+  const nf = (state.group !== "all") + state.dutiesOnly + (state.hiddenCats.size > 0);
+  $("#filterBtn").textContent = nf ? `Filters (${nf}) ▾` : "Filters ▾";
+  $("#filterBtn").classList.toggle("on", nf > 0);
   $("#fab").hidden = !isEditor();
   renderCatPanel();
   renderAuth();
@@ -673,7 +675,7 @@ function openForm(ev) {
   const gBoxes = GROUPS.map(name => {
     const b = el("input", { type: "checkbox", value: name });
     b.checked = g.has(name);
-    return el("label", { class: `gpick ${name.toLowerCase() === "ya" ? "ya" : name.toLowerCase()}` }, b, name === "YA" ? "YA (everyone)" : name);
+    return el("label", { class: `gpick ${name.toLowerCase() === "ya" ? "ya" : name.toLowerCase()}` }, b, name === "YA" ? "YA (everyone)" : name === "Faith" ? "🕊️ Faith" : "❤️ Love");
   });
   const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
   const syncTime = () => { timeRow.hidden = f.allDay.checked; };
@@ -978,12 +980,14 @@ function renderCatPanel() {
     return el("label", { class: "catrow", style: `--bg:${k.bg};--fg:${k.fg};--ac:${k.ac}` }, el("span", { text: c.name }), box);
   }), el("div", { class: "catbtns" },
     el("button", { class: "btn small", text: "Show all", onclick: () => { state.hiddenCats.clear(); localStorageSet("hiddenCats", "[]"); renderCatPanel(); render(); } })));
-  const hidden = state.hiddenCats.size;
-  $("#catBtn").textContent = hidden ? `Categories (${CATEGORIES.length - hidden}/${CATEGORIES.length})` : "Categories";
-  $("#catBtn").classList.toggle("on", hidden > 0);
+
 }
-$("#catBtn").onclick = e => { e.stopPropagation(); const p = $("#catPanel"); p.hidden = !p.hidden; if (!p.hidden) renderCatPanel(); };
-document.addEventListener("click", e => { const p = $("#catPanel"); if (!p.hidden && !p.contains(e.target)) p.hidden = true; });
+// toolbar dropdowns: Filters and ⋯ (close when tapping elsewhere)
+for (const [btn, panel] of [["#filterBtn", "#filterPanel"], ["#moreBtn", "#morePanel"]]) {
+  $(btn).onclick = e => { e.stopPropagation(); const p = $(panel), open = p.hidden; document.querySelectorAll(".ddpanel").forEach(x => x.hidden = true); p.hidden = !open; };
+  $(panel).addEventListener("click", e => e.stopPropagation());
+}
+document.addEventListener("click", () => document.querySelectorAll(".ddpanel").forEach(x => x.hidden = true));
 
 // ---------- undo + change history ----------
 // Every change goes through the store; we remember what each change replaced so it can be undone,
@@ -1219,7 +1223,7 @@ function applyTheme() {
   const saved = localStorageGet("theme");
   const dark = saved ? saved === "dark" : darkMQ.matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a1020" : "#1f2a44");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#05213f" : "#0b3d6b");
   const b = $("#themeBtn");
   b.textContent = dark ? "☀" : "☾";
   b.title = (dark ? "Switch to light mode" : "Switch to dark mode") + (saved ? "" : " (now following this device)");
@@ -1241,9 +1245,9 @@ $("#fab").onclick = () => {
   const c = state.cursor, now = new Date();
   openForm({ date: c.getFullYear() === now.getFullYear() && c.getMonth() === now.getMonth() ? todayStr() : ymd(new Date(c.getFullYear(), c.getMonth(), 1)) });
 };
-$("#printBtn").onclick = printMonth;
-$("#subBtn").onclick = openSubscribe;
-$("#dutyToggle").onclick = () => { state.dutiesOnly = !state.dutiesOnly; render(); };
+$("#printBtn").onclick = () => { $("#morePanel").hidden = true; printMonth(); };
+$("#subBtn").onclick = () => { $("#morePanel").hidden = true; openSubscribe(); };
+$("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render(); };
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
   if (state.view === b.dataset.view) return;
   state.view = b.dataset.view; localStorageSet("view", state.view);
