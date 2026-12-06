@@ -2,1692 +2,1692 @@
  "events": [
   {
    "id": "0jOm4UcKTrRHcn5UUr3X",
-   "kind": "event",
    "who": null,
-   "endDate": null,
-   "location": "LA Central Church",
-   "end": "12:30",
-   "notes": null,
-   "date": "2027-05-09",
    "category": "Church",
-   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Pedro)",
+   "endDate": null,
+   "kind": "event",
    "updatedBy": "noah72496@gmail.com",
-   "start": "11:00",
+   "end": "12:30",
    "groups": [
     "YA"
    ],
    "allDay": false,
-   "title": "Sunday Service (P.Pedro)"
+   "location": "LA Central Church",
+   "notes": null,
+   "seriesId": "smx47g3va",
+   "date": "2027-05-09",
+   "start": "11:00"
   },
   {
    "id": "0Ze1K5hz6fkhbzZAq8qp",
-   "title": "Sunday Service (P.Pedro)",
-   "start": "11:00",
-   "who": null,
-   "location": "LA Central Church",
-   "date": "2027-09-26",
-   "endDate": null,
    "kind": "event",
    "groups": [
     "YA"
    ],
+   "title": "Sunday Service (P.Pedro)",
    "allDay": false,
-   "end": "12:30",
-   "notes": null,
    "seriesId": "smx47g3va",
+   "location": "LA Central Church",
+   "category": "Church",
+   "endDate": null,
+   "who": null,
    "updatedBy": "noah72496@gmail.com",
-   "category": "Church"
+   "date": "2027-09-26",
+   "end": "12:30",
+   "start": "11:00",
+   "notes": null
   },
   {
    "id": "1c0xAzWzx4MKMcGVHZ6k",
-   "category": "Church",
-   "notes": null,
-   "seriesId": "smx47g3va",
+   "end": "12:30",
+   "date": "2027-01-31",
    "updatedBy": "noah72496@gmail.com",
-   "kind": "event",
-   "location": "LA Central Church",
+   "title": "Sunday Service (P.Pedro)",
    "allDay": false,
+   "seriesId": "smx47g3va",
+   "location": "LA Central Church",
+   "who": null,
    "groups": [
     "YA"
    ],
-   "who": null,
-   "endDate": null,
    "start": "11:00",
-   "date": "2027-01-31",
-   "end": "12:30",
-   "title": "Sunday Service (P.Pedro)"
+   "notes": null,
+   "category": "Church",
+   "kind": "event",
+   "endDate": null
   },
   {
    "id": "1Y1MCnmjRJgIcFdaIWr2",
-   "start": null,
    "end": null,
-   "title": "WC YG Camp",
-   "category": "Church",
-   "who": null,
-   "allDay": true,
    "groups": [
     "YA"
    ],
+   "title": "WC YG Camp",
+   "updatedBy": "noah72496@gmail.com",
+   "category": "Church",
+   "who": null,
+   "allDay": true,
+   "kind": "event",
+   "repeat": null,
    "location": null,
    "notes": null,
-   "endDate": "2027-07-03",
-   "kind": "event",
-   "updatedBy": "noah72496@gmail.com",
    "date": "2027-07-01",
-   "repeat": null
+   "start": null,
+   "endDate": "2027-07-03"
   },
   {
    "id": "20mQ51B8ChUCJGP9CTkf",
-   "location": "LA Central Church",
-   "who": "Faith Brothers",
-   "notes": null,
-   "end": null,
-   "repeat": {
-    "exdates": [],
-    "until": null,
-    "rule": "w4"
-   },
-   "start": null,
    "kind": "duty",
+   "start": null,
+   "repeat": {
+    "until": null,
+    "rule": "w4",
+    "exdates": []
+   },
+   "notes": null,
+   "location": "LA Central Church",
+   "end": null,
    "endDate": null,
-   "title": "Cleaning - Faith (B)",
    "category": "Details",
    "date": "2027-01-02",
-   "updatedBy": "noah72496@gmail.com",
    "groups": [
     "Faith"
    ],
-   "allDay": true
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": true,
+   "who": "Faith Brothers",
+   "title": "Cleaning - Faith (B)"
   },
   {
    "id": "31Z8um4EbxWtqhyMzbiF",
-   "title": "Sunday Service (P.Pedro)",
    "date": "2027-05-16",
-   "allDay": false,
+   "start": "11:00",
+   "seriesId": "smx47g3va",
    "groups": [
     "YA"
    ],
-   "endDate": null,
+   "location": "LA Central Church",
+   "allDay": false,
+   "notes": null,
    "updatedBy": "noah72496@gmail.com",
-   "start": "11:00",
    "category": "Church",
    "kind": "event",
-   "seriesId": "smx47g3va",
    "end": "12:30",
-   "location": "LA Central Church",
-   "notes": null,
-   "who": null
+   "who": null,
+   "endDate": null,
+   "title": "Sunday Service (P.Pedro)"
   },
   {
    "id": "4owHaS5g6FbEYb83aMZw",
-   "updatedBy": "noah72496@gmail.com",
-   "end": "21:00",
-   "kind": "event",
-   "date": "2027-01-09",
-   "start": "19:30",
-   "repeat": {
-    "exdates": [],
-    "until": null,
-    "rule": "w2"
-   },
-   "endDate": null,
-   "location": "LA Central Church",
-   "title": "YA Group Fellowship (E.Jonas)",
-   "who": null,
-   "category": "Young Adults",
    "notes": null,
+   "endDate": null,
    "allDay": false,
+   "who": null,
    "groups": [
     "YA"
-   ]
+   ],
+   "updatedBy": "noah72496@gmail.com",
+   "start": "19:30",
+   "end": "21:00",
+   "location": "LA Central Church",
+   "date": "2027-01-09",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "category": "Young Adults",
+   "kind": "event",
+   "repeat": {
+    "until": null,
+    "rule": "w2",
+    "exdates": []
+   }
   },
   {
    "id": "4rGAOZZB4Y0HkBcP9y8f",
-   "start": null,
    "location": "LA Central Church",
-   "kind": "duty",
-   "who": "Love Brothers",
-   "title": "Cleaning - Love (B)",
-   "date": "2027-01-23",
-   "repeat": {
-    "exdates": [],
-    "rule": "w4",
-    "until": null
-   },
-   "end": null,
-   "endDate": null,
-   "notes": null,
-   "category": "Details",
-   "updatedBy": "noah72496@gmail.com",
-   "allDay": true,
    "groups": [
     "Love"
-   ]
+   ],
+   "kind": "duty",
+   "notes": null,
+   "start": null,
+   "allDay": true,
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": {
+    "until": null,
+    "rule": "w4",
+    "exdates": []
+   },
+   "who": "Love Brothers",
+   "endDate": null,
+   "title": "Cleaning - Love (B)",
+   "category": "Details",
+   "date": "2027-01-23",
+   "end": null
   },
   {
    "id": "4xTpKwGPsnPZCU6GRCp7",
-   "start": "11:00",
-   "location": "LA Central Church",
-   "title": "Sunday Service (P.Hong)",
+   "category": "Church",
    "kind": "event",
+   "title": "Sunday Service (P.Hong)",
    "allDay": false,
    "groups": [
     "YA"
    ],
+   "start": "11:00",
    "updatedBy": "noah72496@gmail.com",
-   "date": "2027-02-14",
-   "notes": null,
-   "end": "12:30",
-   "endDate": null,
-   "repeat": null,
-   "category": "Church",
    "who": null,
-   "seriesId": "smx47g3va"
+   "notes": null,
+   "endDate": null,
+   "date": "2027-02-14",
+   "repeat": null,
+   "end": "12:30",
+   "seriesId": "smx47g3va",
+   "location": "LA Central Church"
   },
   {
    "id": "5EhfYNKrGWsDrOG7YKgT",
+   "allDay": true,
    "kind": "event",
+   "start": null,
    "category": "Details",
    "updatedBy": "noah72496@gmail.com",
    "notes": null,
-   "date": "2027-05-10",
-   "repeat": null,
-   "endDate": "2027-05-13",
-   "end": null,
    "groups": [
     "YA"
    ],
-   "allDay": true,
+   "endDate": "2027-05-13",
+   "title": "US Pastors' Retreat",
    "who": null,
-   "start": null,
+   "date": "2027-05-10",
+   "end": null,
    "location": "Kentucky Retreat Center",
-   "title": "US Pastors' Retreat"
+   "repeat": null
   },
   {
    "id": "5qEoe4uq2dBsmbWdpdAG",
-   "title": "Sunday Service (P.Pedro)",
    "date": "2027-07-04",
+   "category": "Church",
    "start": "11:00",
    "updatedBy": "noah72496@gmail.com",
+   "notes": null,
    "end": "12:30",
-   "endDate": null,
-   "seriesId": "smx47g3va",
-   "who": null,
    "kind": "event",
-   "category": "Church",
-   "notes": null,
-   "location": "LA Central Church",
+   "title": "Sunday Service (P.Pedro)",
+   "endDate": null,
+   "who": null,
    "allDay": false,
-   "groups": [
-    "YA"
-   ]
-  },
-  {
-   "id": "66gfWSdgOfXducdgFSuR",
-   "notes": null,
+   "seriesId": "smx47g3va",
    "groups": [
     "YA"
    ],
+   "location": "LA Central Church"
+  },
+  {
+   "id": "66gfWSdgOfXducdgFSuR",
+   "groups": [
+    "YA"
+   ],
+   "end": "12:30",
    "allDay": false,
+   "notes": null,
+   "date": "2027-06-06",
+   "start": "11:00",
+   "who": null,
+   "category": "Church",
+   "location": "LA Central Church",
    "updatedBy": "noah72496@gmail.com",
    "seriesId": "smx47g3va",
-   "category": "Church",
-   "start": "11:00",
-   "kind": "event",
-   "location": "LA Central Church",
-   "title": "Sunday Service (P.Pedro)",
-   "who": null,
-   "date": "2027-06-06",
    "endDate": null,
-   "end": "12:30"
+   "title": "Sunday Service (P.Pedro)",
+   "kind": "event"
   },
   {
    "id": "6fBlTRB0PLrVlR91KP5s",
    "allDay": false,
+   "endDate": null,
+   "start": "21:30",
+   "kind": "event",
+   "notes": null,
    "groups": [
     "YA"
    ],
-   "date": "2027-01-06",
-   "end": "22:30",
-   "updatedBy": "noah72496@gmail.com",
-   "location": "LA Central Church",
-   "notes": null,
-   "kind": "event",
    "who": null,
+   "end": "22:30",
    "category": "STAFF",
-   "repeat": null,
-   "endDate": null,
    "title": "Staff Meeting",
-   "start": "21:30"
+   "location": "LA Central Church",
+   "date": "2027-01-06",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null
   },
   {
    "id": "7DMAkU0dpNmHTbWEziDr",
-   "date": "2027-07-25",
-   "updatedBy": "noah72496@gmail.com",
-   "location": "LA Central Church",
-   "notes": null,
+   "allDay": false,
+   "start": "11:00",
    "kind": "event",
-   "end": "12:30",
-   "seriesId": "smx47g3va",
    "category": "Church",
-   "title": "Sunday Service (P.Pedro)",
+   "notes": null,
    "groups": [
     "YA"
    ],
-   "allDay": false,
    "endDate": null,
+   "updatedBy": "noah72496@gmail.com",
+   "title": "Sunday Service (P.Pedro)",
    "who": null,
-   "start": "11:00"
+   "date": "2027-07-25",
+   "end": "12:30",
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va"
   },
   {
    "id": "80uNMG7ajffQSVOsm2Mn",
-   "updatedBy": "noah72496@gmail.com",
-   "end": null,
-   "location": "LA Central Church",
-   "start": null,
+   "who": null,
+   "allDay": true,
+   "endDate": null,
+   "date": "2027-04-18",
    "title": "Outdoor Fellowship",
-   "kind": "event",
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va",
    "groups": [
     "YA"
    ],
-   "allDay": true,
-   "who": null,
-   "date": "2027-04-18",
+   "updatedBy": "noah72496@gmail.com",
+   "end": null,
+   "kind": "event",
+   "start": null,
    "notes": null,
-   "endDate": null,
-   "repeat": null,
    "category": "Church",
-   "seriesId": "smx47g3va"
+   "repeat": null
   },
   {
    "id": "88EOjGYLsMXKXMWXoVtW",
    "notes": null,
-   "date": "2027-03-21",
-   "kind": "event",
-   "endDate": null,
-   "seriesId": "smx47g3va",
-   "groups": [
-    "YA"
-   ],
-   "allDay": false,
-   "category": "Church",
-   "who": null,
-   "updatedBy": "noah72496@gmail.com",
-   "title": "Sunday Service (P.Pedro)",
-   "start": "11:00",
-   "location": "LA Central Church",
-   "end": "12:30"
-  },
-  {
-   "id": "8CMLJ5FyJK5rgvVKadcp",
-   "endDate": null,
-   "location": "LA Central Church",
-   "notes": null,
-   "repeat": {
-    "until": null,
-    "rule": "mw",
-    "exdates": [
-     "2027-04-18"
-    ]
-   },
-   "updatedBy": "noah72496@gmail.com",
-   "who": null,
-   "title": "All Together Fellowship",
-   "start": "13:30",
-   "date": "2027-01-17",
-   "end": "15:00",
-   "kind": "event",
-   "category": "Details",
-   "groups": [
-    "YA"
-   ],
-   "allDay": false
-  },
-  {
-   "id": "8LHBGLQEhWzze0gaj43H",
-   "location": "LA Central Church",
-   "endDate": null,
-   "updatedBy": "noah72496@gmail.com",
-   "allDay": false,
-   "groups": [
-    "YA"
-   ],
-   "title": "Sunday Service (P.Pedro)",
-   "start": "11:00",
-   "date": "2027-07-18",
    "end": "12:30",
    "category": "Church",
+   "start": "11:00",
+   "date": "2027-03-21",
    "who": null,
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "endDate": null,
+   "title": "Sunday Service (P.Pedro)",
+   "updatedBy": "noah72496@gmail.com",
    "seriesId": "smx47g3va",
-   "notes": null,
+   "location": "LA Central Church",
    "kind": "event"
   },
   {
-   "id": "8SqoRr0SxJQIK6wym6zC",
-   "title": "Cell Group Fellowship",
+   "id": "8CMLJ5FyJK5rgvVKadcp",
+   "notes": null,
+   "start": "13:30",
    "category": "Details",
-   "end": "15:00",
-   "date": "2027-01-24",
+   "allDay": false,
+   "date": "2027-01-17",
    "groups": [
     "YA"
    ],
-   "allDay": false,
-   "updatedBy": "noah72496@gmail.com",
-   "start": "13:30",
+   "title": "All Together Fellowship",
    "who": null,
-   "kind": "event",
-   "notes": null,
+   "repeat": {
+    "until": null,
+    "exdates": [
+     "2027-04-18"
+    ],
+    "rule": "mw"
+   },
+   "location": "LA Central Church",
    "endDate": null,
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "end": "15:00"
+  },
+  {
+   "id": "8LHBGLQEhWzze0gaj43H",
+   "category": "Church",
+   "title": "Sunday Service (P.Pedro)",
+   "endDate": null,
+   "date": "2027-07-18",
+   "updatedBy": "noah72496@gmail.com",
+   "groups": [
+    "YA"
+   ],
+   "who": null,
+   "allDay": false,
+   "kind": "event",
+   "location": "LA Central Church",
+   "notes": null,
+   "seriesId": "smx47g3va",
+   "start": "11:00",
+   "end": "12:30"
+  },
+  {
+   "id": "8SqoRr0SxJQIK6wym6zC",
+   "end": "15:00",
+   "location": "LA Central Church",
    "repeat": null,
-   "location": "LA Central Church"
+   "who": null,
+   "title": "Cell Group Fellowship",
+   "kind": "event",
+   "groups": [
+    "YA"
+   ],
+   "endDate": null,
+   "allDay": false,
+   "date": "2027-01-24",
+   "notes": null,
+   "category": "Details",
+   "updatedBy": "noah72496@gmail.com",
+   "start": "13:30"
   },
   {
    "id": "9Wq22FTqlO5RU5PMu96m",
-   "endDate": null,
-   "who": null,
-   "notes": null,
-   "end": null,
-   "location": null,
-   "repeat": {
-    "exdates": [],
-    "until": "2027-05-22",
-    "rule": "w1"
-   },
-   "kind": "event",
-   "start": null,
-   "category": "Details",
-   "title": "Summer Retreat Prep",
    "updatedBy": "noah72496@gmail.com",
-   "date": "2027-05-15",
+   "kind": "event",
    "allDay": true,
+   "endDate": null,
+   "title": "Summer Retreat Prep",
    "groups": [
     "YA"
-   ]
+   ],
+   "category": "Details",
+   "who": null,
+   "start": null,
+   "date": "2027-05-15",
+   "location": null,
+   "notes": null,
+   "end": null,
+   "repeat": {
+    "rule": "w1",
+    "exdates": [],
+    "until": "2027-05-22"
+   }
   },
   {
    "id": "aGbqqGoJhHFxgOMIZuoO",
-   "title": "Sunday Service (P.Pedro)",
-   "date": "2027-11-28",
-   "start": "11:00",
-   "end": "12:30",
-   "who": null,
-   "location": "LA Central Church",
-   "kind": "event",
-   "seriesId": "smx47g3va",
-   "notes": null,
-   "category": "Church",
-   "endDate": null,
-   "allDay": false,
    "groups": [
     "YA"
    ],
-   "updatedBy": "noah72496@gmail.com"
+   "end": "12:30",
+   "allDay": false,
+   "location": "LA Central Church",
+   "notes": null,
+   "endDate": null,
+   "seriesId": "smx47g3va",
+   "date": "2027-11-28",
+   "start": "11:00",
+   "who": null,
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "title": "Sunday Service (P.Pedro)",
+   "kind": "event"
   },
   {
    "id": "b9nAPhqv7emTkQLVUfgr",
-   "notes": null,
-   "seriesId": null,
-   "category": "Church",
-   "kind": "event",
    "end": null,
-   "repeat": null,
-   "date": "2027-03-26",
-   "who": null,
-   "endDate": "2027-03-27",
-   "start": null,
-   "updatedBy": "noah72496@gmail.com",
    "title": "WC Teachers' Retreat",
+   "seriesId": null,
    "allDay": true,
+   "location": null,
    "groups": [
     "YA"
    ],
-   "location": null
+   "who": null,
+   "kind": "event",
+   "endDate": "2027-03-27",
+   "notes": null,
+   "repeat": null,
+   "start": null,
+   "updatedBy": "noah72496@gmail.com",
+   "category": "Church",
+   "date": "2027-03-26"
   },
   {
    "id": "BrSdcJQ8ZRMmYzZWh5rI",
-   "endDate": null,
-   "location": "LA Central Church",
-   "notes": null,
-   "date": "2027-02-07",
-   "kind": "event",
    "who": null,
    "updatedBy": "noah72496@gmail.com",
-   "title": "Sunday Service (P.Pedro)",
+   "notes": null,
+   "category": "Church",
    "start": "11:00",
    "end": "12:30",
-   "category": "Church",
+   "date": "2027-02-07",
+   "endDate": null,
+   "title": "Sunday Service (P.Pedro)",
    "seriesId": "smx47g3va",
+   "kind": "event",
    "allDay": false,
+   "location": "LA Central Church",
    "groups": [
     "YA"
    ]
   },
   {
    "id": "cdDzUzIosYqzP8aEO19S",
-   "notes": null,
-   "endDate": null,
-   "location": "LA Central Church",
    "allDay": false,
+   "title": "Sunday Service (P.Pedro)",
    "groups": [
     "YA"
    ],
+   "kind": "event",
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "location": "LA Central Church",
    "seriesId": "smx47g3va",
    "start": "11:00",
-   "kind": "event",
-   "who": null,
-   "title": "Sunday Service (P.Pedro)",
-   "updatedBy": "noah72496@gmail.com",
-   "category": "Church",
    "end": "12:30",
-   "date": "2027-10-31"
+   "date": "2027-10-31",
+   "endDate": null,
+   "who": null
   },
   {
    "id": "cJTQgwjNZ5scudQWUI5c",
-   "category": "Church",
-   "updatedBy": "noah72496@gmail.com",
-   "date": "2027-06-20",
-   "seriesId": "smx47g3va",
-   "kind": "event",
    "title": "Sunday Service (P.Pedro)",
+   "category": "Church",
+   "kind": "event",
+   "notes": null,
+   "end": "12:30",
    "start": "11:00",
+   "seriesId": "smx47g3va",
+   "endDate": null,
+   "location": "LA Central Church",
+   "updatedBy": "noah72496@gmail.com",
    "allDay": false,
+   "date": "2027-06-20",
    "groups": [
     "YA"
    ],
-   "who": null,
-   "endDate": null,
-   "end": "12:30",
-   "location": "LA Central Church",
-   "notes": null
+   "who": null
   },
   {
    "id": "ckX6FLI7WlJlwiWVsOiB",
-   "end": null,
-   "notes": null,
-   "endDate": null,
-   "who": "Love Sisters",
-   "location": "LA Central Church",
-   "repeat": {
-    "rule": "w4",
-    "until": null,
-    "exdates": []
-   },
-   "start": null,
-   "title": "Cooking - Love (S)",
-   "kind": "duty",
-   "category": "Details",
-   "date": "2027-01-23",
-   "updatedBy": "noah72496@gmail.com",
    "groups": [
     "Love"
    ],
-   "allDay": true
+   "location": "LA Central Church",
+   "title": "Cooking - Love (S)",
+   "date": "2027-01-23",
+   "endDate": null,
+   "allDay": true,
+   "repeat": {
+    "rule": "w4",
+    "exdates": [],
+    "until": null
+   },
+   "end": null,
+   "category": "Details",
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "start": null,
+   "kind": "duty",
+   "who": "Love Sisters"
   },
   {
    "id": "CyqWDbm8sD724Tiwm274",
-   "end": "12:30",
-   "title": "Sunday Service (P.Pedro)",
    "who": null,
-   "seriesId": "smx47g3va",
-   "category": "Church",
-   "endDate": null,
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-08-29",
    "start": "11:00",
    "groups": [
     "YA"
    ],
    "allDay": false,
-   "date": "2027-08-29",
+   "seriesId": "smx47g3va",
    "location": "LA Central Church",
+   "notes": null,
+   "end": "12:30",
+   "category": "Church",
    "kind": "event",
-   "updatedBy": "noah72496@gmail.com",
-   "notes": null
+   "endDate": null,
+   "title": "Sunday Service (P.Pedro)"
   },
   {
    "id": "dHYGJHOHc2ACUm1nAOcl",
+   "endDate": null,
+   "date": "2027-01-06",
+   "location": "LA Central Church",
+   "end": "22:30",
    "repeat": {
+    "until": null,
+    "rule": "w2",
     "exdates": [
      "2027-01-06"
-    ],
-    "until": null,
-    "rule": "w2"
-   },
-   "end": "22:30",
-   "date": "2027-01-06",
-   "location": "LA Central Church",
-   "title": "Staff Meeting",
-   "who": null,
-   "kind": "event",
-   "endDate": null,
-   "start": "21:30",
-   "updatedBy": "noah72496@gmail.com",
-   "allDay": false,
-   "groups": [
-    "YA"
-   ],
-   "notes": null,
-   "category": "STAFF"
-  },
-  {
-   "id": "DkKGfxdx6vz6GlLLHKNF",
-   "location": null,
-   "groups": [
-    "YA"
-   ],
-   "allDay": true,
-   "start": null,
-   "title": "Grand Bible Seminar (KR-P.Pedro / SPA-E.Jon / ENG-E.Shin)",
-   "updatedBy": "noah72496@gmail.com",
-   "end": null,
-   "repeat": null,
-   "kind": "event",
-   "endDate": "2027-01-15",
-   "notes": null,
-   "category": "Bible Seminar",
-   "who": null,
-   "date": "2027-01-11"
-  },
-  {
-   "id": "DTmtfY7d14vIlorimUTD",
-   "who": null,
-   "category": "Church",
-   "seriesId": "smx47g3va",
-   "notes": null,
-   "end": "12:30",
-   "updatedBy": "noah72496@gmail.com",
-   "endDate": null,
-   "title": "Sunday Service (P.Pedro)",
-   "start": "11:00",
-   "date": "2027-11-14",
-   "location": "LA Central Church",
-   "kind": "event",
-   "allDay": false,
-   "groups": [
-    "YA"
-   ]
-  },
-  {
-   "id": "eft7Lw61q8RKq0tQvIXA",
-   "who": null,
-   "updatedBy": "noah72496@gmail.com",
-   "allDay": false,
-   "groups": [
-    "YA"
-   ],
-   "title": "Wed Sermon",
-   "location": "LA Central Church",
-   "start": "19:30",
-   "end": "21:00",
-   "date": "2027-01-06",
-   "category": "Church",
-   "repeat": {
-    "rule": "w1",
-    "until": null,
-    "exdates": [
-     "2027-01-13"
     ]
    },
+   "who": null,
+   "title": "Staff Meeting",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
    "kind": "event",
-   "endDate": null,
+   "updatedBy": "noah72496@gmail.com",
+   "start": "21:30",
+   "category": "STAFF",
    "notes": null
   },
   {
-   "id": "EpS0OvRzrHgZvibI4yHe",
-   "date": "2027-10-17",
-   "end": "12:30",
+   "id": "DkKGfxdx6vz6GlLLHKNF",
+   "start": null,
    "notes": null,
-   "updatedBy": "noah72496@gmail.com",
-   "location": "LA Central Church",
-   "who": null,
+   "date": "2027-01-11",
+   "location": null,
+   "repeat": null,
+   "allDay": true,
    "kind": "event",
+   "who": null,
+   "title": "Grand Bible Seminar (KR-P.Pedro / SPA-E.Jon / ENG-E.Shin)",
+   "category": "Bible Seminar",
+   "groups": [
+    "YA"
+   ],
+   "end": null,
+   "endDate": "2027-01-15",
+   "updatedBy": "noah72496@gmail.com"
+  },
+  {
+   "id": "DTmtfY7d14vIlorimUTD",
+   "allDay": false,
+   "start": "11:00",
+   "kind": "event",
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va",
+   "endDate": null,
+   "category": "Church",
+   "title": "Sunday Service (P.Pedro)",
+   "who": null,
+   "date": "2027-11-14",
+   "updatedBy": "noah72496@gmail.com",
+   "end": "12:30"
+  },
+  {
+   "id": "eft7Lw61q8RKq0tQvIXA",
+   "groups": [
+    "YA"
+   ],
+   "end": "21:00",
+   "allDay": false,
+   "notes": null,
+   "date": "2027-01-06",
+   "start": "19:30",
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "who": null,
+   "location": "LA Central Church",
+   "repeat": {
+    "rule": "w1",
+    "exdates": [
+     "2027-01-13"
+    ],
+    "until": null
+   },
+   "endDate": null,
+   "title": "Wed Sermon",
+   "kind": "event"
+  },
+  {
+   "id": "EpS0OvRzrHgZvibI4yHe",
+   "kind": "event",
+   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Pedro)",
+   "endDate": null,
+   "location": "LA Central Church",
+   "updatedBy": "noah72496@gmail.com",
    "allDay": false,
    "groups": [
     "YA"
    ],
-   "seriesId": "smx47g3va",
+   "start": "11:00",
+   "notes": null,
+   "who": null,
+   "date": "2027-10-17",
    "category": "Church",
-   "title": "Sunday Service (P.Pedro)",
-   "endDate": null,
-   "start": "11:00"
+   "end": "12:30"
   },
   {
    "id": "F79a5zIkpxYUV6H09gf1",
-   "category": "Church",
-   "endDate": null,
-   "seriesId": "smx47g3va",
    "end": "12:30",
-   "start": "11:00",
+   "date": "2027-02-28",
+   "title": "Sunday Service (P.Pedro)",
    "allDay": false,
+   "seriesId": "smx47g3va",
+   "location": "LA Central Church",
+   "who": null,
    "groups": [
     "YA"
    ],
-   "who": null,
-   "title": "Sunday Service (P.Pedro)",
-   "updatedBy": "noah72496@gmail.com",
-   "kind": "event",
-   "location": "LA Central Church",
+   "start": "11:00",
    "notes": null,
-   "date": "2027-02-28"
+   "category": "Church",
+   "kind": "event",
+   "endDate": null,
+   "updatedBy": "noah72496@gmail.com"
   },
   {
    "id": "FBMF27JZTypfgZtoAOpB",
-   "location": "LA Central Church",
+   "who": null,
    "notes": null,
-   "updatedBy": "noah72496@gmail.com",
-   "seriesId": "smx47g3va",
    "end": "12:30",
-   "date": "2027-01-03",
    "category": "Church",
-   "allDay": false,
+   "start": "11:00",
+   "date": "2027-01-03",
+   "location": "LA Central Church",
    "groups": [
     "YA"
    ],
-   "who": null,
+   "seriesId": "smx47g3va",
+   "allDay": false,
    "title": "Sunday Service (P.Pedro)",
    "endDate": null,
-   "kind": "event",
-   "start": "11:00"
+   "updatedBy": "noah72496@gmail.com",
+   "kind": "event"
   },
   {
    "id": "gC6HZlicczHrxDo5Nb6L",
+   "title": "Cooking - Faith (S)",
+   "category": "Details",
+   "endDate": null,
+   "end": null,
+   "who": "Faith Sisters",
+   "date": "2027-01-02",
    "repeat": {
     "exdates": [],
-    "rule": "w4",
-    "until": null
+    "until": null,
+    "rule": "w4"
    },
-   "kind": "duty",
-   "date": "2027-01-02",
    "notes": null,
+   "allDay": true,
    "updatedBy": "noah72496@gmail.com",
-   "category": "Details",
    "groups": [
     "Faith"
    ],
-   "allDay": true,
-   "end": null,
-   "location": "LA Central Church",
    "start": null,
-   "title": "Cooking - Faith (S)",
-   "who": "Faith Sisters",
-   "endDate": null
+   "kind": "duty",
+   "location": "LA Central Church"
   },
   {
    "id": "gVVRKqkEMxU8gEolPWSo",
-   "location": "LA Central Church",
-   "updatedBy": "noah72496@gmail.com",
-   "end": "12:30",
-   "kind": "event",
    "date": "2027-08-15",
+   "who": null,
+   "end": "12:30",
+   "endDate": null,
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "title": "Sunday Service (P.Pedro)",
+   "seriesId": "smx47g3va",
+   "kind": "event",
+   "location": "LA Central Church",
    "start": "11:00",
-   "allDay": false,
    "groups": [
     "YA"
    ],
-   "title": "Sunday Service (P.Pedro)",
-   "who": null,
-   "endDate": null,
-   "notes": null,
-   "category": "Church",
-   "seriesId": "smx47g3va"
+   "allDay": false,
+   "notes": null
   },
   {
    "id": "h2Y4Ag4Vpf2q1XfySto1",
-   "title": "Sunday Service (P.Pedro)",
-   "who": null,
-   "allDay": false,
    "groups": [
     "YA"
    ],
-   "start": "11:00",
    "location": "LA Central Church",
-   "updatedBy": "noah72496@gmail.com",
-   "end": "12:30",
-   "endDate": null,
-   "notes": null,
-   "date": "2027-03-28",
-   "kind": "event",
    "seriesId": "smx47g3va",
+   "allDay": false,
+   "end": "12:30",
+   "date": "2027-03-28",
+   "title": "Sunday Service (P.Pedro)",
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "endDate": null,
+   "kind": "event",
+   "start": "11:00",
    "category": "Church"
   },
   {
    "id": "HAb6bpgDuNiXvq7Y6X9k",
-   "end": "12:30",
-   "category": "Church",
+   "allDay": false,
+   "endDate": null,
    "start": "11:00",
+   "kind": "event",
+   "location": "LA Central Church",
+   "notes": null,
+   "seriesId": "smx47g3va",
    "groups": [
     "YA"
    ],
-   "allDay": false,
    "updatedBy": "noah72496@gmail.com",
-   "who": null,
-   "seriesId": "smx47g3va",
    "title": "Sunday Service (P.Pedro)",
-   "location": "LA Central Church",
-   "endDate": null,
-   "kind": "event",
-   "notes": null,
-   "date": "2027-10-10"
+   "who": null,
+   "date": "2027-10-10",
+   "end": "12:30",
+   "category": "Church"
   },
   {
    "id": "hG4SJfamWSZHwsH24mb3",
-   "kind": "event",
-   "who": null,
-   "start": null,
-   "category": "Church",
    "endDate": "2027-05-31",
    "repeat": null,
    "title": "WC Summer Retreat",
-   "end": null,
-   "date": "2027-05-29",
-   "notes": null,
+   "location": "Santiago",
+   "kind": "event",
    "updatedBy": "noah72496@gmail.com",
    "groups": [
     "YA"
    ],
+   "category": "Church",
+   "end": null,
    "allDay": true,
-   "location": "Santiago"
+   "date": "2027-05-29",
+   "notes": null,
+   "who": null,
+   "start": null
   },
   {
    "id": "HgqaNM2GPn5lKGZmHxad",
-   "category": "Details",
+   "kind": "event",
+   "allDay": false,
    "who": null,
-   "repeat": {
-    "exdates": [
-     "2027-01-24"
-    ],
-    "rule": "mw",
-    "until": null
-   },
    "title": "Cell Group Fellowship",
-   "start": "13:30",
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
    "end": "15:00",
    "endDate": null,
-   "date": "2027-01-24",
-   "location": "LA Central Church",
-   "groups": [
-    "YA"
-   ],
-   "allDay": false,
-   "kind": "event",
-   "updatedBy": "noah72496@gmail.com",
-   "notes": null
-  },
-  {
-   "id": "HQEt0GsDyGgn2N6bIi5N",
-   "kind": "event",
-   "allDay": false,
-   "groups": [
-    "YA"
-   ],
-   "notes": null,
-   "date": "2027-01-10",
    "category": "Details",
+   "start": "13:30",
+   "date": "2027-01-24",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
    "repeat": {
     "until": null,
     "rule": "mw",
-    "exdates": []
-   },
-   "location": "LA Central Church",
-   "who": null,
-   "updatedBy": "noah72496@gmail.com",
-   "start": "13:30",
-   "end": "15:00",
-   "endDate": null,
-   "title": "Staff Meeting"
+    "exdates": [
+     "2027-01-24"
+    ]
+   }
   },
   {
-   "id": "i5crufoJN42sPPS6aKHA",
-   "end": "12:30",
+   "id": "HQEt0GsDyGgn2N6bIi5N",
+   "start": "13:30",
+   "kind": "event",
    "notes": null,
+   "location": "LA Central Church",
    "updatedBy": "noah72496@gmail.com",
-   "seriesId": "smx47g3va",
-   "endDate": null,
-   "category": "Church",
-   "who": null,
-   "date": "2027-09-19",
-   "title": "Sunday Service (P.Pedro)",
+   "repeat": {
+    "rule": "mw",
+    "exdates": [],
+    "until": null
+   },
    "allDay": false,
+   "title": "Staff Meeting",
+   "who": null,
+   "category": "Details",
+   "date": "2027-01-10",
    "groups": [
     "YA"
    ],
+   "endDate": null,
+   "end": "15:00"
+  },
+  {
+   "id": "i5crufoJN42sPPS6aKHA",
+   "notes": null,
+   "end": "12:30",
+   "endDate": null,
    "start": "11:00",
+   "date": "2027-09-19",
+   "who": null,
    "location": "LA Central Church",
+   "seriesId": "smx47g3va",
+   "allDay": false,
+   "title": "Sunday Service (P.Pedro)",
+   "category": "Church",
+   "groups": [
+    "YA"
+   ],
+   "updatedBy": "noah72496@gmail.com",
    "kind": "event"
   },
   {
    "id": "IDRJxQAYFkiNRuJeOIlc",
-   "who": null,
-   "title": "Sunday Service (P.Pedro)",
-   "location": "LA Central Church",
-   "end": "12:30",
+   "notes": null,
    "start": "11:00",
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-09-12",
    "category": "Church",
+   "end": "12:30",
+   "allDay": false,
+   "endDate": null,
+   "title": "Sunday Service (P.Pedro)",
    "groups": [
     "YA"
    ],
-   "allDay": false,
-   "updatedBy": "noah72496@gmail.com",
-   "endDate": null,
+   "location": "LA Central Church",
    "seriesId": "smx47g3va",
-   "date": "2027-09-12",
-   "kind": "event",
-   "notes": null
+   "who": null,
+   "kind": "event"
   },
   {
    "id": "IPa4X0b3h6SVXCinrdni",
-   "repeat": null,
-   "who": null,
-   "endDate": "2027-09-06",
-   "date": "2027-09-04",
-   "category": "Young Adults",
-   "kind": "event",
    "end": null,
-   "title": "WC YA Retreat",
-   "start": null,
-   "allDay": true,
    "groups": [
     "YA"
    ],
-   "location": null,
+   "allDay": true,
    "updatedBy": "noah72496@gmail.com",
-   "notes": null
+   "kind": "event",
+   "start": null,
+   "location": null,
+   "notes": null,
+   "who": null,
+   "date": "2027-09-04",
+   "category": "Young Adults",
+   "endDate": "2027-09-06",
+   "repeat": null,
+   "title": "WC YA Retreat"
   },
   {
    "id": "j6NDhBwLVNFZR0CM7NIi",
-   "date": "2027-01-07",
+   "location": "LA Central Church",
+   "notes": null,
    "repeat": {
-    "rule": "w1",
     "until": null,
     "exdates": [
      "2027-01-14"
-    ]
+    ],
+    "rule": "w1"
    },
-   "updatedBy": "noah72496@gmail.com",
-   "end": "21:30",
-   "location": "LA Central Church",
-   "notes": null,
-   "endDate": null,
+   "start": "19:30",
    "kind": "event",
-   "who": null,
-   "allDay": false,
    "groups": [
     "YA"
    ],
-   "title": "Bible Study",
+   "endDate": null,
+   "end": "21:30",
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": false,
    "category": "Young Adults",
-   "start": "19:30"
+   "date": "2027-01-07",
+   "title": "Bible Study",
+   "who": null
   },
   {
    "id": "jfctR0orJxYw8Hnk66e2",
-   "category": "Details",
-   "endDate": null,
-   "kind": "duty",
-   "updatedBy": "noah72496@gmail.com",
    "notes": null,
+   "location": "LA Central Church",
+   "start": null,
+   "end": null,
+   "who": "Faith Sisters",
+   "allDay": true,
+   "updatedBy": "noah72496@gmail.com",
    "groups": [
     "Faith"
    ],
-   "allDay": true,
-   "date": "2027-01-09",
-   "end": null,
-   "location": "LA Central Church",
-   "who": "Faith Sisters",
-   "start": null,
+   "kind": "duty",
+   "title": "Cleaning - Faith (S)",
    "repeat": {
+    "until": null,
     "rule": "w4",
-    "exdates": [],
-    "until": null
+    "exdates": []
    },
-   "title": "Cleaning - Faith (S)"
+   "date": "2027-01-09",
+   "category": "Details",
+   "endDate": null
   },
   {
    "id": "JHg0lFiNyxWuK3ZiWAii",
-   "title": "Sunday Service (P.Pedro)",
-   "updatedBy": "noah72496@gmail.com",
-   "start": "11:00",
    "groups": [
     "YA"
    ],
    "allDay": false,
    "date": "2027-01-17",
-   "kind": "event",
+   "start": "11:00",
+   "location": "LA Central Church",
+   "notes": null,
    "seriesId": "smx47g3va",
    "endDate": null,
+   "kind": "event",
    "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
    "who": null,
-   "notes": null,
-   "location": "LA Central Church",
-   "end": "12:30"
+   "end": "12:30",
+   "title": "Sunday Service (P.Pedro)"
   },
   {
    "id": "JjNNwi3AdzMma5x5EC9r",
+   "end": "12:30",
+   "seriesId": "smx47g3va",
    "location": "LA Central Church",
    "kind": "event",
-   "start": "11:00",
-   "updatedBy": "noah72496@gmail.com",
-   "date": "2027-03-07",
-   "title": "Sunday Service (P.Pedro)",
-   "endDate": null,
-   "who": null,
-   "category": "Church",
-   "allDay": false,
    "groups": [
     "YA"
    ],
-   "notes": null,
-   "seriesId": "smx47g3va",
-   "end": "12:30"
+   "endDate": null,
+   "allDay": false,
+   "who": null,
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-03-07",
+   "updatedBy": "noah72496@gmail.com",
+   "start": "11:00",
+   "category": "Church",
+   "notes": null
   },
   {
    "id": "jPEmPB991L60EJKqfj68",
-   "title": "Sunday Service (P.Pedro)",
-   "location": "LA Central Church",
-   "end": "12:30",
-   "date": "2027-08-22",
-   "endDate": null,
    "allDay": false,
+   "updatedBy": "noah72496@gmail.com",
+   "kind": "event",
+   "title": "Sunday Service (P.Pedro)",
    "groups": [
     "YA"
    ],
-   "start": "11:00",
+   "end": "12:30",
+   "endDate": null,
    "who": null,
-   "kind": "event",
-   "notes": null,
    "category": "Church",
-   "updatedBy": "noah72496@gmail.com",
-   "seriesId": "smx47g3va"
+   "start": "11:00",
+   "date": "2027-08-22",
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va",
+   "notes": null
   },
   {
    "id": "KmA0eYQCr8yL7sLoIzeF",
-   "who": null,
+   "notes": null,
    "category": "Young Adults",
+   "endDate": null,
    "allDay": false,
    "groups": [
     "YA"
    ],
-   "title": "YA All-Together Fellowship (E.Jonas)",
    "start": "19:30",
-   "end": "21:30",
-   "date": "2027-01-02",
-   "updatedBy": "noah72496@gmail.com",
-   "repeat": {
-    "until": null,
-    "rule": "w2",
-    "exdates": []
-   },
    "kind": "event",
-   "endDate": null,
+   "title": "YA All-Together Fellowship (E.Jonas)",
+   "updatedBy": "noah72496@gmail.com",
+   "who": null,
+   "end": "21:30",
+   "repeat": {
+    "exdates": [],
+    "until": null,
+    "rule": "w2"
+   },
    "location": "LA Central Church",
-   "notes": null
+   "date": "2027-01-02"
   },
   {
    "id": "LclcjOlTNHozv34nFKBl",
-   "location": "LA Central Church",
-   "notes": null,
+   "end": null,
    "repeat": {
+    "until": null,
     "exdates": [],
-    "rule": "w4",
-    "until": null
+    "rule": "w4"
    },
-   "updatedBy": "noah72496@gmail.com",
-   "start": null,
-   "kind": "duty",
    "endDate": null,
+   "kind": "duty",
+   "location": "LA Central Church",
+   "title": "Cleaning - Love (S)",
    "who": "Love Sisters",
+   "start": null,
+   "date": "2027-01-16",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": true,
+   "category": "Details",
    "groups": [
     "Love"
-   ],
-   "allDay": true,
-   "title": "Cleaning - Love (S)",
-   "category": "Details",
-   "date": "2027-01-16",
-   "end": null
-  },
-  {
-   "id": "lia21QM0ububUMp2Gl5x",
-   "allDay": false,
-   "groups": [
-    "YA"
-   ],
-   "seriesId": "smx47g3va",
-   "date": "2027-08-01",
-   "category": "Church",
-   "who": null,
-   "kind": "event",
-   "end": "12:30",
-   "notes": null,
-   "title": "Sunday Service (P.Pedro)",
-   "updatedBy": "noah72496@gmail.com",
-   "start": "11:00",
-   "location": "LA Central Church",
-   "endDate": null
-  },
-  {
-   "id": "MGni1H1mJfHulA7TN6IO",
-   "location": "LA Central Church",
-   "endDate": null,
-   "notes": null,
-   "who": null,
-   "updatedBy": "noah72496@gmail.com",
-   "date": "2027-03-14",
-   "kind": "event",
-   "groups": [
-    "YA"
-   ],
-   "allDay": false,
-   "end": "12:30",
-   "category": "Church",
-   "title": "Sunday Service (P.Pedro)",
-   "seriesId": "smx47g3va",
-   "start": "11:00"
-  },
-  {
-   "id": "MKz8bHU7NS8lVs2xHB1H",
-   "endDate": "2027-02-28",
-   "who": null,
-   "notes": null,
-   "end": null,
-   "category": "STAFF",
-   "repeat": null,
-   "location": "Kentucky Retreat Center",
-   "title": "USYA Staff Retreat",
-   "start": null,
-   "date": "2027-02-26",
-   "updatedBy": "noah72496@gmail.com",
-   "kind": "event",
-   "allDay": true,
-   "groups": [
-    "YA"
    ]
   },
   {
-   "id": "Nc0NkPQsSBLZMh310wvZ",
+   "id": "lia21QM0ububUMp2Gl5x",
+   "who": null,
+   "title": "Sunday Service (P.Pedro)",
+   "end": "12:30",
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-08-01",
+   "seriesId": "smx47g3va",
    "location": "LA Central Church",
-   "kind": "event",
+   "groups": [
+    "YA"
+   ],
    "notes": null,
+   "kind": "event",
+   "endDate": null,
+   "start": "11:00",
+   "allDay": false
+  },
+  {
+   "id": "MGni1H1mJfHulA7TN6IO",
+   "title": "Sunday Service (P.Pedro)",
+   "category": "Church",
+   "date": "2027-03-14",
+   "notes": null,
+   "end": "12:30",
+   "start": "11:00",
+   "seriesId": "smx47g3va",
+   "updatedBy": "noah72496@gmail.com",
+   "endDate": null,
+   "location": "LA Central Church",
    "allDay": false,
    "groups": [
     "YA"
    ],
-   "date": "2027-10-03",
+   "who": null,
+   "kind": "event"
+  },
+  {
+   "id": "MKz8bHU7NS8lVs2xHB1H",
+   "date": "2027-02-26",
+   "repeat": null,
+   "endDate": "2027-02-28",
+   "end": null,
+   "category": "STAFF",
+   "start": null,
+   "who": null,
+   "notes": null,
+   "kind": "event",
+   "location": "Kentucky Retreat Center",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "title": "USYA Staff Retreat",
+   "updatedBy": "noah72496@gmail.com"
+  },
+  {
+   "id": "Nc0NkPQsSBLZMh310wvZ",
+   "title": "Sunday Service (P.Pedro)",
+   "allDay": false,
    "end": "12:30",
-   "updatedBy": "noah72496@gmail.com",
-   "endDate": null,
+   "groups": [
+    "YA"
+   ],
    "category": "Church",
    "who": null,
+   "date": "2027-10-03",
+   "endDate": null,
+   "notes": null,
    "start": "11:00",
-   "title": "Sunday Service (P.Pedro)",
-   "seriesId": "smx47g3va"
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va",
+   "kind": "event"
   },
   {
    "id": "NClcp5JjnnIu6KlYowQM",
-   "location": "LA Central Church",
+   "category": "Church",
+   "notes": null,
    "start": "11:00",
+   "updatedBy": "noah72496@gmail.com",
+   "end": "12:30",
+   "endDate": null,
+   "who": null,
+   "kind": "event",
    "title": "Sunday Service (P.Pedro)",
+   "date": "2027-11-21",
    "allDay": false,
    "groups": [
     "YA"
    ],
-   "updatedBy": "noah72496@gmail.com",
-   "notes": null,
-   "end": "12:30",
-   "kind": "event",
-   "endDate": null,
-   "category": "Church",
-   "date": "2027-11-21",
-   "who": null,
-   "seriesId": "smx47g3va"
+   "seriesId": "smx47g3va",
+   "location": "LA Central Church"
   },
   {
    "id": "O30skE8La9N5LdMFNilG",
-   "seriesId": "smx47g3va",
-   "who": null,
-   "category": "Church",
-   "updatedBy": "noah72496@gmail.com",
+   "kind": "event",
    "allDay": false,
+   "title": "Sunday Service (P.Pedro)",
    "groups": [
     "YA"
    ],
-   "end": "12:30",
-   "notes": null,
-   "date": "2027-02-21",
-   "kind": "event",
-   "endDate": null,
-   "title": "Sunday Service (P.Pedro)",
    "location": "LA Central Church",
-   "start": "11:00"
+   "seriesId": "smx47g3va",
+   "endDate": null,
+   "who": null,
+   "category": "Church",
+   "start": "11:00",
+   "date": "2027-02-21",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "end": "12:30"
   },
   {
    "id": "ODYpzJGmkNroSz0L8Nol",
+   "location": "LA Central Church",
    "endDate": null,
-   "start": "11:00",
-   "category": "Church",
-   "end": "12:30",
+   "notes": null,
    "seriesId": "smx47g3va",
-   "title": "Sunday Service (P.Pedro)",
-   "updatedBy": "noah72496@gmail.com",
-   "who": null,
+   "kind": "event",
+   "start": "11:00",
    "groups": [
     "YA"
    ],
+   "who": null,
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
    "allDay": false,
-   "notes": null,
-   "kind": "event",
-   "date": "2027-01-24",
-   "location": "LA Central Church"
+   "end": "12:30",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-01-24"
   },
   {
    "id": "OTezZokEc6k2ikPlk6zX",
-   "category": "Church",
-   "seriesId": "smx47g3va",
    "title": "Sunday Service (P.Pedro)",
-   "start": "11:00",
-   "who": null,
+   "endDate": null,
+   "date": "2027-01-10",
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va",
+   "notes": null,
    "allDay": false,
+   "category": "Church",
    "groups": [
     "YA"
    ],
-   "endDate": null,
-   "date": "2027-01-10",
-   "kind": "event",
-   "updatedBy": "noah72496@gmail.com",
-   "location": "LA Central Church",
+   "start": "11:00",
    "end": "12:30",
-   "notes": null
+   "who": null,
+   "kind": "event"
   },
   {
    "id": "P0z9vqyCinmVJiPUpOVX",
-   "who": null,
-   "end": null,
-   "notes": null,
-   "repeat": null,
-   "category": "Church",
-   "seriesId": null,
-   "updatedBy": "noah72496@gmail.com",
    "kind": "event",
-   "location": "LA Central Church",
+   "seriesId": null,
+   "title": "WC Staff Retreat",
    "endDate": "2027-02-13",
-   "start": null,
+   "location": "LA Central Church",
+   "allDay": true,
    "groups": [
     "YA"
    ],
-   "allDay": true,
-   "title": "WC Staff Retreat",
-   "date": "2027-02-11"
+   "start": null,
+   "notes": null,
+   "who": null,
+   "repeat": null,
+   "date": "2027-02-11",
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "end": null
   },
   {
    "id": "PFYV1CSNjEabjp9HqNiZ",
-   "start": "11:00",
-   "title": "Sunday Service (P.Pedro)",
+   "updatedBy": "noah72496@gmail.com",
+   "who": null,
+   "endDate": null,
    "groups": [
     "YA"
    ],
-   "allDay": false,
-   "endDate": null,
-   "location": "LA Central Church",
-   "kind": "event",
-   "seriesId": "smx47g3va",
    "notes": null,
-   "who": null,
-   "category": "Church",
+   "date": "2027-11-07",
+   "seriesId": "smx47g3va",
    "end": "12:30",
-   "updatedBy": "noah72496@gmail.com",
-   "date": "2027-11-07"
+   "location": "LA Central Church",
+   "start": "11:00",
+   "allDay": false,
+   "category": "Church",
+   "title": "Sunday Service (P.Pedro)",
+   "kind": "event"
   },
   {
    "id": "PWuBpztXiPb6Xvjt8ZOC",
-   "updatedBy": "noah72496@gmail.com",
-   "category": "Church",
+   "notes": null,
    "start": "11:00",
-   "title": "Sunday Service (P.Pedro)",
-   "kind": "event",
-   "endDate": null,
+   "category": "Church",
    "allDay": false,
-   "seriesId": "smx47g3va",
    "groups": [
     "YA"
    ],
-   "date": "2027-07-11",
-   "notes": null,
+   "kind": "event",
+   "endDate": null,
+   "title": "Sunday Service (P.Pedro)",
    "end": "12:30",
+   "seriesId": "smx47g3va",
+   "date": "2027-07-11",
    "who": null,
-   "location": "LA Central Church"
+   "location": "LA Central Church",
+   "updatedBy": "noah72496@gmail.com"
   },
   {
    "id": "Px7lNlJyhhvRLtC9zKLY",
-   "location": "Las Vegas Church",
-   "kind": "event",
-   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "endDate": null,
+   "end": null,
+   "notes": null,
    "date": "2027-03-20",
+   "who": null,
    "start": null,
-   "allDay": true,
+   "location": "Las Vegas Church",
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
    "groups": [
     "YA"
    ],
    "title": "WC Joint Fellowship (LV)",
-   "endDate": null,
-   "end": null,
-   "notes": null,
-   "category": "Church",
-   "repeat": null,
-   "who": null
+   "kind": "event",
+   "allDay": true
   },
   {
    "id": "QI9wini4qioAbo2468CY",
-   "title": "Sunday Service (P.Pedro)",
-   "allDay": false,
+   "end": "12:30",
    "groups": [
     "YA"
    ],
-   "start": "11:00",
-   "updatedBy": "noah72496@gmail.com",
-   "location": "LA Central Church",
-   "who": null,
-   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Pedro)",
    "category": "Church",
+   "who": null,
+   "allDay": false,
+   "kind": "event",
+   "seriesId": "smx47g3va",
+   "location": "LA Central Church",
    "notes": null,
    "date": "2027-09-05",
-   "end": "12:30",
-   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "start": "11:00",
    "endDate": null
   },
   {
    "id": "QmDaWCGsx6EloSKauqQE",
-   "category": "Church",
-   "endDate": null,
-   "seriesId": "smx47g3va",
-   "start": "11:00",
-   "updatedBy": "noah72496@gmail.com",
-   "title": "Sunday Service (P.Pedro)",
-   "kind": "event",
-   "who": null,
-   "location": "LA Central Church",
    "notes": null,
+   "start": "11:00",
+   "endDate": null,
+   "date": "2027-04-25",
+   "seriesId": "smx47g3va",
+   "location": "LA Central Church",
+   "category": "Church",
+   "title": "Sunday Service (P.Pedro)",
+   "end": "12:30",
+   "who": null,
+   "allDay": false,
    "groups": [
     "YA"
    ],
-   "allDay": false,
-   "date": "2027-04-25",
-   "end": "12:30"
+   "updatedBy": "noah72496@gmail.com",
+   "kind": "event"
   },
   {
    "id": "qNvR2XZmdSUqVI2nNMs4",
-   "allDay": false,
+   "notes": null,
+   "category": "Church",
+   "start": "11:00",
+   "kind": "event",
    "groups": [
     "YA"
    ],
-   "who": null,
-   "updatedBy": "noah72496@gmail.com",
-   "seriesId": "smx47g3va",
-   "category": "Church",
-   "endDate": null,
-   "notes": null,
    "end": "12:30",
-   "date": "2027-04-11",
+   "endDate": null,
    "location": "LA Central Church",
-   "kind": "event",
+   "allDay": false,
+   "seriesId": "smx47g3va",
+   "date": "2027-04-11",
    "title": "Sunday Service (P.Pedro)",
-   "start": "11:00"
+   "updatedBy": "noah72496@gmail.com",
+   "who": null
   },
   {
    "id": "rHlCIGgSbq2U1uALvDlJ",
-   "kind": "event",
-   "who": null,
-   "notes": "SF Church Inauguration 2/24",
+   "allDay": true,
+   "date": "2027-02-22",
    "location": "San Francisco Church",
-   "end": null,
+   "title": "Pastor Retreat (SF)",
    "groups": [
     "YA"
    ],
-   "allDay": true,
-   "date": "2027-02-22",
-   "start": null,
-   "title": "Pastor Retreat (SF)",
-   "endDate": "2027-02-26",
    "updatedBy": "noah72496@gmail.com",
+   "endDate": "2027-02-26",
+   "start": null,
+   "end": null,
+   "notes": "SF Church Inauguration 2/24",
+   "kind": "event",
+   "who": null,
    "repeat": null,
    "category": "Details"
   },
   {
    "id": "rIKtP2aKKIJPxvVzPyQA",
+   "title": "Sunday Service (P.Pedro)",
+   "endDate": null,
    "allDay": false,
+   "seriesId": "smx47g3va",
    "groups": [
     "YA"
    ],
-   "location": "LA Central Church",
-   "end": "12:30",
-   "notes": null,
-   "who": null,
-   "updatedBy": "noah72496@gmail.com",
-   "kind": "event",
-   "endDate": null,
-   "category": "Church",
    "date": "2027-12-26",
-   "start": "11:00",
-   "title": "Sunday Service (P.Pedro)",
-   "seriesId": "smx47g3va"
-  },
-  {
-   "id": "rpqZDmrGPdBowNctZlN8",
    "location": "LA Central Church",
-   "endDate": null,
-   "date": "2027-05-23",
-   "kind": "event",
-   "title": "Sunday Service (P.Pedro)",
-   "start": "11:00",
-   "updatedBy": "noah72496@gmail.com",
-   "who": null,
-   "groups": [
-    "YA"
-   ],
-   "allDay": false,
    "category": "Church",
-   "end": "12:30",
-   "seriesId": "smx47g3va",
-   "notes": null
-  },
-  {
-   "id": "SnsqyPTXPCNrncjbHd0l",
-   "title": "Sunday Service (P.Pedro)",
-   "category": "Church",
-   "allDay": false,
-   "groups": [
-    "YA"
-   ],
-   "seriesId": "smx47g3va",
-   "start": "11:00",
-   "end": "12:30",
-   "date": "2027-08-08",
    "notes": null,
-   "endDate": null,
-   "updatedBy": "noah72496@gmail.com",
    "who": null,
-   "location": "LA Central Church",
+   "start": "11:00",
+   "updatedBy": "noah72496@gmail.com",
+   "end": "12:30",
    "kind": "event"
   },
   {
-   "id": "SrKoHjNU99QlgZ07ZB7B",
-   "end": null,
-   "repeat": null,
-   "title": "Grand Bible Seminar",
-   "location": null,
+   "id": "rpqZDmrGPdBowNctZlN8",
+   "seriesId": "smx47g3va",
    "who": null,
-   "start": null,
-   "seriesId": null,
-   "date": "2027-08-16",
-   "category": "Bible Seminar",
+   "title": "Sunday Service (P.Pedro)",
+   "endDate": null,
+   "date": "2027-05-23",
+   "location": "LA Central Church",
+   "updatedBy": "noah72496@gmail.com",
+   "end": "12:30",
+   "allDay": false,
    "groups": [
     "YA"
    ],
-   "allDay": true,
-   "endDate": "2027-08-20",
+   "start": "11:00",
+   "kind": "event",
+   "notes": null,
+   "category": "Church"
+  },
+  {
+   "id": "SnsqyPTXPCNrncjbHd0l",
+   "date": "2027-08-08",
+   "category": "Church",
+   "end": "12:30",
+   "title": "Sunday Service (P.Pedro)",
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": false,
+   "start": "11:00",
+   "endDate": null,
    "notes": null,
    "kind": "event",
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va"
+  },
+  {
+   "id": "SrKoHjNU99QlgZ07ZB7B",
+   "start": null,
+   "kind": "event",
+   "notes": null,
+   "category": "Bible Seminar",
+   "repeat": null,
+   "allDay": true,
+   "title": "Grand Bible Seminar",
+   "who": null,
+   "date": "2027-08-16",
+   "groups": [
+    "YA"
+   ],
+   "location": null,
+   "seriesId": null,
+   "end": null,
+   "endDate": "2027-08-20",
    "updatedBy": "noah72496@gmail.com"
   },
   {
    "id": "tc6NKHhsBRfOni5KcQ3q",
+   "seriesId": null,
    "repeat": null,
+   "endDate": "2027-07-16",
    "kind": "event",
+   "title": "Small Group Bible Seminar",
+   "location": null,
+   "updatedBy": "noah72496@gmail.com",
+   "start": null,
+   "end": null,
    "date": "2027-07-12",
    "notes": null,
-   "seriesId": null,
+   "allDay": true,
    "category": "Bible Seminar",
    "groups": [
     "YA"
    ],
-   "allDay": true,
-   "end": null,
-   "location": null,
-   "updatedBy": "noah72496@gmail.com",
-   "start": null,
-   "title": "Small Group Bible Seminar",
-   "who": null,
-   "endDate": "2027-07-16"
+   "who": null
   },
   {
    "id": "tMBNpV4RijbbxCZQTHRL",
    "start": "11:00",
-   "end": "12:30",
-   "location": "LA Central Church",
-   "title": "Sunday Service (P.Pedro)",
-   "who": null,
-   "notes": null,
-   "kind": "event",
-   "seriesId": "smx47g3va",
-   "date": "2027-04-04",
-   "updatedBy": "noah72496@gmail.com",
    "endDate": null,
+   "notes": null,
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va",
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
    "allDay": false,
+   "end": "12:30",
+   "date": "2027-04-04",
    "groups": [
     "YA"
    ],
-   "category": "Church"
+   "title": "Sunday Service (P.Pedro)",
+   "category": "Church",
+   "who": null
   },
   {
    "id": "u6rWVNajNN833fJRhlGp",
    "kind": "event",
-   "date": "2027-12-12",
-   "updatedBy": "noah72496@gmail.com",
-   "seriesId": "smx47g3va",
    "start": "11:00",
-   "title": "Sunday Service (P.Pedro)",
-   "category": "Church",
-   "location": "LA Central Church",
-   "end": "12:30",
    "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "category": "Church",
    "allDay": false,
+   "title": "Sunday Service (P.Pedro)",
+   "who": null,
+   "date": "2027-12-12",
    "groups": [
     "YA"
    ],
+   "location": "LA Central Church",
+   "end": "12:30",
    "endDate": null,
-   "who": null
+   "seriesId": "smx47g3va"
   },
   {
    "id": "UnoHMvnHHmA5gDEidFid",
-   "updatedBy": "noah72496@gmail.com",
-   "seriesId": "smx47g3va",
+   "category": "Church",
+   "who": null,
+   "endDate": null,
    "groups": [
     "YA"
    ],
-   "allDay": false,
-   "category": "Church",
-   "notes": null,
-   "endDate": null,
    "kind": "event",
-   "who": null,
-   "start": "11:00",
-   "date": "2027-05-02",
-   "location": "LA Central Church",
+   "notes": null,
    "end": "12:30",
-   "title": "Sunday Service (P.Pedro)"
+   "allDay": false,
+   "start": "11:00",
+   "title": "Sunday Service (P.Pedro)",
+   "date": "2027-05-02",
+   "updatedBy": "noah72496@gmail.com",
+   "seriesId": "smx47g3va",
+   "location": "LA Central Church"
   },
   {
    "id": "uQVieTShGOzeA0mb6wd3",
-   "who": null,
-   "seriesId": "smx47g3va",
    "notes": null,
+   "location": "LA Central Church",
+   "seriesId": "smx47g3va",
    "end": "12:30",
+   "allDay": false,
+   "start": "11:00",
    "groups": [
     "YA"
    ],
-   "allDay": false,
-   "category": "Church",
-   "kind": "event",
-   "location": "LA Central Church",
-   "start": "11:00",
-   "endDate": null,
    "updatedBy": "noah72496@gmail.com",
+   "who": null,
+   "kind": "event",
    "title": "Sunday Service (P.Pedro)",
-   "date": "2027-12-19"
+   "endDate": null,
+   "date": "2027-12-19",
+   "category": "Church"
   },
   {
    "id": "Vt7PoBjhhVBudqnvLdDa",
-   "notes": null,
-   "location": "LA Central Church",
    "allDay": true,
+   "kind": "duty",
+   "title": "Cooking - Faith (B)",
    "groups": [
     "Faith"
    ],
-   "end": null,
-   "endDate": null,
-   "title": "Cooking - Faith (B)",
-   "date": "2027-01-09",
-   "category": "Details",
+   "location": "LA Central Church",
    "start": null,
+   "date": "2027-01-09",
+   "notes": null,
+   "end": null,
+   "category": "Details",
+   "endDate": null,
    "who": "Faith Brothers",
    "repeat": {
+    "exdates": [],
     "rule": "w4",
-    "until": null,
-    "exdates": []
+    "until": null
    },
-   "kind": "duty",
    "updatedBy": "noah72496@gmail.com"
   },
   {
    "id": "wTuSofPvU6AtASdXn9Oa",
-   "kind": "event",
-   "notes": null,
+   "endDate": null,
+   "category": "Details",
+   "end": "15:00",
    "repeat": {
     "exdates": [],
     "rule": "mw",
     "until": null
    },
-   "category": "Details",
    "date": "2027-01-03",
-   "start": "13:30",
-   "updatedBy": "noah72496@gmail.com",
-   "location": "LA Central Church",
-   "endDate": null,
    "who": null,
+   "title": "Fellowship by Languages",
    "groups": [
     "YA"
    ],
    "allDay": false,
-   "title": "Fellowship by Languages",
-   "end": "15:00"
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "kind": "event",
+   "location": "LA Central Church",
+   "start": "13:30"
   },
   {
    "id": "X5sYs8HaflrQbskOiqDd",
-   "allDay": false,
+   "title": "Sunday Service (P.Pedro)",
+   "seriesId": "smx47g3va",
+   "location": "LA Central Church",
+   "endDate": null,
+   "date": "2027-06-27",
+   "category": "Church",
+   "who": null,
    "groups": [
     "YA"
    ],
-   "category": "Church",
-   "start": "11:00",
-   "title": "Sunday Service (P.Pedro)",
-   "seriesId": "smx47g3va",
-   "updatedBy": "noah72496@gmail.com",
-   "location": "LA Central Church",
-   "end": "12:30",
-   "kind": "event",
-   "endDate": null,
    "notes": null,
-   "who": null,
-   "date": "2027-06-27"
+   "kind": "event",
+   "end": "12:30",
+   "updatedBy": "noah72496@gmail.com",
+   "start": "11:00",
+   "allDay": false
   },
   {
    "id": "yBReca5ZGDvA1aJ153pF",
-   "kind": "duty",
-   "who": "Love Brothers",
+   "category": "Details",
    "repeat": {
-    "rule": "w4",
     "until": null,
+    "rule": "w4",
     "exdates": []
    },
    "endDate": null,
-   "end": null,
-   "start": null,
-   "location": "LA Central Church",
-   "updatedBy": "noah72496@gmail.com",
-   "title": "Cooking - Love (B)",
+   "notes": null,
    "date": "2027-01-16",
-   "category": "Details",
+   "start": null,
+   "end": null,
    "groups": [
     "Love"
    ],
-   "allDay": true,
-   "notes": null
+   "title": "Cooking - Love (B)",
+   "who": "Love Brothers",
+   "kind": "duty",
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "allDay": true
   },
   {
    "id": "YslNouuvsTzZiLuJlc2D",
+   "date": "2027-03-15",
    "category": "Bible Seminar",
-   "notes": null,
-   "repeat": null,
-   "endDate": "2027-03-18",
-   "end": null,
-   "kind": "event",
-   "updatedBy": "noah72496@gmail.com",
-   "who": null,
    "groups": [
     "YA"
    ],
    "allDay": true,
+   "title": "Small Group Bible Seminar",
+   "end": null,
+   "repeat": null,
+   "kind": "event",
    "start": null,
-   "date": "2027-03-15",
+   "updatedBy": "noah72496@gmail.com",
    "location": "LA Central Church",
-   "title": "Small Group Bible Seminar"
+   "notes": null,
+   "endDate": "2027-03-18",
+   "who": null
   },
   {
    "id": "YVQh3sHkzyw5dWMZUtn0",
-   "kind": "event",
-   "who": null,
-   "end": "12:30",
-   "seriesId": "smx47g3va",
-   "notes": null,
+   "title": "Sunday Service (P.Pedro)",
+   "category": "Church",
+   "allDay": false,
    "groups": [
     "YA"
    ],
-   "allDay": false,
-   "category": "Church",
-   "date": "2027-12-05",
-   "location": "LA Central Church",
+   "kind": "event",
+   "endDate": null,
+   "notes": null,
+   "end": "12:30",
    "start": "11:00",
    "updatedBy": "noah72496@gmail.com",
-   "endDate": null,
-   "title": "Sunday Service (P.Pedro)"
+   "seriesId": "smx47g3va",
+   "date": "2027-12-05",
+   "location": "LA Central Church",
+   "who": null
   },
   {
    "id": "zqhbmQ3wMazUPorTu5Ko",
-   "endDate": null,
-   "start": "11:00",
-   "location": "LA Central Church",
-   "updatedBy": "noah72496@gmail.com",
-   "title": "Sunday Service (P.Pedro)",
-   "category": "Church",
-   "kind": "event",
-   "who": null,
+   "notes": null,
    "allDay": false,
+   "updatedBy": "noah72496@gmail.com",
    "groups": [
     "YA"
    ],
+   "start": "11:00",
+   "category": "Church",
+   "date": "2027-06-13",
+   "title": "Sunday Service (P.Pedro)",
+   "endDate": null,
+   "who": null,
+   "location": "LA Central Church",
    "seriesId": "smx47g3va",
-   "notes": null,
    "end": "12:30",
-   "date": "2027-06-13"
+   "kind": "event"
   },
   {
    "id": "zQRqul9uSpNlBtIZRdn8",
+   "category": "Church",
+   "who": null,
+   "endDate": null,
    "notes": null,
-   "allDay": false,
+   "end": "12:30",
+   "start": "11:00",
+   "date": "2027-10-24",
    "groups": [
     "YA"
    ],
-   "category": "Church",
-   "seriesId": "smx47g3va",
-   "updatedBy": "noah72496@gmail.com",
-   "start": "11:00",
+   "allDay": false,
    "location": "LA Central Church",
-   "end": "12:30",
-   "endDate": null,
    "title": "Sunday Service (P.Pedro)",
    "kind": "event",
-   "date": "2027-10-24",
-   "who": null
+   "seriesId": "smx47g3va",
+   "updatedBy": "noah72496@gmail.com"
   }
  ],
  "announcement": {
+  "updatedBy": "noah72496@gmail.com",
   "until": null,
-  "text": "",
-  "updatedBy": "noah72496@gmail.com"
+  "text": ""
  }
 }
