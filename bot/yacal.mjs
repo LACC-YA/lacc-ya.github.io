@@ -133,7 +133,7 @@ function normalize(ev) {
   if (!["event", "duty"].includes(ev.kind)) fail('kind must be "event" or "duty" (duty = a person\'s assignment, shown under events)');
   ev.category = ev.category ?? (ev.kind === "duty" ? "Details" : "Young Adults");
   if (!CATEGORIES.includes(ev.category)) fail(`category must be one of: ${CATEGORIES.join(", ")}`);
-  for (const k of ["who", "location", "notes"]) { if (ev[k] === "" || ev[k] === undefined) ev[k] = null; else if (typeof ev[k] !== "string") fail(`${k} must be text`); }
+  for (const k of ["who", "location", "notes"]) { if (ev[k] == null || ev[k] === "") ev[k] = null; else if (typeof ev[k] !== "string") fail(`${k} must be text`); }
   if (ev.repeat == null || ev.repeat === "none") ev.repeat = null;
   else {
     if (typeof ev.repeat === "string") ev.repeat = { rule: ev.repeat };
