@@ -1,0 +1,19 @@
+name: yacal test (temporary)
+on: push
+jobs:
+  t:
+    if: contains(github.event.head_commit.message, '[yacal-test]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          cd bot
+          node yacal.mjs list --from 2026-12-20 --to 2026-12-27 | head -60
+          ID=$(node yacal.mjs list --from 2026-12-01 --to 2027-03-31 | grep -o '"id": "[^"]*"' | grep -v '"c_' | head -1 | cut -d'"' -f4); echo "ID=$ID"
+          node yacal.mjs get "$ID"
+          node yacal.mjs edit "$ID" '{"location":"Fellowship hall"}' --dry | head -30
+          node yacal.mjs edit c_KDIG2031002398 '{"start":"19:30"}' --dry | head -30
+          node yacal.mjs delete c_KDIG2031002398 --dry | head -12
+          YACAL_EMAIL=nobody@lacc-ya.bot YACAL_PASSWORD=x node yacal.mjs add '{"title":"t","date":"2027-01-09"}' || true
