@@ -8,8 +8,14 @@ service cloud.firestore {
     function isOwner() {
       return signedIn() && request.auth.token.email.lower() == "noah72496@gmail.com";
     }
+    // Bot accounts (Email/Password, created by Noah in the Firebase console). Nobody else can
+    // sign up with these addresses because each address can only belong to one account.
+    function isBot() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == "password"
+        && request.auth.token.email.lower() in ["stephen@lacc-ya.bot"];
+    }
     function isEditor() {
-      return isOwner() || (signedIn() &&
+      return isOwner() || isBot() || (signedIn() &&
         exists(/databases/$(database)/documents/config/editors) &&
         request.auth.token.email.lower() in get(/databases/$(database)/documents/config/editors).data.emails);
     }
