@@ -458,3 +458,12 @@ html[data-theme="dark"] .bg.out, html[data-theme="dark"] .bg.blank { box-shadow:
 html[data-theme="dark"] .month { background: transparent !important; }
 
 @media print { #frostpane, #glowlogo { display: none !important; } }
+
+/* List view rows use the same category fill + text colors as the month chips */
+.lrow, html[data-theme="dark"] .lrow { background: var(--bg) !important; color: var(--fg) !important; border-color: transparent !important; border-left-color: var(--ac) !important; backdrop-filter: none !important; }
+.lrow[style*="--bg:#ffffff"] { border-color: #d6d9e0 !important; border-left-color: var(--ac) !important; }
+.lrow .ln { color: var(--fg); }
+.lrow .lt, .lrow .lm { color: var(--fg) !important; opacity: .82; }
+.lrow:hover { filter: brightness(1.06); }
+.list { position: relative; z-index: 3; }
+.lday.past { opacity: 1; } .lday.past h3 { opacity: .6; }
