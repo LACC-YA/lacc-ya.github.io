@@ -397,3 +397,64 @@ dialog { background: var(--glass-strong) !important; backdrop-filter: blur(30px)
   border: 1px solid var(--glass-line) !important; border-radius: 26px !important; }
 dialog::backdrop { background: rgba(5,25,50,.35); backdrop-filter: blur(3px); }
 @media print { #watermark, body::before { display: none !important; } }
+
+/* ===== Frosted style (replaces liquid glass look) ===== */
+/* Frosted preview: matte panes — white 35% tint, blur 24, saturate 140%, 55% white edge, no shine */
+:root { --frost: rgba(255,255,255,.35); --frost-edge: rgba(255,255,255,.55); }
+html[data-theme="dark"] { --frost: rgba(20,30,50,.40); --frost-edge: rgba(255,255,255,.14); }
+.toolbar, .month, .lrow, .wday, dialog, .announce {
+  background: var(--frost) !important; backdrop-filter: blur(24px) saturate(140%) !important; -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+  border: 1px solid var(--frost-edge) !important; box-shadow: 0 2px 12px rgba(0,40,90,.06) !important; }
+html[data-theme="dark"] .toolbar, html[data-theme="dark"] .month, html[data-theme="dark"] dialog { box-shadow: 0 2px 12px rgba(0,0,0,.25) !important; }
+.topbar { background: rgba(11,61,107,.55) !important; backdrop-filter: blur(24px) saturate(140%) !important; border: 1px solid rgba(255,255,255,.25) !important; box-shadow: 0 2px 12px rgba(0,40,90,.10) !important; }
+.toolbar, .month, .topbar { border-radius: 18px !important; }
+.btn, .icon-btn, .chip, .views { background: rgba(255,255,255,.30) !important; border-color: var(--frost-edge) !important; box-shadow: none !important; }
+html[data-theme="dark"] .btn, html[data-theme="dark"] .icon-btn, html[data-theme="dark"] .chip, html[data-theme="dark"] .views { background: rgba(255,255,255,.06) !important; }
+.btn.primary { background: var(--accent) !important; }
+.ev { box-shadow: none !important; border-radius: 6px !important; }
+.bg { border-right-color: rgba(255,255,255,.45) !important; } .wk, .dowrow { border-bottom-color: rgba(255,255,255,.45) !important; }
+html[data-theme="dark"] .bg, html[data-theme="dark"] .wk, html[data-theme="dark"] .dowrow { border-color: rgba(255,255,255,.06) !important; }
+/* the logo shows through frosted, blurred, instead of sitting on top */
+#watermark { z-index: -1 !important; opacity: .55 !important; } html[data-theme="dark"] #watermark { opacity: .45 !important; }
+.fab { box-shadow: 0 4px 14px rgba(0,56,110,.25) !important; }
+/* Frosted bars + solid date boxes */
+.month { background: #ffffff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border: 1px solid #dfe7f0 !important; box-shadow: 0 2px 12px rgba(0,40,90,.06) !important; border-radius: 18px !important; }
+html[data-theme="dark"] .month { background: #111a2b !important; border-color: #222d42 !important; box-shadow: 0 2px 12px rgba(0,0,0,.3) !important; }
+.bg { border-right-color: #e6ecf3 !important; } .wk, .dowrow { border-bottom-color: #e6ecf3 !important; }
+html[data-theme="dark"] .bg, html[data-theme="dark"] .wk, html[data-theme="dark"] .dowrow { border-color: #1f2a3e !important; }
+.bg.out, .bg.blank { background: #f6f8fb !important; } html[data-theme="dark"] .bg.out, html[data-theme="dark"] .bg.blank { background: #0d1524 !important; }
+.lrow, .wday { background: #fff !important; backdrop-filter: none !important; } html[data-theme="dark"] .lrow, html[data-theme="dark"] .wday { background: #111a2b !important; }
+/* the logo stays crisp and faint on top of the solid boxes */
+#watermark { z-index: 1 !important; opacity: .07 !important; } html[data-theme="dark"] #watermark { opacity: .10 !important; }
+/* frosted page: a full-screen frosted pane over the backdrop; months sit on it */
+#frostpane { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgba(255,255,255,.35);
+  backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); }
+html[data-theme="dark"] #frostpane { background: rgba(70,100,145,.22); }
+/* behind the frost: a large logo that becomes a soft glow */
+#glowlogo { position: fixed; z-index: -1; pointer-events: none; left: 50%; top: calc(50% + 60px); width: min(460px, 62vw); aspect-ratio: 40/38;
+  transform: translate(-42%, -55.5%); background: url("logo.svg") center / contain no-repeat; opacity: .6; }
+html[data-theme="dark"] #glowlogo { opacity: .7; }
+main { position: relative; z-index: 1; }
+/* empty boxes (days of other months) are see-through so the frost shows */
+.bg.out, .bg.blank { background: transparent !important; }
+html[data-theme="dark"] .bg.out, html[data-theme="dark"] .bg.blank { background: transparent !important; }
+/* date boxes solid: paint each in-month cell instead of the whole month */
+.month { background: transparent !important; }
+.dowrow { background: #ffffff; border-radius: 18px 18px 0 0; } html[data-theme="dark"] .dowrow { background: #111a2b; }
+.bg:not(.out):not(.blank) { background: #ffffff !important; } html[data-theme="dark"] .bg:not(.out):not(.blank) { background: #111a2b !important; }
+.bg.today { background: #e3f4fc !important; } html[data-theme="dark"] .bg.today { background: #16304a !important; }
+/* crisp faint logo on top of the solid boxes */
+#watermark { z-index: 2 !important; opacity: .07 !important; } html[data-theme="dark"] #watermark { opacity: .10 !important; }
+.sticky-head { z-index: 6 !important; }
+
+.toolbar { background: rgba(235,243,250,.55) !important; } html[data-theme="dark"] .toolbar { background: rgba(14,22,38,.55) !important; }
+.btn, .icon-btn, .chip, .views { border-color: rgba(0,56,110,.14) !important; }
+html[data-theme="dark"] .bg:not(.out):not(.blank) { background: #0f1828 !important; } html[data-theme="dark"] .dowrow { background: #0f1828; }
+/* dark tuning: frosted empties lighter + soft edge; solid boxes deeper */
+html[data-theme="dark"] #frostpane { background: rgba(110,140,190,.30); }
+html[data-theme="dark"] .bg:not(.out):not(.blank) { background: #0b1322 !important; }
+html[data-theme="dark"] .bg.out, html[data-theme="dark"] .bg.blank { box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+.bg.out, .bg.blank { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); }
+html[data-theme="dark"] .month { background: transparent !important; }
+
+@media print { #frostpane, #glowlogo { display: none !important; } }

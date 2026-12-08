@@ -16,7 +16,7 @@
     var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
-<link rel="stylesheet" href="style.css?v=202612050116">
+<link rel="stylesheet" href="style.css?v=202612080017">
 </head>
 <body>
 <div class="sticky-head">
@@ -73,6 +73,7 @@
 </div>
 
 <div id="status" class="status" hidden></div>
+<div id="glowlogo" aria-hidden="true"></div><div id="frostpane" aria-hidden="true"></div>
 <div id="watermark" aria-hidden="true"></div>
 <main id="main"></main>
 
@@ -94,6 +95,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612050116"></script>
+<script type="module" src="app.js?v=202612080017"></script>
 </body>
 </html>
