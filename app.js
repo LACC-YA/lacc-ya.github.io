@@ -365,7 +365,7 @@ function monthGrid(c, forPrint, hideOut) {
 function toolbarBottom() { return $(".sticky-head").getBoundingClientRect().bottom; }
 function monthBlock(m) {
   return el("section", { class: "mblock", "data-month": ymd(m) },
-    el("h3", { class: "mtitle", text: `${MONTHS[m.getMonth()]} ${m.getFullYear()}` }),
+    el("h3", { class: "mtitle" }, MONTHS[m.getMonth()], el("span", { class: "yr", text: String(m.getFullYear()) })),
     monthGrid(m, false, true));
 }
 function topBlock() {
