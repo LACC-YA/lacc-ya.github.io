@@ -520,3 +520,6 @@ dialog[open] { animation: popin .16s cubic-bezier(.2,.8,.2,1); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media (max-width: 720px) { .ev[style*="--bg:#ffffff"]::before, .ev[style*="--bg:#263148"]::before { display: none; } .ev[style*="--bg:#ffffff"], .ev[style*="--bg:#263148"] { padding-left: 3px; } .mtitle { font-size: 22px; } }
+/* Header menu (☰ Menu / editor list) must sit above the toolbar below it */
+.topbar { position: relative; z-index: 3; }
+.toolbar { position: relative; z-index: 2; }
