@@ -16,7 +16,7 @@
     var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
-<link rel="stylesheet" href="style.css?v=202612091853">
+<link rel="stylesheet" href="style.css?v=202612091859">
 </head>
 <body>
 <div class="sticky-head">
@@ -46,6 +46,21 @@
     <button data-view="list" class="seg">List</button>
   </div>
   <div class="tools">
+    <div class="dd keydd">
+      <button id="keyBtn" class="btn" aria-haspopup="true" aria-label="Color key">Key</button>
+      <div id="keyPanel" class="ddpanel narrow" hidden>
+        <div class="ddsec">What the colors mean</div>
+        <div class="keyrow"><i class="sw" style="background:#2e7d4f"></i>Bible Seminar</div>
+        <div class="keyrow"><i class="sw" style="background:#b03a48"></i>Church</div>
+        <div class="keyrow"><i class="sw" style="background:#0f6fb3"></i>Young Adults</div>
+        <div class="keyrow"><i class="sw" style="background:#5b4bb7"></i>STAFF</div>
+        <div class="keyrow"><i class="sw sw-plain"></i>Details (plain text)</div>
+        <div class="ddsec">Groups</div>
+        <div class="keyrow"><i class="gdot faith"></i>Faith</div>
+        <div class="keyrow"><i class="gdot love"></i>Love</div>
+        <div class="keyrow"><i class="sw sw-none"></i><span><em>Italic</em> text = a duty</span></div>
+      </div>
+    </div>
     <div class="dd">
       <button id="filterBtn" class="btn" aria-haspopup="true">Filters ▾</button>
       <div id="filterPanel" class="ddpanel" hidden>
@@ -95,6 +110,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612091853"></script>
+<script type="module" src="app.js?v=202612091859"></script>
 </body>
 </html>

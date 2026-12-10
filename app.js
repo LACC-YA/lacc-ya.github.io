@@ -11,6 +11,10 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
+// Preview switches: ?try=dots,onebar,key turns on unfinished layouts for checking (off for everyone else)
+const TRY = new Set((new URLSearchParams(location.search).get("try") || "").split(",").map(x => x.trim()).filter(Boolean));
+TRY.forEach(t => document.documentElement.classList.add("try-" + t));
+const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 const GROUPS = ["YA", "Faith", "Love"];
 const CATEGORIES = [ // display order everywhere; d* = dark mode colors (white text passes contrast on all fills)
   { name: "Bible Seminar", bg: "#2e7d4f", fg: "#ffffff", accent: "#1f5c39", dbg: "#2e7d4f", dfg: "#ffffff", dac: "#5fbf86" },
@@ -388,6 +392,7 @@ function renderMonthScroll(target) {
   const wrap = el("div", { class: "mscroll" });
   for (let m = scroller.first; m <= scroller.last; m = addMonths(m, 1)) wrap.append(monthBlock(m));
   main.replaceChildren(wrap);
+  restoreAgenda();
   scrollToMonth(anchor, offset, false, restored);
 }
 let holdLoad = 0;
@@ -444,7 +449,7 @@ function listView(c) {
     evs.forEach(ev => sec.append(el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
       el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
       el("span", { class: "lb" },
-        el("span", { class: "ln", text: ev.title }),
+        el("span", { class: "ln" }, gdot(ev), ev.title),
         el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who, ev.location].filter(Boolean).join(" · ") })))));
     wrap.append(sec);
   }
@@ -489,15 +494,41 @@ let downOnBackdrop = false;
 dlg.addEventListener("pointerdown", e => { downOnBackdrop = e.target === dlg; });
 dlg.addEventListener("click", e => { if (e.target === dlg && downOnBackdrop) dlg.close(); downOnBackdrop = false; });
 
+function dayRows(evs) {
+  return el("div", { class: "daylist" }, evs.map(ev => el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
+    el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
+    el("span", { class: "lb" }, el("span", { class: "ln" }, gdot(ev), ev.title),
+      el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who].filter(Boolean).join(" · ") })))));
+}
+// Preview (?try=dots): on phones a tapped day shows its events under that month instead of a pop-up
+let agendaDay = null;
+function showAgenda(ds, scroll = true) {
+  agendaDay = ds;
+  document.querySelectorAll(".agenda").forEach(x => x.remove());
+  document.querySelectorAll(".bg.sel").forEach(x => x.classList.remove("sel"));
+  const cell = document.querySelector(`.mscroll .bg:not(.out)[data-date="${ds}"]`);
+  if (!cell) return;
+  cell.classList.add("sel");
+  const evs = eventsOn(ds);
+  const box = el("section", { class: "agenda", "aria-live": "polite" },
+    el("h3", { text: fmtDateLong(ds) + (ds === todayStr() ? " · Today" : "") }),
+    evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
+    isEditor() ? el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" }) : null);
+  cell.closest(".mblock").append(box);
+  // just make sure the start of the list peeks into view; keep the calendar on screen
+  if (scroll) { const over = box.getBoundingClientRect().top - (innerHeight - 170); if (over > 0) scrollBy({ top: over, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+}
+function restoreAgenda() {
+  if (!dotsOn() || state.view !== "month") return;
+  const ds = agendaDay || todayStr();
+  if (document.querySelector(`.mscroll .bg:not(.out)[data-date="${ds}"]`)) showAgenda(ds, false);
+}
 function openDay(ds) {
+  if (dotsOn()) return showAgenda(ds);
   const evs = eventsOn(ds);
   openDialog(
     el("h2", { text: fmtDateLong(ds) }),
-    evs.length ? el("div", { class: "daylist" }, evs.map(ev => el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
-      el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
-      el("span", { class: "lb" }, el("span", { class: "ln", text: ev.title }),
-        el("span", { class: "lm", text: [groupLabel(ev), ev.who].filter(Boolean).join(" · ") })))))
-      : el("p", { class: "empty", text: "Nothing scheduled." }),
+    evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
     isEditor() ? el("div", { class: "actions" }, el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" })) : null
   );
 }
@@ -991,7 +1022,7 @@ function renderCatPanel() {
 
 }
 // toolbar dropdowns: Filters and ⋯ (close when tapping elsewhere)
-const DROPDOWNS = [["#filterBtn", "#filterPanel"], ["#moreBtn", "#morePanel"]];
+const DROPDOWNS = [["#filterBtn", "#filterPanel"], ["#moreBtn", "#morePanel"], ["#keyBtn", "#keyPanel"]];
 function closePanels() { DROPDOWNS.forEach(([b, p]) => { $(p).hidden = true; $(b).setAttribute("aria-expanded", "false"); }); }
 for (const [btn, panel] of DROPDOWNS) {
   $(btn).setAttribute("aria-expanded", "false");
