@@ -365,7 +365,7 @@ function monthGrid(c, forPrint, hideOut) {
 function toolbarBottom() { return $(".sticky-head").getBoundingClientRect().bottom; }
 function monthBlock(m) {
   return el("section", { class: "mblock", "data-month": ymd(m) },
-    el("h3", { class: "mtitle" }, MONTHS[m.getMonth()], el("span", { class: "yr", text: String(m.getFullYear()) })),
+    el("h2", { class: "mtitle" }, MONTHS[m.getMonth()], " ", el("span", { class: "yr", text: String(m.getFullYear()) })),
     monthGrid(m, false, true));
 }
 function topBlock() {
@@ -440,7 +440,7 @@ function listView(c) {
     if (!evs.length) continue;
     any = true;
     const sec = el("section", { class: "lday" + (ds === t ? " today" : "") + (ds < t ? " past" : "") },
-      el("h3", { text: fmtDateLong(ds) + (ds === t ? " · Today" : "") }));
+      el("h2", { text: fmtDateLong(ds) + (ds === t ? " · Today" : "") }));
     evs.forEach(ev => sec.append(el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
       el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
       el("span", { class: "lb" },
@@ -456,7 +456,7 @@ function renderAuth() {
   const a = $("#auth");
   a.replaceChildren();
   if (!state.user) {
-    a.append(el("button", { class: "btn ghost small", onclick: () => store.signIn().catch(e => toast("Sign-in failed: " + (e.code || e.message), true)), text: DEMO ? "Editor sign in (demo)" : "Editor sign in" }));
+    a.append(el("button", { class: "btn ghost small", onclick: () => store.signIn().catch(e => toast("Sign-in failed: " + (e.code || e.message), true)), "aria-label": "Editor sign in" }, el("span", { class: "hide-sm", text: DEMO ? "Editor sign in (demo)" : "Editor sign in" }), el("span", { class: "show-sm", text: "Sign in" })));
     return;
   }
   // on phones these fold into a "Menu" dropdown so the pinned header stays short

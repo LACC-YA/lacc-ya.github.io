@@ -117,8 +117,8 @@ main { padding: 14px 18px 12px; max-width: 1400px; margin: 0 auto; }
 
 /* list */
 .list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-.lday h3 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
-.lday.today h3 { color: var(--accent); }
+.lday h2 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.lday.today h2 { color: var(--accent); }
 .lday.past { opacity: .6; }
 .lrow { display: flex; gap: 12px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-left: 4px solid; border-radius: 8px; padding: 9px 12px; margin-bottom: 6px; }
 .lrow { border-left-color: var(--ac, var(--ya)); }
@@ -466,7 +466,7 @@ html[data-theme="dark"] .month { background: transparent !important; }
 .lrow .lt, .lrow .lm { color: var(--fg) !important; opacity: .82; }
 .lrow:hover { filter: brightness(1.06); }
 .list { position: relative; z-index: 3; }
-.lday.past { opacity: 1; } .lday.past h3 { opacity: .6; }
+.lday.past { opacity: 1; } .lday.past h2 { opacity: .6; }
 
 /* ===== Refinement pass (taste principles) ===== */
 /* Numbers line up: dates and times use tabular figures */
@@ -516,10 +516,76 @@ dialog[open] { animation: popin .16s cubic-bezier(.2,.8,.2,1); }
 /* Clear keyboard focus */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+
 @media (max-width: 720px) { .ev[style*="--bg:#ffffff"]::before, .ev[style*="--bg:#263148"]::before { display: none; } .ev[style*="--bg:#ffffff"], .ev[style*="--bg:#263148"] { padding-left: 3px; } .mtitle { font-size: 22px; } }
 /* Header menu (☰ Menu / editor list) must sit above the toolbar below it */
 .topbar { position: relative; z-index: 3; }
 .toolbar { position: relative; z-index: 2; }
+
+/* ===== ui-ux-master audit fixes (Impeccable audit, Dec 2026) ===== */
+/* House motion tokens */
+:root { --ease-out: cubic-bezier(.22,1,.36,1); --t-fast: 150ms; --t-normal: 220ms; }
+
+/* P1 contrast: header glass was too thin, white title fell to 3.4:1 */
+.topbar { background: rgba(11,61,107,.90) !important; }
+html[data-theme="dark"] .topbar { background: rgba(8,28,54,.90) !important; }
+.topbar .sub { color: #e3ecf6 !important; opacity: 1 !important; }
+
+/* P1 contrast: times on colored chips were faded below 4.5:1 */
+.ev .t, .lrow .lt, .lrow .lm { opacity: 1 !important; }
+.ev .t { font-weight: 500; }
+.ev .n { font-weight: 650; }
+
+/* P1 touch targets: 44px controls on touch screens */
+@media (pointer: coarse) {
+  .topbar .btn, .theme-btn, .icon-btn, .toolbar .btn, .seg, .toolbar select, .menu-toggle { min-height: 44px; }
+  .theme-btn, .icon-btn, .toolbar .btn { min-width: 44px; }
+  .views { padding: 2px; }
+}
+
+/* P2 headings: h2 now, keep the look */
+h2.mtitle { font-size: 26px; }
+.lday h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.lday.today h2 { color: var(--accent); }
+@media (max-width: 720px) { h2.mtitle { font-size: 22px; } }
+
+/* P2 glass needs an opaque fallback */
+@media (prefers-reduced-transparency: reduce) {
+  .topbar { background: #0b3d6b !important; }
+  .toolbar { background: #f4f7fb !important; }
+  html[data-theme="dark"] .topbar { background: #081c36 !important; }
+  html[data-theme="dark"] .toolbar { background: #121c2e !important; }
+  #frostpane, #glowlogo { display: none !important; }
+  .topbar, .toolbar, .month, .fab { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar { background: #0b3d6b !important; } .toolbar { background: #f4f7fb !important; }
+  html[data-theme="dark"] .topbar { background: #081c36 !important; } html[data-theme="dark"] .toolbar { background: #121c2e !important; }
+}
+
+/* Motion on house tokens; reduced motion keeps a quick fade instead of nothing */
+.btn, .ev, .lrow, .seg, .icon-btn, .theme-btn { transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast), filter var(--t-fast); }
+dialog[open] { animation: popin var(--t-normal) var(--ease-out); }
+.ddpanel:not([hidden]) { animation: dropin var(--t-fast) var(--ease-out); }
+@keyframes fadein { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+  .btn:active, .ev:active, .lrow:active, .seg:active, .icon-btn:active { transform: none; }
+  dialog[open], .ddpanel:not([hidden]) { animation: fadein 120ms linear !important; }
+}
+
+/* P3 neutral elevation instead of a colored glow */
+.fab { box-shadow: 0 4px 14px rgba(0,0,0,.22) !important; }
+html[data-theme="dark"] .fab { box-shadow: 0 4px 14px rgba(0,0,0,.45) !important; }
+.mtitle .yr { margin-left: 0 !important; }
+.ev .n { font-weight: 600; }
+.ev.is-duty .n, .ev[style*="--bg:#ffffff"] .n, .ev[style*="--bg:#263148"] .n { font-weight: 500; }
+.topbar .btn { white-space: nowrap; }
+@media (max-width: 640px) { .nav { gap: 4px; } }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+@media (pointer: coarse) { .icon-btn { width: 44px; height: 44px; flex: none; } .nav-btns .btn { flex: none; } }
+.show-sm { display: none; } @media (max-width: 640px) { .show-sm { display: inline; } }
+@media (max-width: 640px) { .nav-btns { gap: 4px; } .period { gap: 0; min-width: 0; } .period select { padding: 4px 18px 4px 4px; background-position: right 2px center !important; } }
+@media (max-width: 640px) { .period { margin: 0 0 0 6px; } }
+@media (max-width: 640px) { .period select { font-size: 15px; } .nav-btns > .btn { padding-inline: 12px; } }
+@media (max-width: 640px) { #pMonth { width: 104px; } #pYear { width: 66px; } .period { flex: 0 1 auto; } }
