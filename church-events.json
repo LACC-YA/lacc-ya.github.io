@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T20:40:44.981Z",
+ "updated": "2026-12-10T03:19:33.401Z",
  "source": "calendar.online",
  "events": [
   {
@@ -7364,23 +7364,6 @@
    "source": "church"
   },
   {
-   "id": "c_KDIG2030737081",
-   "title": "Bible Study",
-   "date": "2026-12-10",
-   "endDate": null,
-   "allDay": false,
-   "start": "19:30",
-   "end": null,
-   "groups": [
-    "YA"
-   ],
-   "kind": "event",
-   "who": null,
-   "location": null,
-   "category": "Young Adults",
-   "source": "church"
-  },
-  {
    "id": "c_KDIG3178964206",
    "title": "College Ministry",
    "date": "2026-12-11",
@@ -7395,40 +7378,6 @@
    "who": null,
    "location": null,
    "category": "Young Adults",
-   "source": "church"
-  },
-  {
-   "id": "c_KDIG4621951275",
-   "title": "Cooking - Love (S)",
-   "date": "2026-12-12",
-   "endDate": null,
-   "allDay": true,
-   "start": null,
-   "end": null,
-   "groups": [
-    "Love"
-   ],
-   "kind": "duty",
-   "who": "Sisters",
-   "location": null,
-   "category": "Details",
-   "source": "church"
-  },
-  {
-   "id": "c_KDIG4621963554",
-   "title": "Cleaning - Love (B)",
-   "date": "2026-12-12",
-   "endDate": null,
-   "allDay": true,
-   "start": null,
-   "end": null,
-   "groups": [
-    "Love"
-   ],
-   "kind": "duty",
-   "who": "Brothers",
-   "location": null,
-   "category": "Details",
    "source": "church"
   },
   {
@@ -7534,23 +7483,6 @@
    "source": "church"
   },
   {
-   "id": "c_KDIG2030737082",
-   "title": "Bible Study",
-   "date": "2026-12-17",
-   "endDate": null,
-   "allDay": false,
-   "start": "19:30",
-   "end": null,
-   "groups": [
-    "YA"
-   ],
-   "kind": "event",
-   "who": null,
-   "location": null,
-   "category": "Young Adults",
-   "source": "church"
-  },
-  {
    "id": "c_KDIG4187716145",
    "title": "YA CAMP (W Corona)",
    "date": "2026-12-18",
@@ -7653,23 +7585,6 @@
    "source": "church"
   },
   {
-   "id": "c_KDIG2030737083",
-   "title": "Bible Study",
-   "date": "2026-12-24",
-   "endDate": null,
-   "allDay": false,
-   "start": "19:30",
-   "end": null,
-   "groups": [
-    "YA"
-   ],
-   "kind": "event",
-   "who": null,
-   "location": null,
-   "category": "Young Adults",
-   "source": "church"
-  },
-  {
    "id": "c_KDIG2031321552",
    "title": "MERRY CHRISTMAS!",
    "date": "2026-12-25",
@@ -7704,25 +7619,8 @@
    "source": "church"
   },
   {
-   "id": "c_KDIG2073480243",
-   "title": "Cooking - Love (B)",
-   "date": "2026-12-26",
-   "endDate": null,
-   "allDay": true,
-   "start": null,
-   "end": null,
-   "groups": [
-    "Love"
-   ],
-   "kind": "duty",
-   "who": "Brothers",
-   "location": null,
-   "category": "Details",
-   "source": "church"
-  },
-  {
-   "id": "c_KDIG2073504850",
-   "title": "Cleaning - Love (S)",
+   "id": "c_KDIG4621951275",
+   "title": "Cooking - Love (S)",
    "date": "2026-12-26",
    "endDate": null,
    "allDay": true,
@@ -7733,6 +7631,23 @@
    ],
    "kind": "duty",
    "who": "Sisters",
+   "location": null,
+   "category": "Details",
+   "source": "church"
+  },
+  {
+   "id": "c_KDIG4621963554",
+   "title": "Cleaning - Love (B)",
+   "date": "2026-12-26",
+   "endDate": null,
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "groups": [
+    "Love"
+   ],
+   "kind": "duty",
+   "who": "Brothers",
    "location": null,
    "category": "Details",
    "source": "church"
@@ -7820,23 +7735,6 @@
    "who": null,
    "location": null,
    "category": "Church",
-   "source": "church"
-  },
-  {
-   "id": "c_KDIG2030737084",
-   "title": "Bible Study",
-   "date": "2026-12-31",
-   "endDate": null,
-   "allDay": false,
-   "start": "19:30",
-   "end": null,
-   "groups": [
-    "YA"
-   ],
-   "kind": "event",
-   "who": null,
-   "location": null,
-   "category": "Young Adults",
    "source": "church"
   }
  ]
