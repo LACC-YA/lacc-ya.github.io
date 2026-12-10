@@ -16,7 +16,7 @@
     var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
-<link rel="stylesheet" href="style.css?v=202612091746">
+<link rel="stylesheet" href="style.css?v=202612091853">
 </head>
 <body>
 <div class="sticky-head">
@@ -41,7 +41,7 @@
       <select id="pYear" aria-label="Year"></select>
     </div>
   </div>
-  <div class="views" role="tablist">
+  <div class="views" role="group" aria-label="View">
     <button data-view="month" class="seg on">Month</button>
     <button data-view="list" class="seg">List</button>
   </div>
@@ -95,6 +95,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612091746"></script>
+<script type="module" src="app.js?v=202612091853"></script>
 </body>
 </html>

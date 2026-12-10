@@ -609,3 +609,37 @@ html[data-theme="dark"] .authlist { background: #0f1a2c; border-color: rgba(255,
 @media (prefers-reduced-motion: reduce) { .authlist.open { animation: fadein 120ms linear !important; } }
 #auth .authlist .btn, html[data-theme="dark"] #auth .authlist .btn { border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 12px !important; width: 100%; color: #fff !important; }
 #auth .authlist .btn:hover, #auth .authlist .btn:focus-visible { background: rgba(255,255,255,.10) !important; }
+
+/* ===== OpenBot review fixes (Dec 2026) ===== */
+/* #6 logo sits BEHIND the calendar: no overlay across event cards; date boxes let it show through softly */
+#watermark { display: block !important; z-index: 0 !important; opacity: .55 !important; } html[data-theme="dark"] #watermark { opacity: .5 !important; }
+#glowlogo { opacity: .45 !important; } html[data-theme="dark"] #glowlogo { opacity: .5 !important; }
+.bg:not(.out):not(.blank) { background: rgba(255,255,255,.80) !important; }
+html[data-theme="dark"] .bg:not(.out):not(.blank) { background: rgba(11,19,34,.86) !important; }
+.bg.today:not(.out) { background: rgba(227,244,252,.9) !important; } html[data-theme="dark"] .bg.today:not(.out) { background: rgba(22,48,74,.9) !important; }
+
+/* #1 contrast */
+:root { --muted: #535b70; }
+html[data-theme="dark"] { --muted: #9aa5bb; }
+.mtitle .yr { opacity: 1 !important; color: var(--muted); font-weight: 400; }
+.ev .arr { opacity: .95 !important; }
+.lday h2 { color: var(--ink) !important; opacity: 1 !important; }
+.lday.past h2 { color: var(--muted) !important; }
+.lday.today h2 { color: #0965a6 !important; } html[data-theme="dark"] .lday.today h2 { color: #8fc9f0 !important; }
+.lday { scroll-margin-top: 150px; }
+.legend { color: var(--muted) !important; }
+
+/* #7 44px targets on narrow screens too (not only touch) */
+@media (max-width: 640px) {
+  .topbar .btn, .theme-btn, .icon-btn, .toolbar .btn, .seg, .toolbar select, .menu-toggle { min-height: 44px; }
+  .theme-btn, .icon-btn, .toolbar .btn { min-width: 44px; }
+  .icon-btn { width: 44px; height: 44px; flex: none; }
+}
+body:has(.list) #watermark { opacity: .14 !important; }
+@media (max-width: 400px) {
+  .brand h1 { font-size: 16px !important; }
+  #pMonth { width: 110px; } #pYear { width: 62px; }
+  .period select { font-size: 14.5px; padding-right: 16px; }
+  .nav-btns { gap: 2px; } .period { margin-left: 2px !important; }
+  .nav-btns > .btn { padding-inline: 10px; }
+}

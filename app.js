@@ -259,7 +259,7 @@ function rebuild() {
 }
 function render() {
   rebuild();
-  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+  document.querySelectorAll("[data-view]").forEach(b => { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("on", b.dataset.group === state.group));
   $("#dutyToggle").checked = state.dutiesOnly;
   const nf = (state.group !== "all") + state.dutiesOnly + (state.hiddenCats.size > 0);
@@ -439,7 +439,7 @@ function listView(c) {
     const ds = ymd(new Date(c.getFullYear(), c.getMonth(), d)), evs = eventsOn(ds);
     if (!evs.length) continue;
     any = true;
-    const sec = el("section", { class: "lday" + (ds === t ? " today" : "") + (ds < t ? " past" : "") },
+    const sec = el("section", { class: "lday" + (ds === t ? " today" : "") + (ds < t ? " past" : ""), "data-date": ds },
       el("h2", { text: fmtDateLong(ds) + (ds === t ? " · Today" : "") }));
     evs.forEach(ev => sec.append(el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
       el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
@@ -565,7 +565,7 @@ function openEvent(ev) {
     ev.who ? el("p", {}, el("b", { text: "Who: " }), ev.who) : null,
     ev.location ? el("p", {}, el("b", { text: "Where: " }), ev.location) : null,
     ev.notes ? el("p", { class: "notes", text: ev.notes }) : null,
-    ev.source === "church" ? el("p", { class: "muted", text: "From the church calendar (calendar.online). Changes you make here are kept even when the daily sync runs." }) : null,
+    ev.source === "church" ? el("p", { class: "muted", text: isEditor() ? "From the church calendar (calendar.online). Changes you make here are kept even when the daily sync runs." : "From the church calendar." }) : null,
     ev.replaces ? el("p", { class: "muted", text: "Changed from the church calendar version." }) : null,
     isEditor() ? el("div", { class: "actions" },
       el("button", { class: "btn primary", onclick: () => openForm(ev), text: "Edit" }),
@@ -991,11 +991,19 @@ function renderCatPanel() {
 
 }
 // toolbar dropdowns: Filters and ⋯ (close when tapping elsewhere)
-for (const [btn, panel] of [["#filterBtn", "#filterPanel"], ["#moreBtn", "#morePanel"]]) {
-  $(btn).onclick = e => { e.stopPropagation(); const p = $(panel), open = p.hidden; document.querySelectorAll(".ddpanel").forEach(x => x.hidden = true); p.hidden = !open; };
+const DROPDOWNS = [["#filterBtn", "#filterPanel"], ["#moreBtn", "#morePanel"]];
+function closePanels() { DROPDOWNS.forEach(([b, p]) => { $(p).hidden = true; $(b).setAttribute("aria-expanded", "false"); }); }
+for (const [btn, panel] of DROPDOWNS) {
+  $(btn).setAttribute("aria-expanded", "false");
+  $(btn).onclick = e => { e.stopPropagation(); const open = $(panel).hidden; closePanels(); $(panel).hidden = !open; $(btn).setAttribute("aria-expanded", String(open)); };
   $(panel).addEventListener("click", e => e.stopPropagation());
 }
-document.addEventListener("click", () => document.querySelectorAll(".ddpanel").forEach(x => x.hidden = true));
+document.addEventListener("click", closePanels);
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const openOne = DROPDOWNS.find(([, p]) => !$(p).hidden);
+  if (openOne) { closePanels(); $(openOne[0]).focus(); }
+});
 
 // ---------- undo + change history ----------
 // Every change goes through the store; we remember what each change replaced so it can be undone,
@@ -1248,18 +1256,25 @@ applyTheme();
 // ---------- wire up ----------
 $("#prev").onclick = () => shift(-1);
 $("#next").onclick = () => shift(1);
-$("#today").onclick = () => { if (state.view === "month") goMonth(new Date()); else { state.cursor = new Date(); render(); } };
+const sameMonth = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
+function scrollToToday() {
+  const t = document.querySelector(".lday.today") || [...document.querySelectorAll(".lday")].find(s => s.dataset.date > todayStr());
+  if (!t) return;
+  const head = document.querySelector(".sticky-head")?.getBoundingClientRect().bottom || 0;
+  scrollTo({ top: scrollY + t.getBoundingClientRect().top - head - 12, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+$("#today").onclick = () => { if (state.view === "month") goMonth(new Date()); else { state.cursor = new Date(); render(); scrollToToday(); } };
 $("#fab").onclick = () => {
   const c = state.cursor, now = new Date();
   openForm({ date: c.getFullYear() === now.getFullYear() && c.getMonth() === now.getMonth() ? todayStr() : ymd(new Date(c.getFullYear(), c.getMonth(), 1)) });
 };
-$("#printBtn").onclick = () => { $("#morePanel").hidden = true; printMonth(); };
-$("#subBtn").onclick = () => { $("#morePanel").hidden = true; openSubscribe(); };
+$("#printBtn").onclick = () => { closePanels(); printMonth(); };
+$("#subBtn").onclick = () => { closePanels(); openSubscribe(); };
 $("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render(); };
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
   if (state.view === b.dataset.view) return;
   state.view = b.dataset.view; localStorageSet("view", state.view);
-  if (state.view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); } else { render(); scrollTo(0, 0); }
+  if (state.view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); } else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(); }
 });
 document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
 document.addEventListener("keydown", e => {
@@ -1289,6 +1304,8 @@ $("#main").addEventListener("touchend", e => { if (tx == null || state.view !== 
     state.churchEvents = j.events || []; state.churchUpdated = j.updated; merge(); render();
   }).catch(() => {});
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
-  store.subscribe(evs => { state.ownEvents = evs; merge(); state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render(); },
+  let landed = false;
+  store.subscribe(evs => { state.ownEvents = evs; merge(); state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render();
+    if (!landed) { landed = true; if (state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(scrollToToday); } },
     e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
 })();
