@@ -11,8 +11,8 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-// Preview switches: ?try=dots,onebar,key turns on unfinished layouts for checking (off for everyone else)
-const TRY = new Set((new URLSearchParams(location.search).get("try") || "").split(",").map(x => x.trim()).filter(Boolean));
+// Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key. All on by default.
+const TRY = new Set(["dots", "onebar", "key"]);
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 const GROUPS = ["YA", "Faith", "Love"];
