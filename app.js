@@ -469,9 +469,13 @@ function renderAuth() {
     list.append(el("span", { class: "viewonly", text: "View only — ask Noah for edit access" }));
   }
   list.append(el("button", { class: "btn ghost small", title: state.user.email, onclick: () => store.signOut(), text: "Sign out" }));
-  a.append(el("button", { class: "btn ghost small menu-toggle", text: "☰ Menu", onclick: e => { e.stopPropagation(); list.classList.toggle("open"); } }), list);
+  const mt = el("button", { class: "btn ghost small menu-toggle", text: "☰ Menu", "aria-haspopup": "true", "aria-expanded": "false",
+    onclick: e => { e.stopPropagation(); const o = list.classList.toggle("open"); mt.setAttribute("aria-expanded", String(o)); } });
+  list.addEventListener("click", () => { list.classList.remove("open"); mt.setAttribute("aria-expanded", "false"); });
+  a.append(mt, list);
 }
-document.addEventListener("click", e => { const l = document.querySelector(".authlist.open"); if (l && !l.contains(e.target)) l.classList.remove("open"); });
+document.addEventListener("click", e => { const l = document.querySelector(".authlist.open"); if (l && !l.contains(e.target)) { l.classList.remove("open"); document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false"); } });
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; const l = document.querySelector(".authlist.open"); if (l) { l.classList.remove("open"); const t = document.querySelector(".menu-toggle"); t?.setAttribute("aria-expanded", "false"); t?.focus(); } });
 
 // ---------- dialogs ----------
 const dlg = $("#dlg");
@@ -975,12 +979,15 @@ function renderCatPanel() {
     box.addEventListener("change", () => {
       box.checked ? state.hiddenCats.delete(c.name) : state.hiddenCats.add(c.name);
       localStorageSet("hiddenCats", JSON.stringify([...state.hiddenCats]));
+      $("#showAllCats").hidden = !state.hiddenCats.size;
       render();
     });
     const k = colorsOf(c);
     return el("label", { class: "catrow", style: `--bg:${k.bg};--fg:${k.fg};--ac:${k.ac}` }, el("span", { text: c.name }), box);
-  }), el("div", { class: "catbtns" },
-    el("button", { class: "btn small", text: "Show all", onclick: () => { state.hiddenCats.clear(); localStorageSet("hiddenCats", "[]"); renderCatPanel(); render(); } })));
+  }));
+  const all = $("#showAllCats");
+  all.hidden = !state.hiddenCats.size;
+  all.onclick = () => { state.hiddenCats.clear(); localStorageSet("hiddenCats", "[]"); renderCatPanel(); render(); };
 
 }
 // toolbar dropdowns: Filters and ⋯ (close when tapping elsewhere)

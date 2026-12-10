@@ -16,7 +16,7 @@
     var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
-<link rel="stylesheet" href="style.css?v=202612091724">
+<link rel="stylesheet" href="style.css?v=202612091746">
 </head>
 <body>
 <div class="sticky-head">
@@ -56,7 +56,7 @@
           <button data-group="Love" class="chip love">❤️ Love</button>
         </div>
         <label class="ddcheck"><input type="checkbox" id="dutyToggle"> Duties only</label>
-        <div class="ddsec">Categories</div>
+        <div class="ddsec ddsec-row"><span>Categories</span><button type="button" id="showAllCats" class="linkbtn" hidden>Show all</button></div>
         <div id="catPanel" class="catpanel"></div>
       </div>
     </div>
@@ -95,6 +95,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612091724"></script>
+<script type="module" src="app.js?v=202612091746"></script>
 </body>
 </html>

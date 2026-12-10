@@ -589,3 +589,23 @@ html[data-theme="dark"] .fab { box-shadow: 0 4px 14px rgba(0,0,0,.45) !important
 @media (max-width: 640px) { .period { margin: 0 0 0 6px; } }
 @media (max-width: 640px) { .period select { font-size: 15px; } .nav-btns > .btn { padding-inline: 12px; } }
 @media (max-width: 640px) { #pMonth { width: 104px; } #pYear { width: 66px; } .period { flex: 0 1 auto; } }
+
+/* ---------- Filters panel: headings + Show all ---------- */
+.ddsec { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 600; }
+.ddsec-row { display: flex; align-items: center; justify-content: space-between; }
+.catpanel, html[data-theme="dark"] .catpanel { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+.linkbtn { border: 0; background: none; padding: 6px 4px; margin: -6px -4px; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; border-radius: 6px; }
+.linkbtn:hover { text-decoration: underline; }
+html[data-theme="dark"] .linkbtn { color: #8fc9f0; }
+
+/* ---------- Editor menu: a ☰ Menu dropdown on every screen size ---------- */
+.menu-toggle { display: inline-flex !important; align-items: center; gap: 6px; }
+.authlist { display: none !important; position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; flex-direction: column; align-items: stretch; gap: 4px;
+  background: #0b3d6b; padding: 8px; border-radius: 18px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 14px 40px rgba(0,20,50,.35); min-width: 200px; }
+html[data-theme="dark"] .authlist { background: #0f1a2c; border-color: rgba(255,255,255,.12); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+.authlist.open { display: flex !important; animation: dropin var(--t-fast) var(--ease-out); transform-origin: top right; }
+.authlist .btn { justify-content: flex-start; text-align: left; font-size: 15px; padding: 10px 14px; min-height: 44px; border-color: transparent !important; background: transparent !important; color: #fff; }
+.authlist .btn:hover { background: rgba(255,255,255,.10) !important; }
+@media (prefers-reduced-motion: reduce) { .authlist.open { animation: fadein 120ms linear !important; } }
+#auth .authlist .btn, html[data-theme="dark"] #auth .authlist .btn { border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 12px !important; width: 100%; color: #fff !important; }
+#auth .authlist .btn:hover, #auth .authlist .btn:focus-visible { background: rgba(255,255,255,.10) !important; }
