@@ -1,3 +1,5 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url(fonts/plus-jakarta-sans-latin-wght-italic.woff2) format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
 :root {
   --bg: #f6f7fb; --card: #fff; --ink: #1c2233; --muted: #6a7187; --line: #e3e6ef;
   --brand: #1f2a44; --accent: #5b6ee1;
@@ -5,7 +7,7 @@
   --faith: #0e8f84; --faith-bg: #e3f5f2;
   --love: #d0477a; --love-bg: #fce9f0;
   --today: #fff6d6; --radius: 10px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; -webkit-tap-highlight-color: transparent; }
@@ -690,3 +692,8 @@ html[data-theme="dark"].try-onebar .toolbar { background: rgba(12,20,36,.88) !im
   html.try-onebar .topbar .sub { display: none; }
   html.try-onebar .toolbar { padding: 6px 12px 8px !important; row-gap: 6px !important; }
 }
+
+/* Plus Jakarta Sans: form controls inherit it; big headings a touch tighter */
+button, input, select, textarea { font-family: inherit; }
+.mtitle, dialog h2 { letter-spacing: -.02em; }
+.empty { color: var(--muted) !important; }
