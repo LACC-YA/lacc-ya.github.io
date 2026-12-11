@@ -697,3 +697,15 @@ html[data-theme="dark"].try-onebar .toolbar { background: rgba(12,20,36,.88) !im
 button, input, select, textarea { font-family: inherit; }
 .mtitle, dialog h2 { letter-spacing: -.02em; }
 .empty { color: var(--muted) !important; }
+
+/* No blur on desktop: solid bars and panels, no frosted pane or blurred logo glow (phones keep the frosted look) */
+@media (min-width: 641px) {
+  #glowlogo { display: none !important; }
+  #frostpane, .topbar, .toolbar, .announce, .month, .lrow, .wday, .fab, dialog, dialog::backdrop {
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .topbar { background: #0b3d6b !important; } html[data-theme="dark"] .topbar { background: #081c36 !important; }
+  .toolbar { background: #f4f7fb !important; } html[data-theme="dark"] .toolbar { background: #121c2e !important; }
+  .announce { background: #fff4d1 !important; } html[data-theme="dark"] .announce { background: #3a3110 !important; }
+  dialog { background: #ffffff !important; } html[data-theme="dark"] dialog { background: #111a2b !important; }
+  .fab { background: #0b78c2 !important; }
+}
