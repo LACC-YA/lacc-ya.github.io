@@ -1537,7 +1537,7 @@ UID:c_KDIG4106362941@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20261226T193000
 DTEND;TZID=America/Los_Angeles:20261226T203000
-SUMMARY:YA Group Fellowship (E.Jonas)
+SUMMARY:YA Fellowship (E.Jonas) @S.Jin&Sun
 DESCRIPTION:Category: Young Adults
 CATEGORIES:Young Adults
 END:VEVENT
