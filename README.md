@@ -11,5 +11,5 @@ Shared calendar for LA Central Church YA, Faith and Love. Anyone with the link c
 - Subscribe link: `calendar.ics` (rebuilt hourly by `.github/workflows/feeds.yml` / `scripts/build-feeds.mjs`).
 - Backups: `backups/latest.json` plus one dated copy per day for 90 days (same workflow).
 - Type it in: on the New event form, editors can type an event in plain words and Gemini fills in the form for them to check and save. `ai.js` talks to the Gemini API (free tier, model `gemini-3.5-flash-lite` by default). The key lives in Firestore `config/ai` (editors can read it, only the owner can change it), set from ☰ Menu → AI key. It is never in this public repo, because Google turns off Gemini keys it finds on GitHub. With `?demo`, the key `demo` gives a pretend answer for testing.
-- Previews: `?try=solidbar` or `?try=solidpills` shows a solid toolbar, or solid toolbar buttons only.
+- The header and toolbar are solid, so events never show through them.
 - Change history: Firestore `history` collection (editors only); Undo appears in the message after each change.

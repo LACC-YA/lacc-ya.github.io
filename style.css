@@ -739,16 +739,8 @@ html[data-theme="dark"] .aibox { background: rgba(90,174,232,.10); }
 .aisteps { margin: 4px 0 8px; padding-left: 22px; font-size: 14px; line-height: 1.5; }
 .aisteps a { color: var(--accent); font-weight: 600; } html[data-theme="dark"] .aisteps a { color: #8fc9f0; }
 
-/* ===== PREVIEWS for the toolbar (only with ?try=solidbar or ?try=solidpills) ===== */
-/* A: the whole toolbar is a solid bar */
+/* ===== Solid toolbar (Noah picked this Dec 16): nothing shows through the header or the toolbar ===== */
 html.try-solidbar .toolbar { background: #f4f7fb !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html[data-theme="dark"].try-solidbar .toolbar { background: #121c2e !important; }
 html.try-solidbar .topbar { background: #0b3d6b !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html[data-theme="dark"].try-solidbar .topbar { background: #081c36 !important; }
-/* B: the bar stays see-through, only the controls with words become solid */
-html.try-solidpills .toolbar .btn, html.try-solidpills .toolbar .icon-btn, html.try-solidpills .toolbar .views,
-html.try-solidpills .toolbar .period select { background-color: #ffffff !important; border: 1px solid #d9e2ec !important; }
-html[data-theme="dark"].try-solidpills .toolbar .btn, html[data-theme="dark"].try-solidpills .toolbar .icon-btn,
-html[data-theme="dark"].try-solidpills .toolbar .views, html[data-theme="dark"].try-solidpills .toolbar .period select { background-color: #1a2538 !important; border-color: #2c3a52 !important; }
-html.try-solidpills .toolbar .period select { border-radius: 999px !important; }
-html.try-solidpills .toolbar .views .seg:not(.on) { background: transparent !important; }

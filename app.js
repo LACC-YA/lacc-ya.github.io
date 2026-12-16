@@ -11,11 +11,9 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage } from "./ai.js?v=202612160900";
-// Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key. All on by default.
-const TRY = new Set(["dots", "onebar", "key"]);
-// previews that can be switched on with ?try=name (only these names)
-for (const t of (new URLSearchParams(location.search).get("try") || "").split(",")) if (["solidbar", "solidpills"].includes(t)) TRY.add(t);
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage } from "./ai.js?v=202612161000";
+// Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
+const TRY = new Set(["dots", "onebar", "key", "solidbar"]);
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 const GROUPS = ["YA", "Faith", "Love"];
