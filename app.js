@@ -11,8 +11,11 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage } from "./ai.js?v=202612160900";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key. All on by default.
 const TRY = new Set(["dots", "onebar", "key"]);
+// previews that can be switched on with ?try=name (only these names)
+for (const t of (new URLSearchParams(location.search).get("try") || "").split(",")) if (["solidbar", "solidpills"].includes(t)) TRY.add(t);
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 const GROUPS = ["YA", "Faith", "Love"];
@@ -192,12 +195,16 @@ async function firebaseStore() {
         await b.commit();
       }
     },
-    setEditors: emails => fb.setDoc(fb.doc(db, "config", "editors"), { emails, updatedAt: fb.serverTimestamp() })
+    setEditors: emails => fb.setDoc(fb.doc(db, "config", "editors"), { emails, updatedAt: fb.serverTimestamp() }),
+    // Gemini key for type-it-in: editors can read it, only the owner can change it (see firestore.rules)
+    subscribeAi: cb => fb.onSnapshot(fb.doc(db, "config", "ai"), s => cb(s.exists() ? s.data() : null), () => cb(null)),
+    setAi: data => fb.setDoc(fb.doc(db, "config", "ai"), { ...data, updatedAt: fb.serverTimestamp(), updatedBy: auth.currentUser?.email || null }),
+    clearAi: () => fb.deleteDoc(fb.doc(db, "config", "ai"))
   };
 }
 
 function demoStore() {
-  let events = sampleEvents(), listeners = [], authCb = null, n = 1000, ann = null, annCb = null;
+  let events = sampleEvents(), listeners = [], authCb = null, n = 1000, ann = null, annCb = null, ai = null, aiCb = null;
   const hist = [];
   const emit = () => listeners.forEach(cb => cb(events.map(e => ({ ...e }))));
   return {
@@ -213,7 +220,10 @@ function demoStore() {
     async loadHistory() { return hist; },
     async updateMany(pairs) { pairs.forEach(p => { const i = events.findIndex(e => e.id === p.id); if (i >= 0) events[i] = { ...clean(p.data), id: p.id }; else events.push({ ...clean(p.data), id: p.id }); }); emit(); },
     async removeMany(ids) { events = events.filter(e => !ids.includes(e.id)); emit(); },
-    async setEditors(emails) { state.editors = emails; authCb({ email: OWNER, displayName: "Noah (demo)" }); }
+    async setEditors(emails) { state.editors = emails; authCb({ email: OWNER, displayName: "Noah (demo)" }); },
+    subscribeAi(cb) { aiCb = cb; setTimeout(() => aiCb && aiCb(ai), 30); return () => { aiCb = null; }; },
+    async setAi(data) { ai = { ...data }; aiCb && aiCb(ai); },
+    async clearAi() { ai = null; aiCb && aiCb(null); }
   };
 }
 function sampleEvents() {
@@ -469,7 +479,7 @@ function renderAuth() {
   const item = (text, fn) => el("button", { class: "btn ghost small", text, onclick: () => { list.classList.remove("open"); fn(); } });
   if (isEditor()) {
     list.append(item("Announcement", openAnnouncement), item("History", openHistory), item("Bulk add", openBulk));
-    if (isOwner()) list.append(item("Editors", openEditors));
+    if (isOwner()) list.append(item("Editors", openEditors), item("AI key", openAiKey));
   } else {
     list.append(el("span", { class: "viewonly", text: "View only — ask Noah for edit access" }));
   }
@@ -484,15 +494,29 @@ document.addEventListener("keydown", e => { if (e.key !== "Escape") return; cons
 
 // ---------- dialogs ----------
 const dlg = $("#dlg");
+// closing plays the opening animation in reverse (a plain fade with reduced motion)
+let stopClosing = null;
+function closeDialog() {
+  if (!dlg.open || stopClosing) return;
+  const done = () => { stopClosing(); if (dlg.open) dlg.close(); };
+  const onEnd = e => { if (e.target === dlg) done(); };
+  const timer = setTimeout(done, 400);
+  stopClosing = () => { clearTimeout(timer); dlg.removeEventListener("animationend", onEnd); dlg.classList.remove("closing"); stopClosing = null; };
+  dlg.addEventListener("animationend", onEnd);
+  dlg.classList.add("closing");
+}
 function openDialog(...content) {
-  dlg.replaceChildren(el("button", { class: "x", "aria-label": "Close", onclick: () => dlg.close(), text: "×" }), ...content.flat().filter(Boolean));
+  if (stopClosing) stopClosing();
+  dlg.replaceChildren(el("button", { class: "x", "aria-label": "Close", onclick: () => closeDialog(), text: "×" }), ...content.flat().filter(Boolean));
   if (!dlg.open) dlg.showModal();
 }
+// Escape key: animate too
+dlg.addEventListener("cancel", e => { e.preventDefault(); closeDialog(); });
 // close when clicking the dark backdrop — but only if the press also started there,
 // so selecting text in a field and releasing outside the box doesn't close it
 let downOnBackdrop = false;
 dlg.addEventListener("pointerdown", e => { downOnBackdrop = e.target === dlg; });
-dlg.addEventListener("click", e => { if (e.target === dlg && downOnBackdrop) dlg.close(); downOnBackdrop = false; });
+dlg.addEventListener("click", e => { if (e.target === dlg && downOnBackdrop) closeDialog(); downOnBackdrop = false; });
 
 function dayRows(evs) {
   return el("div", { class: "daylist" }, evs.map(ev => el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
@@ -604,7 +628,7 @@ function openEvent(ev) {
       el("button", { class: "btn danger", onclick: () => confirmDelete(ev), text: "Delete" }),
       ev.replaces && [...state.churchEvents, ...state.masterEvents].some(c => c.id === ev.replaces)
         ? el("button", { class: "btn", text: state.masterEvents.some(c => c.id === ev.replaces) ? "Restore master list version" : "Restore church version", onclick: async () => {
-            try { await store.removeMany([ev.id]); dlg.close(); toast("Restored"); } catch (x) { toast("Couldn't restore: " + (x.code || x.message)); } } })
+            try { await store.removeMany([ev.id]); closeDialog(); toast("Restored"); } catch (x) { toast("Couldn't restore: " + (x.code || x.message)); } } })
         : null) : null
   );
 }
@@ -657,7 +681,7 @@ function confirmDelete(ev) {
       el("button", { class: "btn", onclick: () => openEvent(ev), text: "Cancel" }))
   );
   async function run(fn, msg) {
-    try { await fn(); dlg.close(); toast(msg); } catch (e) { toast("Couldn't delete: " + (e.code || e.message)); }
+    try { await fn(); closeDialog(); toast(msg); } catch (e) { toast("Couldn't delete: " + (e.code || e.message)); }
   }
 }
 
@@ -735,6 +759,21 @@ function openForm(ev) {
   [f.repeat, f.ends, scope].forEach(x => x.addEventListener("change", syncRep)); syncRep();
 
   const err = el("p", { class: "err", hidden: true });
+  const aiBox = editing ? null : typeItIn(r => {
+    if (r.title) f.title.value = r.title;
+    f.kind.value = r.kind;
+    if (r.category) { f.category.value = r.category; paintCat(); }
+    gBoxes.forEach(l => { const b = l.querySelector("input"); b.checked = r.groups.includes(b.value); });
+    if (r.date) { f.date.value = r.date; fillRepeat(); syncDates(); }
+    f.endDate.value = r.endDate || "";
+    f.allDay.checked = r.allDay; syncTime();
+    f.start.value = r.start || ""; f.end.value = r.end || "";
+    f.who.value = r.who || ""; f.location.value = r.location || ""; f.notes.value = r.notes || "";
+    f.repeat.value = r.repeat;
+    if (r.repeatUntil) { f.ends.value = "on"; f.until.value = r.repeatUntil; } else f.ends.value = "never";
+    syncRep();
+    err.hidden = true;
+  }, () => f.date.value);
   const form = el("form", { class: "evform", onsubmit: async e => {
     e.preventDefault();
     const groups = gBoxes.map(l => l.querySelector("input")).filter(b => b.checked).map(b => b.value);
@@ -783,9 +822,10 @@ function openForm(ev) {
           repeat: repeat ? { ...repeat, exdates: master.repeat.exdates || [] } : null } }]);
         toast("Saved every repeat");
       }
-      dlg.close();
+      closeDialog();
     } catch (x) { showErr("Couldn't save: " + (x.code || x.message)); }
   } },
+    aiBox,
     field("Title", f.title, "wide"),
     el("div", { class: "row" }, field("Type", f.kind), field("Category", f.category)),
     field("Who (for duties)", f.who, "wide"),
@@ -800,11 +840,94 @@ function openForm(ev) {
     err,
     el("div", { class: "actions" },
       el("button", { class: "btn primary", type: "submit", text: editing ? "Save" : "Add event" }),
-      el("button", { class: "btn", type: "button", onclick: () => dlg.close(), text: "Cancel" }))
+      el("button", { class: "btn", type: "button", onclick: () => closeDialog(), text: "Cancel" }))
   );
   function showErr(m) { err.textContent = m; err.hidden = false; }
   openDialog(el("h2", { text: editing ? "Edit event" : "New event" }), form);
-  setTimeout(() => f.title.focus(), 30);
+  setTimeout(() => (aiBox?.querySelector("input") || f.title).focus(), 30);
+}
+
+// ---------- type it in: Gemini fills the form, the editor checks it and presses Add ----------
+function typeItIn(apply, formDate) {
+  const key = state.ai?.key;
+  if (!key && !isOwner()) return null; // not set up: other editors just see the normal form
+  const input = el("input", { type: "text", maxlength: 400, autocomplete: "off", enterkeyhint: "go",
+    placeholder: "e.g. Faith cooking next Saturday, B.Noah and B.Daniel", "aria-label": "Describe the event in your own words" });
+  const btn = el("button", { class: "btn", type: "button", text: "Fill in" });
+  const msg = el("p", { class: "ai-msg", role: "status" });
+  let busy = false;
+  const say = (text, bad) => { msg.textContent = text; msg.classList.toggle("bad", !!bad); msg.hidden = !text; };
+  async function go() {
+    if (busy) return;
+    const text = input.value.trim();
+    if (!text) { say("Type what's happening, when, and who, then press Fill in."); input.focus(); return; }
+    busy = true; btn.disabled = true; btn.textContent = "Filling in…"; say("");
+    try {
+      const r = await askGemini({ key: state.ai?.key, model: state.ai?.model || AI_DEFAULT_MODEL, text, formDate: formDate(), fetchImpl: DEMO && state.ai?.key === "demo" ? demoGemini : fetch });
+      apply(r);
+      say("Filled in by Gemini. Check it, then press Add event." + (r.unsure ? " Not sure about: " + r.unsure : ""));
+    } catch (e) { say(aiMessage(e, isOwner()), true); }
+    finally { busy = false; btn.disabled = false; btn.textContent = "Fill in"; }
+  }
+  btn.addEventListener("click", go);
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+  if (!key) say("Not set up yet. Add a free Gemini key under Menu → AI key.");
+  else msg.hidden = true;
+  return el("div", { class: "aibox" },
+    el("span", { class: "ai-label", text: "Type it in" }),
+    el("div", { class: "airow" }, input, btn), msg);
+}
+// ?demo only: a stand-in for Gemini so the fill-in can be tried without a key (key "demo")
+async function demoGemini() {
+  const d = ymd(addDays(new Date(), 3));
+  const reply = { title: "Saturday Fellowship", kind: "event", category: "Young Adults", groups: ["YA"], date: d, endDate: null, allDay: false,
+    start: "19:30", end: "21:00", who: null, location: "Church", notes: null, repeat: "none", repeatUntil: null, unsure: null };
+  return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
+}
+
+function openAiKey() {
+  const saved = state.ai?.key || "";
+  const keyIn = el("input", { type: "password", autocomplete: "off", spellcheck: "false", maxlength: 199,
+    placeholder: saved ? "Saved key ending in " + saved.slice(-4) : "Paste your Gemini API key", "aria-label": "Gemini API key" });
+  const model = el("select", {}, AI_MODELS.map(([v, t]) => el("option", { value: v, text: t })));
+  model.value = state.ai?.model || AI_DEFAULT_MODEL;
+  const msg = el("p", { class: "ai-msg", role: "status" });
+  const say = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
+  const keyNow = () => keyIn.value.trim() || saved;
+  async function save() {
+    const k = keyNow();
+    if (!k) return say("Paste a key first.", true);
+    if (!/^[\w-]{20,199}$/.test(k)) return say("That doesn't look like a Gemini key. It's one long line of letters and numbers.", true);
+    try { await store.setAi({ key: k, model: model.value }); keyIn.value = ""; keyIn.placeholder = "Saved key ending in " + k.slice(-4); say("Saved. Press Test to check it works."); }
+    catch (e) { say("Couldn't save: " + (e.code || e.message) + (e.code === "permission-denied" ? ". The new Firestore rules may not be published yet." : ""), true); }
+  }
+  async function test() {
+    const k = keyNow();
+    if (!k) return say("Paste a key first.", true);
+    say("Asking Gemini…");
+    try {
+      const r = await askGemini({ key: k, model: model.value, text: "YA fellowship next Saturday 7:30pm at church", fetchImpl: DEMO && k === "demo" ? demoGemini : fetch });
+      say(`It works. Gemini read a test line as "${r.title}" on ${r.date ? fmtDateLong(r.date) : "no date"}${r.start ? " at " + fmtTime(r.start) : ""}.`);
+    } catch (e) { say(aiMessage(e, true), true); }
+  }
+  async function remove() {
+    try { await store.clearAi(); say("Removed. Type-it-in is off until you add a key again."); keyIn.placeholder = "Paste your Gemini API key"; }
+    catch (e) { say("Couldn't remove: " + (e.code || e.message), true); }
+  }
+  openDialog(el("h2", { text: "AI key" }),
+    el("p", { class: "muted", text: "Lets editors type an event in plain words and have Gemini fill in the New event form. The key is kept in the calendar's database where only signed-in editors can read it, not in the public website code." }),
+    el("ol", { class: "aisteps" },
+      el("li", {}, "Open ", el("a", { href: "https://aistudio.google.com/app/apikey", target: "_blank", rel: "noopener", text: "Google AI Studio" }), " and sign in with your Google account."),
+      el("li", { text: "Press Create API key. Don't turn on billing, so it stays free." }),
+      el("li", { text: "Copy the key, paste it below, and press Save, then Test." })),
+    field("Gemini API key", keyIn, "wide"),
+    field("Model", model, "wide"),
+    msg,
+    el("div", { class: "actions" },
+      el("button", { class: "btn primary", type: "button", text: "Save", onclick: save }),
+      el("button", { class: "btn", type: "button", text: "Test", onclick: test }),
+      saved ? el("button", { class: "btn danger", type: "button", text: "Remove", onclick: remove }) : null,
+      el("button", { class: "btn", type: "button", text: "Close", onclick: () => closeDialog() })));
 }
 
 // ---------- bulk add ----------
@@ -854,13 +977,13 @@ function openBulk() {
   ta.addEventListener("input", update);
   go.addEventListener("click", async () => {
     const { rows } = parseBulk(ta.value);
-    try { await store.addMany(rows); dlg.close(); toast(`Added ${rows.length} events`); }
+    try { await store.addMany(rows); closeDialog(); toast(`Added ${rows.length} events`); }
     catch (e) { prev.textContent = "Couldn't add: " + (e.code || e.message); }
   });
   openDialog(
     el("h2", { text: "Bulk add" }),
     el("p", { class: "muted", text: "One per line:  date | title | group | who | time.  Group is YA, Faith or Love (or Faith, Love). Lines with a 'who' become duties. Leave time blank for all day." }),
-    ta, prev, el("div", { class: "actions" }, go, el("button", { class: "btn", onclick: () => dlg.close(), text: "Cancel" })));
+    ta, prev, el("div", { class: "actions" }, go, el("button", { class: "btn", onclick: () => closeDialog(), text: "Cancel" })));
 }
 
 // ---------- editors (owner only) ----------
@@ -984,7 +1107,7 @@ async function moveEvent(ev, delta) {
     }
   };
   const go = async (fn, msg) => {
-    try { await fn(); if (dlg.open) dlg.close(); toast(msg); }
+    try { await fn(); if (dlg.open) closeDialog(); toast(msg); }
     catch (x) { toast("Couldn't move: " + (x.code || x.message)); }
   };
   if (!repeating) return go(moveOne, `Moved to ${fmtDateLong(nd)}`);
@@ -998,7 +1121,7 @@ async function moveEvent(ev, delta) {
     el("div", { class: "actions" },
       el("button", { class: "btn primary", text: "Just this one", onclick: () => go(moveOne, `Moved to ${fmtDateLong(nd)} (just this one)`) }),
       el("button", { class: "btn primary", text: laterCount ? `This and all later (${laterCount})` : "This and all later", onclick: () => go(moveLater, "Moved this and all later") }),
-      el("button", { class: "btn", text: "Cancel", onclick: () => dlg.close() })));
+      el("button", { class: "btn", text: "Cancel", onclick: () => closeDialog() })));
 }
 
 // ---------- category filter ----------
@@ -1166,7 +1289,7 @@ function openAnnouncement() {
   const until = el("input", { type: "date", value: a.until || "" });
   const msg = el("p", { class: "err", hidden: true });
   const save = async data => {
-    try { await store.setAnnouncement(data); localStorageSet("annDismissed", ""); dlg.close(); toast(data.text ? "Announcement posted" : "Announcement removed", true); }
+    try { await store.setAnnouncement(data); localStorageSet("annDismissed", ""); closeDialog(); toast(data.text ? "Announcement posted" : "Announcement removed", true); }
     catch (e) { msg.textContent = "Couldn't save: " + (e.code || e.message); msg.hidden = false; }
   };
   openDialog(el("h2", { text: "Announcement" }),
@@ -1175,7 +1298,7 @@ function openAnnouncement() {
     el("div", { class: "actions" },
       el("button", { class: "btn primary", text: "Post", onclick: () => text.value.trim() ? save({ text: text.value.trim(), until: until.value || null }) : (msg.textContent = "Write a message first.", msg.hidden = false) }),
       a.text ? el("button", { class: "btn danger", text: "Remove", onclick: () => save({ text: "", until: null }) }) : null,
-      el("button", { class: "btn", text: "Cancel", onclick: () => dlg.close() })));
+      el("button", { class: "btn", text: "Cancel", onclick: () => closeDialog() })));
 }
 
 // ---------- subscribe in Google / Apple calendar ----------
@@ -1328,7 +1451,16 @@ $("#main").addEventListener("touchend", e => { if (tx == null || state.view !== 
     setStatus("Couldn't connect to the calendar. Check your connection and reload.");
     return;
   }
-  store.onAuth(u => { state.user = u; render(); });
+  let aiFor = null, aiUnsub = null;
+  store.onAuth(u => {
+    state.user = u;
+    const who = u && isEditor() ? u.email : null;
+    if (who !== aiFor) {
+      aiFor = who; if (aiUnsub) { aiUnsub(); aiUnsub = null; } state.ai = null;
+      if (who) aiUnsub = store.subscribeAi(d => { state.ai = d; });
+    }
+    render();
+  });
   const merge = () => {};
   fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;

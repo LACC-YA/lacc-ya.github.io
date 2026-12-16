@@ -709,3 +709,46 @@ button, input, select, textarea { font-family: inherit; }
   dialog { background: #ffffff !important; } html[data-theme="dark"] dialog { background: #111a2b !important; }
   .fab { background: #0b78c2 !important; }
 }
+
+/* ===== Dec 2026: no coloured edge around filled chips, cards and buttons ===== */
+.ev.span { border-color: transparent !important; }
+.lrow, html[data-theme="dark"] .lrow { border-color: transparent !important; }
+.lrow[style*="--bg:#ffffff"] { border-color: #e3e8f0 !important; }
+.btn.primary, html[data-theme="dark"] .btn.primary { border-color: transparent !important; }
+
+/* ===== Dec 2026: popups close by reversing the way they opened ===== */
+dialog[open]::backdrop { animation: fadein var(--t-normal) var(--ease-out); }
+dialog.closing[open] { animation: popout 180ms cubic-bezier(.4,0,1,1) forwards !important; pointer-events: none; }
+dialog.closing[open]::backdrop { animation: fadeout 180ms linear forwards !important; }
+@keyframes popout { to { opacity: 0; transform: translateY(6px) scale(.98); } }
+@keyframes fadeout { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  dialog.closing[open] { animation: fadeout 120ms linear forwards !important; }
+  dialog.closing[open]::backdrop { animation: fadeout 120ms linear forwards !important; }
+}
+
+/* ===== Dec 2026: Type it in (Gemini fills the New event form) ===== */
+.aibox { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; background: rgba(15,111,179,.08); }
+html[data-theme="dark"] .aibox { background: rgba(90,174,232,.10); }
+.aibox .ai-label { font-size: 13.5px; font-weight: 650; }
+.aibox .airow { display: flex; gap: 8px; align-items: stretch; }
+.aibox .airow input { flex: 1; }
+.aibox .airow .btn { flex: none; white-space: nowrap; }
+.ai-msg { margin: 0; font-size: 13px; color: var(--muted); }
+.ai-msg.bad { color: #b3261e; } html[data-theme="dark"] .ai-msg.bad { color: #ff9b91; }
+.aisteps { margin: 4px 0 8px; padding-left: 22px; font-size: 14px; line-height: 1.5; }
+.aisteps a { color: var(--accent); font-weight: 600; } html[data-theme="dark"] .aisteps a { color: #8fc9f0; }
+
+/* ===== PREVIEWS for the toolbar (only with ?try=solidbar or ?try=solidpills) ===== */
+/* A: the whole toolbar is a solid bar */
+html.try-solidbar .toolbar { background: #f4f7fb !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html[data-theme="dark"].try-solidbar .toolbar { background: #121c2e !important; }
+html.try-solidbar .topbar { background: #0b3d6b !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html[data-theme="dark"].try-solidbar .topbar { background: #081c36 !important; }
+/* B: the bar stays see-through, only the controls with words become solid */
+html.try-solidpills .toolbar .btn, html.try-solidpills .toolbar .icon-btn, html.try-solidpills .toolbar .views,
+html.try-solidpills .toolbar .period select { background-color: #ffffff !important; border: 1px solid #d9e2ec !important; }
+html[data-theme="dark"].try-solidpills .toolbar .btn, html[data-theme="dark"].try-solidpills .toolbar .icon-btn,
+html[data-theme="dark"].try-solidpills .toolbar .views, html[data-theme="dark"].try-solidpills .toolbar .period select { background-color: #1a2538 !important; border-color: #2c3a52 !important; }
+html.try-solidpills .toolbar .period select { border-radius: 999px !important; }
+html.try-solidpills .toolbar .views .seg:not(.on) { background: transparent !important; }

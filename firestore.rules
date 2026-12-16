@@ -46,6 +46,13 @@ service cloud.firestore {
       allow write: if isEditor() && request.resource.data.text is string && request.resource.data.text.size() <= 300;
     }
 
+    // Gemini key for "Type it in": signed-in editors can read it, only the owner can set or remove it
+    match /config/ai {
+      allow read: if isEditor();
+      allow create, update: if isOwner() && request.resource.data.key is string && request.resource.data.key.size() < 200;
+      allow delete: if isOwner();
+    }
+
     // Change history: editors add entries and read them; nobody can edit or erase them.
     match /history/{id} {
       allow read: if isEditor();
