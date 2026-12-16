@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage } from "./ai.js?v=202612161000";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=202612161100";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar"]);
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
@@ -885,17 +885,17 @@ async function demoGemini() {
 
 function openAiKey() {
   const saved = state.ai?.key || "";
-  const keyIn = el("input", { type: "password", autocomplete: "off", spellcheck: "false", maxlength: 199,
+  const keyIn = el("input", { type: "password", autocomplete: "off", spellcheck: "false", maxlength: 1000,
     placeholder: saved ? "Saved key ending in " + saved.slice(-4) : "Paste your Gemini API key", "aria-label": "Gemini API key" });
   const model = el("select", {}, AI_MODELS.map(([v, t]) => el("option", { value: v, text: t })));
   model.value = state.ai?.model || AI_DEFAULT_MODEL;
   const msg = el("p", { class: "ai-msg", role: "status" });
   const say = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
-  const keyNow = () => keyIn.value.trim() || saved;
+  const keyNow = () => cleanKey(keyIn.value) || saved;
   async function save() {
     const k = keyNow();
     if (!k) return say("Paste a key first.", true);
-    if (!/^[\w-]{20,199}$/.test(k)) return say("That doesn't look like a Gemini key. It's one long line of letters and numbers.", true);
+    if (!keyLooksOk(k)) return say("That doesn't look like a key. Copy it again from Google AI Studio with the copy button next to it.", true);
     try { await store.setAi({ key: k, model: model.value }); keyIn.value = ""; keyIn.placeholder = "Saved key ending in " + k.slice(-4); say("Saved. Press Test to check it works."); }
     catch (e) { say("Couldn't save: " + (e.code || e.message) + (e.code === "permission-denied" ? ". The new Firestore rules may not be published yet." : ""), true); }
   }

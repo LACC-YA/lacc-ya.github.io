@@ -118,9 +118,21 @@ export function readReply(json) {
   return cleanFields(obj);
 }
 
+// tidy a pasted key: drop spaces, line breaks and invisible characters anywhere, wrapping quotes,
+// and a leading label like GEMINI_API_KEY= or key=. Gemini's own answer is the real check.
+export function cleanKey(v) {
+  let k = String(v || "").replace(/[\s\u200B-\u200D\u2060\uFEFF]+/g, "");
+  k = k.replace(/^(?:export)?(?:[A-Z_]*API_KEY|key|x-goog-api-key)[:=]/i, "");
+  k = k.replace(/^["'`]+|["'`]+$/g, "");
+  return k;
+}
+// only rules out what can't be sent as a key at all (header-safe characters, sane length)
+export const keyLooksOk = k => /^[\x21-\x7e]{10,400}$/.test(k);
+
 function aiError(code, detail) { const e = new Error(code); e.aiCode = code; e.detail = detail; return e; }
 
 export async function askGemini({ key, model = AI_DEFAULT_MODEL, text, formDate, fetchImpl = fetch, timeoutMs = 20000 }) {
+  key = cleanKey(key);
   if (!key) throw aiError("no_key");
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
@@ -156,10 +168,10 @@ export function aiMessage(e, owner) {
   const fix = owner ? " You can check it under Menu → AI key." : " Ask Noah to check the AI key.";
   return ({
     no_key: "Type-it-in isn't set up yet." + fix,
-    bad_key: "Gemini didn't accept the AI key." + fix,
+    bad_key: "Gemini didn't accept the AI key." + (owner && e?.detail ? ` Google said: ${e.detail}` : "") + fix,
     leaked_key: "Google turned this AI key off because it was seen in public. Make a new one in Google AI Studio." + (owner ? " Then paste it under Menu → AI key." : ""),
     referrer: "Gemini only allows this key from certain web addresses, and this page isn't one of them." + fix,
-    forbidden: "Gemini refused the request." + fix,
+    forbidden: "Gemini refused the request." + (owner && e?.detail ? ` Google said: ${e.detail}` : "") + fix,
     no_model: "That Gemini model isn't available." + (owner ? " Pick the other one under Menu → AI key." : " Ask Noah to check the AI key."),
     rate_limit: "The free Gemini limit is used up for the moment. Try again in a minute, or fill in the form yourself.",
     busy: "Gemini is busy right now. Try again in a moment, or fill in the form yourself.",
