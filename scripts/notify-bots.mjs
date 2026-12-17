@@ -21,9 +21,9 @@ const STATE = process.argv[2] || "state.json";
 const PROJECT = "lacc-ya-calendar", API_KEY = "AIzaSyAXdWH9ZLdZOnlZHGbVn3HZ3syfKtUrtBc";
 const START_2027 = "2027-01-01";
 const BOTS = {
-  stephen: { url: "https://signal.openbot.run/v1/webhooks/f2f733ee-f45e-4969-a378-71b2b6fd390d", secret: process.env.STEPHEN_SECRET },
-  baruch: { url: "https://signal.openbot.run/v1/webhooks/6372b287-f7c6-480d-97f4-e10392162a4c", secret: process.env.BARUCH_SECRET },
-  nehemiah: { url: "https://signal.openbot.run/v1/webhooks/b2d1342f-d55f-418f-939c-488e1c9f9bd7", secret: process.env.NEHEMIAH_SECRET },
+       stephen: { url: "https://signal.openbot.run/v1/webhooks/0f48ae50-8dd9-4a84-af30-d0fc67d33f73", secret: process.env.STEPHEN_SECRET },
+     baruch: { url: "https://signal.openbot.run/v1/webhooks/21e30a35-9f90-4ed8-8541-a00303fe9f13", secret: process.env.BARUCH_SECRET },
+     nehemiah: { url: "https://signal.openbot.run/v1/webhooks/3c10e643-5f48-4d17-8f8e-5e1221f353f1", secret: process.env.NEHEMIAH_SECRET },
 };
 const DRY = !!process.env.DRY_RUN;
 
