@@ -1,0 +1,2970 @@
+{
+ "events": [
+  {
+   "id": "0jOm4UcKTrRHcn5UUr3X",
+   "kind": "event",
+   "start": "11:00",
+   "who": null,
+   "repeat": null,
+   "end": "12:30",
+   "endDate": null,
+   "notes": null,
+   "seriesId": "smx47g3va",
+   "updatedBy": "noah72496@gmail.com",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "title": "Sunday Service (P.Shin)",
+   "date": "2027-05-09",
+   "category": "Church",
+   "location": "LA Central Church"
+  },
+  {
+   "id": "0Ze1K5hz6fkhbzZAq8qp",
+   "kind": "event",
+   "title": "Sunday Service (P.Shin)",
+   "endDate": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "category": "Church",
+   "location": "LA Central Church",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "seriesId": "smx47g3va",
+   "end": "12:30",
+   "repeat": null,
+   "start": "11:00",
+   "date": "2027-09-26",
+   "who": null
+  },
+  {
+   "id": "1c0xAzWzx4MKMcGVHZ6k",
+   "updatedBy": "noah72496@gmail.com",
+   "notes": "Eng: S. Joanna\nP.Shin (SEA)",
+   "endDate": null,
+   "date": "2027-01-31",
+   "start": "11:00",
+   "seriesId": "smx47g3va",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "who": null,
+   "title": "Sunday Service (E.Jonas)",
+   "end": "12:30",
+   "repeat": null,
+   "location": "LA Central Church",
+   "category": "Church"
+  },
+  {
+   "id": "1Y1MCnmjRJgIcFdaIWr2",
+   "start": null,
+   "category": "Church",
+   "who": null,
+   "end": null,
+   "location": null,
+   "endDate": "2027-07-03",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "notes": null,
+   "kind": "event",
+   "date": "2027-07-01",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "title": "WC YG Camp"
+  },
+  {
+   "id": "20mQ51B8ChUCJGP9CTkf",
+   "title": "Cleaning - Faith (B)",
+   "date": "2027-01-09",
+   "who": "Faith Brothers",
+   "end": null,
+   "groups": [
+    "Faith"
+   ],
+   "allDay": true,
+   "notes": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "endDate": null,
+   "repeat": {
+    "exdates": [],
+    "until": null,
+    "rule": "w4"
+   },
+   "location": "LA Central Church",
+   "category": "Details",
+   "start": null,
+   "kind": "duty"
+  },
+  {
+   "id": "2rbZxtljvTiapgvRHq7O",
+   "endDate": null,
+   "location": null,
+   "category": "Details",
+   "groups": [
+    "YA"
+   ],
+   "title": "Dish: B.James",
+   "allDay": true,
+   "kind": "duty",
+   "repeat": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "start": null,
+   "date": "2027-08-29",
+   "notes": null,
+   "who": "B.James",
+   "end": null
+  },
+  {
+   "id": "2wgl5kkHh8qGLXoWxPQC",
+   "kind": "event",
+   "title": "West Coast Joint Fellowship in LA",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "repeat": null,
+   "category": "Church",
+   "location": "Los Angeles",
+   "end": null,
+   "endDate": null,
+   "allDay": true,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "notes": null,
+   "date": "2027-10-16",
+   "start": null
+  },
+  {
+   "id": "31Z8um4EbxWtqhyMzbiF",
+   "seriesId": "smx47g3va",
+   "repeat": null,
+   "title": "Sunday Service (P.Shin)",
+   "who": null,
+   "endDate": null,
+   "kind": "event",
+   "end": "12:30",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "start": "11:00",
+   "updatedBy": "noah72496@gmail.com",
+   "category": "Church",
+   "date": "2027-05-16",
+   "location": "LA Central Church",
+   "notes": null
+  },
+  {
+   "id": "4owHaS5g6FbEYb83aMZw",
+   "repeat": {
+    "exdates": [
+     "2027-01-09"
+    ],
+    "until": null,
+    "rule": "w2"
+   },
+   "location": "LA Central Church",
+   "category": "Young Adults",
+   "title": "YA Group Fellowship (E.Jonas)",
+   "updatedBy": "noah72496@gmail.com",
+   "endDate": null,
+   "kind": "event",
+   "start": "19:30",
+   "date": "2027-01-09",
+   "who": null,
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "end": "21:00"
+  },
+  {
+   "id": "4rGAOZZB4Y0HkBcP9y8f",
+   "end": null,
+   "who": "Love Brothers",
+   "endDate": null,
+   "start": null,
+   "category": "Details",
+   "date": "2027-01-30",
+   "location": "LA Central Church",
+   "repeat": {
+    "until": null,
+    "exdates": [],
+    "rule": "w4"
+   },
+   "notes": null,
+   "kind": "duty",
+   "allDay": true,
+   "groups": [
+    "Love"
+   ],
+   "title": "Cleaning - Love (B)",
+   "updatedBy": "stephen@lacc-ya.bot"
+  },
+  {
+   "id": "4sQLy3r1yh2VUFwzKcDf",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-06-27",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Dish: S.Sue",
+   "category": "Details",
+   "location": null,
+   "start": null,
+   "end": null,
+   "who": "S.Sue",
+   "kind": "duty",
+   "repeat": null,
+   "notes": null,
+   "endDate": null
+  },
+  {
+   "id": "4xTpKwGPsnPZCU6GRCp7",
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "updatedBy": "noah72496@gmail.com",
+   "category": "Church",
+   "end": "12:30",
+   "location": "LA Central Church",
+   "who": null,
+   "start": "11:00",
+   "kind": "event",
+   "title": "Sunday Service (P.Shin)",
+   "date": "2027-02-14",
+   "endDate": null,
+   "seriesId": "smx47g3va",
+   "repeat": null
+  },
+  {
+   "id": "5EhfYNKrGWsDrOG7YKgT",
+   "kind": "event",
+   "start": null,
+   "who": null,
+   "location": "Kentucky Retreat Center",
+   "end": null,
+   "category": "Details",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "notes": null,
+   "repeat": null,
+   "endDate": "2027-05-13",
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-05-10",
+   "title": "US Pastors' Retreat"
+  },
+  {
+   "id": "5qEoe4uq2dBsmbWdpdAG",
+   "notes": null,
+   "category": "Church",
+   "kind": "event",
+   "location": "LA Central Church",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "start": "11:00",
+   "title": "Sunday Service (P.Shin)",
+   "groups": [
+    "YA"
+   ],
+   "seriesId": "smx47g3va",
+   "allDay": false,
+   "end": "12:30",
+   "who": null,
+   "date": "2027-07-04",
+   "endDate": null
+  },
+  {
+   "id": "66gfWSdgOfXducdgFSuR",
+   "title": "Sunday Service (P.Shin)",
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "category": "Church",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "kind": "event",
+   "notes": null,
+   "endDate": null,
+   "repeat": null,
+   "date": "2027-06-06",
+   "end": "12:30",
+   "seriesId": "smx47g3va",
+   "who": null,
+   "start": "11:00"
+  },
+  {
+   "id": "6fBlTRB0PLrVlR91KP5s",
+   "endDate": null,
+   "title": "Staff Meeting",
+   "kind": "event",
+   "end": "22:30",
+   "location": "LA Central Church",
+   "who": null,
+   "category": "STAFF",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "notes": null,
+   "repeat": null,
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-01-06",
+   "start": "21:30"
+  },
+  {
+   "id": "7DMAkU0dpNmHTbWEziDr",
+   "endDate": null,
+   "kind": "event",
+   "seriesId": "smx47g3va",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "title": "Sunday Service (P.Shin)",
+   "repeat": null,
+   "updatedBy": "noah72496@gmail.com",
+   "start": "11:00",
+   "location": "LA Central Church",
+   "who": null,
+   "end": "12:30",
+   "category": "Church",
+   "date": "2027-07-25",
+   "notes": null
+  },
+  {
+   "id": "7Q0WKm60DV2EC71FXBh6",
+   "allDay": true,
+   "start": null,
+   "end": null,
+   "date": "2027-10-24",
+   "groups": [
+    "YA"
+   ],
+   "who": null,
+   "category": "Church",
+   "location": null,
+   "notes": null,
+   "endDate": null,
+   "repeat": null,
+   "kind": "event",
+   "title": "Outdoor Fellowship",
+   "updatedBy": "stephen@lacc-ya.bot"
+  },
+  {
+   "id": "80uNMG7ajffQSVOsm2Mn",
+   "notes": null,
+   "repeat": null,
+   "seriesId": "smx47g3va",
+   "date": "2027-04-18",
+   "start": "11:00",
+   "endDate": null,
+   "who": null,
+   "end": "12:30",
+   "title": "Outdoor Fellowship",
+   "location": null,
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "kind": "event"
+  },
+  {
+   "id": "88EOjGYLsMXKXMWXoVtW",
+   "kind": "event",
+   "seriesId": "smx47g3va",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "title": "Sunday Service (P.Shin)",
+   "category": "Church",
+   "allDay": false,
+   "location": "LA Central Church",
+   "groups": [
+    "YA"
+   ],
+   "endDate": null,
+   "start": "11:00",
+   "who": null,
+   "end": "12:30",
+   "date": "2027-03-21",
+   "notes": null
+  },
+  {
+   "id": "8CMLJ5FyJK5rgvVKadcp",
+   "notes": null,
+   "repeat": {
+    "rule": "mw",
+    "until": null,
+    "exdates": [
+     "2027-04-18"
+    ]
+   },
+   "kind": "event",
+   "start": "13:30",
+   "location": "LA Central Church",
+   "category": "Details",
+   "endDate": null,
+   "date": "2027-01-17",
+   "title": "All Together Fellowship",
+   "end": "15:00",
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "8LHBGLQEhWzze0gaj43H",
+   "seriesId": "smx47g3va",
+   "kind": "event",
+   "start": "11:00",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "notes": null,
+   "category": "Church",
+   "who": null,
+   "allDay": false,
+   "end": "12:30",
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
+   "endDate": null,
+   "date": "2027-07-18",
+   "title": "Sunday Service (P.Shin)"
+  },
+  {
+   "id": "8SqoRr0SxJQIK6wym6zC",
+   "who": null,
+   "end": "15:00",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "title": "Cell Group Fellowship",
+   "date": "2027-01-24",
+   "category": "Details",
+   "endDate": null,
+   "location": "LA Central Church",
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "start": "13:30",
+   "repeat": null
+  },
+  {
+   "id": "9iKfyaJsFF9vWl5IFwGk",
+   "date": "2027-03-28",
+   "title": "Dish: S.Ellie",
+   "allDay": true,
+   "who": "S.Ellie",
+   "groups": [
+    "YA"
+   ],
+   "end": null,
+   "endDate": null,
+   "notes": null,
+   "category": "Details",
+   "location": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "start": null,
+   "kind": "duty",
+   "repeat": null
+  },
+  {
+   "id": "9uKMyuC1CPICsGj8I4H4",
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "end": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "who": null,
+   "start": null,
+   "kind": "event",
+   "title": "Small Group Bible Seminar",
+   "date": "2027-09-20",
+   "endDate": "2027-09-24",
+   "category": "Bible Seminar",
+   "location": null,
+   "repeat": null
+  },
+  {
+   "id": "9Wq22FTqlO5RU5PMu96m",
+   "date": "2027-05-15",
+   "who": null,
+   "notes": null,
+   "end": null,
+   "category": "Details",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "location": null,
+   "start": null,
+   "endDate": null,
+   "title": "Summer Retreat Prep",
+   "updatedBy": "noah72496@gmail.com",
+   "kind": "event",
+   "repeat": {
+    "exdates": [],
+    "until": "2027-05-22",
+    "rule": "w1"
+   }
+  },
+  {
+   "id": "AbiIuJugpojwhDDVvXUD",
+   "date": "2027-06-20",
+   "title": "Dish: B.Cody",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "updatedBy": "stephen@lacc-ya.bot",
+   "notes": null,
+   "who": "B.Cody",
+   "end": null,
+   "start": null,
+   "kind": "duty",
+   "category": "Details",
+   "repeat": null,
+   "location": null,
+   "endDate": null
+  },
+  {
+   "id": "aGbqqGoJhHFxgOMIZuoO",
+   "category": "Church",
+   "location": "LA Central Church",
+   "title": "Sunday Service (P.Shin)",
+   "updatedBy": "noah72496@gmail.com",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "date": "2027-11-28",
+   "seriesId": "smx47g3va",
+   "kind": "event",
+   "notes": null,
+   "endDate": null,
+   "who": null,
+   "repeat": null,
+   "start": "11:00",
+   "end": "12:30"
+  },
+  {
+   "id": "Ay0n8CYCm12lNO5pF3fL",
+   "date": "2026-12-06",
+   "notes": "Eng: B. Jason",
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "replaces": "c_KDIG2918901434",
+   "start": "11:00",
+   "category": "Church",
+   "location": null,
+   "who": null,
+   "end": null,
+   "title": "Sunday Service (P.Ezra)",
+   "kind": "event",
+   "repeat": null,
+   "endDate": null
+  },
+  {
+   "id": "b9nAPhqv7emTkQLVUfgr",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "category": "Church",
+   "location": null,
+   "end": null,
+   "who": null,
+   "start": null,
+   "repeat": null,
+   "kind": "event",
+   "endDate": "2027-03-27",
+   "title": "WC Teachers' Retreat",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "date": "2027-03-26",
+   "seriesId": null
+  },
+  {
+   "id": "BlIffzo3MLEbpdJBQwbA",
+   "date": "2027-02-21",
+   "title": "Dish: B.Ryan",
+   "allDay": true,
+   "category": "Details",
+   "groups": [
+    "YA"
+   ],
+   "location": null,
+   "endDate": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "notes": null,
+   "who": "B.Ryan",
+   "end": null,
+   "start": null,
+   "kind": "duty",
+   "repeat": null
+  },
+  {
+   "id": "BrSdcJQ8ZRMmYzZWh5rI",
+   "endDate": null,
+   "notes": null,
+   "location": "LA Central Church",
+   "category": "Church",
+   "who": null,
+   "date": "2027-02-07",
+   "end": "12:30",
+   "start": "11:00",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "updatedBy": "noah72496@gmail.com",
+   "title": "Sunday Service (P.Shin)",
+   "kind": "event",
+   "repeat": null,
+   "seriesId": "smx47g3va"
+  },
+  {
+   "id": "BsfcQAxSpFutDNqlPn2z",
+   "title": "Dish: B.William Bang",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "kind": "duty",
+   "endDate": null,
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "end": null,
+   "date": "2027-06-06",
+   "who": "B.William Bang",
+   "notes": null,
+   "location": null,
+   "repeat": null,
+   "category": "Details",
+   "start": null
+  },
+  {
+   "id": "cdDzUzIosYqzP8aEO19S",
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "category": "Church",
+   "location": "LA Central Church",
+   "start": "11:00",
+   "kind": "event",
+   "title": "Sunday Service (P.Shin)",
+   "date": "2027-10-31",
+   "updatedBy": "noah72496@gmail.com",
+   "endDate": null,
+   "end": "12:30",
+   "who": null,
+   "seriesId": "smx47g3va",
+   "repeat": null
+  },
+  {
+   "id": "cfHM2PGgZ7zTwcEFl4VB",
+   "endDate": null,
+   "title": "Dish: B.Julian",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "kind": "duty",
+   "repeat": null,
+   "location": null,
+   "start": null,
+   "category": "Details",
+   "date": "2027-07-04",
+   "who": "B.Julian",
+   "notes": null,
+   "end": null
+  },
+  {
+   "id": "Cfj3boeHt6KYD24YFl1B",
+   "date": "2027-01-10",
+   "notes": null,
+   "start": null,
+   "allDay": true,
+   "location": null,
+   "groups": [
+    "YA"
+   ],
+   "category": "Details",
+   "title": "Dish: B.Greycin",
+   "who": "B.Greycin",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "repeat": null,
+   "end": null,
+   "kind": "duty",
+   "endDate": null
+  },
+  {
+   "id": "cJTQgwjNZ5scudQWUI5c",
+   "kind": "event",
+   "endDate": null,
+   "title": "Sunday Service (P.Shin)",
+   "category": "Church",
+   "location": "LA Central Church",
+   "repeat": null,
+   "updatedBy": "noah72496@gmail.com",
+   "end": "12:30",
+   "allDay": false,
+   "who": null,
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-06-20",
+   "seriesId": "smx47g3va",
+   "start": "11:00"
+  },
+  {
+   "id": "ckX6FLI7WlJlwiWVsOiB",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "category": "Details",
+   "title": "Cooking - Love (S)",
+   "location": "LA Central Church",
+   "who": "Love Sisters",
+   "end": null,
+   "repeat": {
+    "exdates": [],
+    "rule": "w4",
+    "until": null
+   },
+   "date": "2027-01-30",
+   "kind": "duty",
+   "notes": null,
+   "groups": [
+    "Love"
+   ],
+   "allDay": true,
+   "endDate": null,
+   "start": null
+  },
+  {
+   "id": "cqHC4YA06Igp2TFuTNVQ",
+   "title": "Sunday Service (P.Jonas)",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "kind": "event",
+   "endDate": null,
+   "notes": "Eng: S. Christiana",
+   "category": "Church",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "location": null,
+   "date": "2026-12-20",
+   "start": "11:00",
+   "end": null,
+   "who": null,
+   "replaces": "c_KDIG2918901436"
+  },
+  {
+   "id": "CyqWDbm8sD724Tiwm274",
+   "category": "Church",
+   "end": "12:30",
+   "kind": "event",
+   "location": "LA Central Church",
+   "who": null,
+   "notes": null,
+   "start": "11:00",
+   "repeat": null,
+   "seriesId": "smx47g3va",
+   "endDate": null,
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": false,
+   "title": "Sunday Service (P.Shin)",
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-08-29"
+  },
+  {
+   "id": "DEaTWjuEE7SnUXOGBw5x",
+   "start": null,
+   "repeat": null,
+   "notes": null,
+   "who": "S.Kaytlyn",
+   "end": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "category": "Details",
+   "kind": "duty",
+   "location": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "date": "2027-01-24",
+   "title": "Dish: S.Kaytlyn",
+   "endDate": null
+  },
+  {
+   "id": "dHYGJHOHc2ACUm1nAOcl",
+   "endDate": null,
+   "notes": null,
+   "repeat": {
+    "exdates": [
+     "2027-01-06"
+    ],
+    "until": null,
+    "rule": "w2"
+   },
+   "start": "21:30",
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "category": "STAFF",
+   "date": "2027-01-06",
+   "title": "Staff Meeting",
+   "end": "22:30",
+   "who": null,
+   "allDay": false,
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "DkKGfxdx6vz6GlLLHKNF",
+   "category": "Bible Seminar",
+   "date": "2027-01-11",
+   "location": null,
+   "repeat": null,
+   "title": "Grand Bible Seminar (KR-P.Pedro / SPA-E.Jonas / ENG-E.Shin)",
+   "endDate": "2027-01-15",
+   "end": null,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "start": null,
+   "seriesId": null,
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "kind": "event"
+  },
+  {
+   "id": "DTmtfY7d14vIlorimUTD",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "category": "Church",
+   "start": "11:00",
+   "kind": "event",
+   "groups": [
+    "YA"
+   ],
+   "end": "12:30",
+   "allDay": false,
+   "who": null,
+   "title": "Sunday Service (P.Shin)",
+   "endDate": null,
+   "repeat": null,
+   "date": "2027-11-14",
+   "seriesId": "smx47g3va"
+  },
+  {
+   "id": "eft7Lw61q8RKq0tQvIXA",
+   "kind": "event",
+   "allDay": false,
+   "title": "Wed Sermon",
+   "groups": [
+    "YA"
+   ],
+   "updatedBy": "noah72496@gmail.com",
+   "endDate": null,
+   "end": "21:00",
+   "who": null,
+   "notes": null,
+   "date": "2027-01-06",
+   "start": "19:30",
+   "category": "Church",
+   "location": "LA Central Church",
+   "repeat": {
+    "rule": "w1",
+    "until": null,
+    "exdates": [
+     "2027-01-13"
+    ]
+   }
+  },
+  {
+   "id": "EgGqrMvCXELaYT6jLjyV",
+   "date": "2027-01-09",
+   "notes": null,
+   "repeat": null,
+   "who": null,
+   "end": "21:00",
+   "start": "19:30",
+   "endDate": null,
+   "title": "YA Group Fellowship (P.Pedro)",
+   "location": "LA Central Church",
+   "kind": "event",
+   "category": "Young Adults",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "updatedBy": "noah72496@gmail.com"
+  },
+  {
+   "id": "EnfUfE7vH4LhIAepzyvL",
+   "kind": "duty",
+   "title": "Dish: B.Anthony",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "end": null,
+   "endDate": null,
+   "repeat": null,
+   "who": "B.Anthony",
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "category": "Details",
+   "location": null,
+   "start": null,
+   "date": "2027-12-19"
+  },
+  {
+   "id": "EpS0OvRzrHgZvibI4yHe",
+   "notes": null,
+   "seriesId": "smx47g3va",
+   "end": "12:30",
+   "who": null,
+   "start": "11:00",
+   "repeat": null,
+   "kind": "event",
+   "endDate": null,
+   "title": "Sunday Service (P.Shin)",
+   "category": "Church",
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-10-17",
+   "allDay": false,
+   "location": "LA Central Church",
+   "updatedBy": "noah72496@gmail.com"
+  },
+  {
+   "id": "f5KByBkNx5Ma2U2Inrhg",
+   "category": "Details",
+   "location": null,
+   "notes": null,
+   "kind": "duty",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "start": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Dish: S.Joyce",
+   "endDate": null,
+   "end": null,
+   "who": "S.Joyce",
+   "date": "2027-01-03",
+   "repeat": null
+  },
+  {
+   "id": "F79a5zIkpxYUV6H09gf1",
+   "category": "Church",
+   "location": "LA Central Church",
+   "repeat": null,
+   "date": "2027-02-28",
+   "title": "Sunday Service (E.Jonas)",
+   "kind": "event",
+   "seriesId": "smx47g3va",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "endDate": null,
+   "start": "11:00",
+   "end": "12:30",
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "notes": "P.Shin (COR)"
+  },
+  {
+   "id": "FBMF27JZTypfgZtoAOpB",
+   "location": "LA Central Church",
+   "category": "Church",
+   "title": "Sunday Service (P.Shin)",
+   "endDate": null,
+   "repeat": null,
+   "kind": "event",
+   "end": "12:30",
+   "date": "2027-01-03",
+   "seriesId": "smx47g3va",
+   "who": null,
+   "notes": "Eng: S. Jin",
+   "updatedBy": "noah72496@gmail.com",
+   "start": "11:00",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "fC8bgsEEVCEFj4ddS4V0",
+   "end": null,
+   "start": null,
+   "location": null,
+   "who": "S.Liz",
+   "category": "Details",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "allDay": true,
+   "date": "2027-03-14",
+   "groups": [
+    "YA"
+   ],
+   "notes": null,
+   "kind": "duty",
+   "repeat": null,
+   "endDate": null,
+   "title": "Dish: S.Liz"
+  },
+  {
+   "id": "FwnlKYC5iVEPCmDEmpAB",
+   "location": null,
+   "kind": "duty",
+   "category": "Details",
+   "end": null,
+   "who": "S.Joanna",
+   "repeat": null,
+   "notes": null,
+   "start": null,
+   "endDate": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Dish: S.Joanna",
+   "date": "2027-05-09",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "fwU8a0KDmnRcF4az0elc",
+   "endDate": null,
+   "date": "2026-12-13",
+   "groups": [
+    "YA"
+   ],
+   "title": "Sunday Service (P.Jacob)",
+   "allDay": false,
+   "repeat": null,
+   "location": null,
+   "start": "11:00",
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "replaces": "c_KDIG2918901435",
+   "end": null,
+   "notes": "Eng: S. Joanna",
+   "who": null,
+   "kind": "event"
+  },
+  {
+   "id": "gC6HZlicczHrxDo5Nb6L",
+   "start": null,
+   "date": "2027-01-09",
+   "repeat": {
+    "until": null,
+    "rule": "w4",
+    "exdates": []
+   },
+   "notes": null,
+   "groups": [
+    "Faith"
+   ],
+   "allDay": true,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Cooking - Faith (S)",
+   "end": null,
+   "who": "Faith Sisters",
+   "endDate": null,
+   "category": "Details",
+   "kind": "duty",
+   "location": "LA Central Church"
+  },
+  {
+   "id": "GO1eSYbQBe76CPdpNNTu",
+   "title": "YA All-Together Fellowship (P.Shin)",
+   "category": "Young Adults",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
+   "updatedBy": "noah72496@gmail.com",
+   "kind": "event",
+   "endDate": null,
+   "notes": null,
+   "date": "2027-01-30",
+   "end": "21:30",
+   "who": null,
+   "start": "19:30",
+   "repeat": null
+  },
+  {
+   "id": "GUVgS1WIdjIfypRF99xF",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "start": null,
+   "endDate": null,
+   "date": "2027-01-31",
+   "notes": null,
+   "end": null,
+   "who": "B.Noah",
+   "category": "Details",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "location": null,
+   "repeat": null,
+   "title": "Dish: B.Noah",
+   "kind": "duty"
+  },
+  {
+   "id": "gVVRKqkEMxU8gEolPWSo",
+   "category": "Church",
+   "location": "LA Central Church",
+   "start": "11:00",
+   "date": "2027-08-15",
+   "repeat": null,
+   "notes": null,
+   "end": "12:30",
+   "kind": "event",
+   "seriesId": "smx47g3va",
+   "allDay": false,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "endDate": null,
+   "updatedBy": "noah72496@gmail.com",
+   "title": "Sunday Service (P.Shin)"
+  },
+  {
+   "id": "H0MC2ZA9tHHbyOY85wFZ",
+   "title": "Dish: S.Christiana",
+   "repeat": null,
+   "end": null,
+   "who": "S.Christiana",
+   "location": null,
+   "kind": "duty",
+   "category": "Details",
+   "notes": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "date": "2027-05-23",
+   "endDate": null,
+   "start": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true
+  },
+  {
+   "id": "h2Y4Ag4Vpf2q1XfySto1",
+   "category": "Church",
+   "location": "LA Central Church",
+   "endDate": null,
+   "repeat": null,
+   "kind": "event",
+   "title": "Sunday Service (E.Jonas)",
+   "updatedBy": "noah72496@gmail.com",
+   "start": "11:00",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-03-28",
+   "seriesId": "smx47g3va",
+   "who": null,
+   "end": "12:30",
+   "notes": null
+  },
+  {
+   "id": "HAb6bpgDuNiXvq7Y6X9k",
+   "date": "2027-10-10",
+   "title": "Sunday Service (P.Shin)",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "location": "LA Central Church",
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "endDate": null,
+   "start": "11:00",
+   "seriesId": "smx47g3va",
+   "end": "12:30",
+   "notes": null,
+   "who": null,
+   "kind": "event"
+  },
+  {
+   "id": "hG4SJfamWSZHwsH24mb3",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "start": null,
+   "repeat": null,
+   "category": "Church",
+   "kind": "event",
+   "location": "Santiago",
+   "title": "WC Summer Retreat",
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-05-29",
+   "allDay": true,
+   "end": null,
+   "who": null,
+   "endDate": "2027-05-31"
+  },
+  {
+   "id": "HGkGNMUynEQ50TgIMIyg",
+   "replaces": "c_KDIG2888348143",
+   "endDate": null,
+   "title": "YA Staff Meeting",
+   "category": "STAFF",
+   "date": "2026-12-09",
+   "location": null,
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "kind": "event",
+   "who": null,
+   "allDay": false,
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "start": "21:00"
+  },
+  {
+   "id": "HgqaNM2GPn5lKGZmHxad",
+   "title": "Cell Group Fellowship",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "date": "2027-01-24",
+   "notes": null,
+   "end": "15:00",
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "start": "13:30",
+   "category": "Details",
+   "repeat": {
+    "until": null,
+    "exdates": [
+     "2027-01-24"
+    ],
+    "rule": "mw"
+   },
+   "location": "LA Central Church",
+   "endDate": null
+  },
+  {
+   "id": "hhacuiATqMEe0qSJZU9x",
+   "who": "B.Brian",
+   "endDate": null,
+   "end": null,
+   "title": "Dish: B.Brian",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "repeat": null,
+   "location": null,
+   "date": "2027-08-08",
+   "category": "Details",
+   "kind": "duty",
+   "notes": null,
+   "start": null,
+   "allDay": true,
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "HQEt0GsDyGgn2N6bIi5N",
+   "repeat": {
+    "exdates": [],
+    "rule": "mw",
+    "until": null
+   },
+   "start": "13:30",
+   "endDate": null,
+   "end": "15:00",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "who": null,
+   "date": "2027-01-10",
+   "category": "Details",
+   "kind": "event",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "title": "Staff Meeting"
+  },
+  {
+   "id": "hvePc1v6TreYTCVHIQMM",
+   "date": "2027-09-19",
+   "notes": null,
+   "who": "B.Noah",
+   "end": null,
+   "start": null,
+   "endDate": null,
+   "allDay": true,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "groups": [
+    "YA"
+   ],
+   "title": "Dish: B.Noah",
+   "location": null,
+   "repeat": null,
+   "category": "Details",
+   "kind": "duty"
+  },
+  {
+   "id": "i5crufoJN42sPPS6aKHA",
+   "who": null,
+   "end": "12:30",
+   "kind": "event",
+   "endDate": null,
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
+   "title": "Sunday Service (P.Shin)",
+   "category": "Church",
+   "repeat": null,
+   "start": "11:00",
+   "date": "2027-09-19",
+   "seriesId": "smx47g3va",
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null
+  },
+  {
+   "id": "IDRJxQAYFkiNRuJeOIlc",
+   "end": "12:30",
+   "title": "Sunday Service (P.Shin)",
+   "who": null,
+   "seriesId": "smx47g3va",
+   "kind": "event",
+   "endDate": null,
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-09-12",
+   "notes": null,
+   "location": "LA Central Church",
+   "repeat": null,
+   "category": "Church",
+   "start": "11:00",
+   "updatedBy": "noah72496@gmail.com"
+  },
+  {
+   "id": "IdUIF8bseyLhQnzrx5II",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "category": "Details",
+   "groups": [
+    "YA"
+   ],
+   "location": null,
+   "allDay": true,
+   "title": "Dish: S.Ellie",
+   "date": "2027-11-21",
+   "endDate": null,
+   "kind": "duty",
+   "start": null,
+   "repeat": null,
+   "end": null,
+   "notes": null,
+   "who": "S.Ellie"
+  },
+  {
+   "id": "ihWfqIwobShstVe6zETo",
+   "date": "2027-02-07",
+   "who": "S.Jin",
+   "notes": null,
+   "end": null,
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "start": null,
+   "endDate": null,
+   "title": "Dish: S.Jin",
+   "category": "Details",
+   "location": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "kind": "duty",
+   "repeat": null
+  },
+  {
+   "id": "IPa4X0b3h6SVXCinrdni",
+   "notes": null,
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "end": null,
+   "date": "2027-09-04",
+   "repeat": null,
+   "start": null,
+   "title": "WC YA Retreat",
+   "category": "Young Adults",
+   "groups": [
+    "YA"
+   ],
+   "location": null,
+   "kind": "event",
+   "allDay": true,
+   "endDate": "2027-09-06"
+  },
+  {
+   "id": "IpEE1PTfRItEOwlxGGEa",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "start": null,
+   "category": "Bible Seminar",
+   "location": null,
+   "notes": null,
+   "who": null,
+   "end": null,
+   "date": "2027-12-13",
+   "repeat": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "endDate": "2027-12-16",
+   "title": "Small Group Bible Seminar"
+  },
+  {
+   "id": "itBPFm4MXFOGdHCHy2uZ",
+   "date": "2027-02-28",
+   "category": "Details",
+   "who": "S.Alice",
+   "location": null,
+   "notes": null,
+   "end": null,
+   "endDate": null,
+   "start": null,
+   "repeat": null,
+   "title": "Dish: S.Alice",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "updatedBy": "stephen@lacc-ya.bot",
+   "kind": "duty"
+  },
+  {
+   "id": "j6NDhBwLVNFZR0CM7NIi",
+   "date": "2027-01-07",
+   "notes": null,
+   "location": "LA Central Church",
+   "who": null,
+   "category": "Young Adults",
+   "end": "21:30",
+   "start": "19:30",
+   "endDate": null,
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "title": "Bible Study",
+   "repeat": {
+    "rule": "w1",
+    "exdates": [
+     "2027-01-14"
+    ],
+    "until": null
+   },
+   "updatedBy": "noah72496@gmail.com",
+   "kind": "event"
+  },
+  {
+   "id": "jfctR0orJxYw8Hnk66e2",
+   "end": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "who": "Faith Sisters",
+   "groups": [
+    "Faith"
+   ],
+   "allDay": true,
+   "title": "Cleaning - Faith (S)",
+   "date": "2027-01-16",
+   "endDate": null,
+   "location": "LA Central Church",
+   "repeat": {
+    "rule": "w4",
+    "until": null,
+    "exdates": []
+   },
+   "category": "Details",
+   "kind": "duty",
+   "start": null,
+   "notes": null
+  },
+  {
+   "id": "JHg0lFiNyxWuK3ZiWAii",
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "end": "12:30",
+   "who": null,
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "title": "Sunday Service (P.Shin)",
+   "category": "Church",
+   "location": "LA Central Church",
+   "endDate": null,
+   "notes": "Eng: S. Yooki",
+   "date": "2027-01-17",
+   "start": "11:00",
+   "repeat": null,
+   "seriesId": "smx47g3va"
+  },
+  {
+   "id": "JjNNwi3AdzMma5x5EC9r",
+   "category": "Church",
+   "location": "LA Central Church",
+   "title": "Sunday Service (P.Shin)",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "who": null,
+   "end": "12:30",
+   "date": "2027-03-07",
+   "seriesId": "smx47g3va",
+   "kind": "event",
+   "notes": null,
+   "endDate": null,
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "start": "11:00"
+  },
+  {
+   "id": "jPEmPB991L60EJKqfj68",
+   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Shin)",
+   "kind": "event",
+   "end": "12:30",
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "location": "LA Central Church",
+   "endDate": null,
+   "category": "Church",
+   "notes": null,
+   "repeat": null,
+   "date": "2027-08-22",
+   "start": "11:00"
+  },
+  {
+   "id": "KmA0eYQCr8yL7sLoIzeF",
+   "repeat": {
+    "until": null,
+    "exdates": [
+     "2027-01-30"
+    ],
+    "rule": "w2"
+   },
+   "date": "2027-01-02",
+   "title": "YA All-Together Fellowship (E.Jonas)",
+   "updatedBy": "noah72496@gmail.com",
+   "end": "21:30",
+   "start": "19:30",
+   "endDate": null,
+   "who": null,
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
+   "notes": null,
+   "kind": "event",
+   "category": "Young Adults"
+  },
+  {
+   "id": "kS3Dihh1oSljD2IKhl70",
+   "who": null,
+   "end": null,
+   "title": "MERRY CHRISTMAS!",
+   "date": "2026-12-25",
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "location": null,
+   "category": "Details",
+   "notes": null,
+   "repeat": null,
+   "endDate": null,
+   "start": null,
+   "replaces": "c_KDIG2031321552"
+  },
+  {
+   "id": "lBKIValSzAGsqNgSGsXJ",
+   "kind": "duty",
+   "title": "Dish: B.Alexis",
+   "repeat": null,
+   "category": "Details",
+   "notes": null,
+   "location": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "end": null,
+   "endDate": null,
+   "start": null,
+   "who": "B.Alexis",
+   "date": "2027-03-21"
+  },
+  {
+   "id": "LclcjOlTNHozv34nFKBl",
+   "groups": [
+    "Love"
+   ],
+   "allDay": true,
+   "date": "2027-01-23",
+   "title": "Cleaning - Love (S)",
+   "end": null,
+   "who": "Love Sisters",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "start": null,
+   "endDate": null,
+   "repeat": {
+    "exdates": [],
+    "rule": "w4",
+    "until": null
+   },
+   "category": "Details",
+   "notes": null,
+   "location": "LA Central Church",
+   "kind": "duty"
+  },
+  {
+   "id": "lia21QM0ububUMp2Gl5x",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "who": null,
+   "category": "Church",
+   "end": "12:30",
+   "location": "LA Central Church",
+   "kind": "event",
+   "title": "Sunday Service (P.Shin)",
+   "endDate": null,
+   "start": "11:00",
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-08-01",
+   "seriesId": "smx47g3va",
+   "repeat": null,
+   "notes": null
+  },
+  {
+   "id": "lPUZNZtWOQncSmA4OXmj",
+   "start": null,
+   "date": "2027-04-11",
+   "end": null,
+   "who": "S.Sun",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "notes": null,
+   "location": null,
+   "category": "Details",
+   "repeat": null,
+   "kind": "duty",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "endDate": null,
+   "title": "Dish: S.Sun"
+  },
+  {
+   "id": "MGni1H1mJfHulA7TN6IO",
+   "who": null,
+   "seriesId": "smx47g3va",
+   "end": "12:30",
+   "title": "Sunday Service (P.Shin)",
+   "repeat": null,
+   "date": "2027-03-14",
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "endDate": null,
+   "category": "Church",
+   "kind": "event",
+   "notes": null,
+   "start": "11:00",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "MKz8bHU7NS8lVs2xHB1H",
+   "location": "Kentucky Retreat Center",
+   "category": "STAFF",
+   "endDate": "2027-02-28",
+   "notes": null,
+   "repeat": null,
+   "kind": "event",
+   "start": null,
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-02-26",
+   "title": "USYA Staff Retreat",
+   "end": null,
+   "who": null,
+   "allDay": true,
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "NbEUlrjLu4vd8E2AbDau",
+   "notes": null,
+   "start": null,
+   "kind": "duty",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Dish: S.Kaytlyn",
+   "endDate": null,
+   "repeat": null,
+   "date": "2027-09-12",
+   "location": null,
+   "category": "Details",
+   "end": null,
+   "who": "S.Kaytlyn"
+  },
+  {
+   "id": "Nc0NkPQsSBLZMh310wvZ",
+   "who": null,
+   "end": "12:30",
+   "kind": "event",
+   "endDate": null,
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Shin)",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "start": "11:00",
+   "date": "2027-10-03",
+   "location": "LA Central Church",
+   "notes": null,
+   "category": "Church"
+  },
+  {
+   "id": "NClcp5JjnnIu6KlYowQM",
+   "title": "Sunday Service (P.Shin)",
+   "seriesId": "smx47g3va",
+   "updatedBy": "noah72496@gmail.com",
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "date": "2027-11-21",
+   "endDate": null,
+   "category": "Church",
+   "notes": null,
+   "location": "LA Central Church",
+   "start": "11:00",
+   "repeat": null,
+   "who": null,
+   "kind": "event",
+   "end": "12:30"
+  },
+  {
+   "id": "nqrwRUltBkKsZ5Yi5TBw",
+   "kind": "duty",
+   "end": null,
+   "who": "S.Jenni",
+   "notes": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "start": null,
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "location": null,
+   "category": "Details",
+   "repeat": null,
+   "title": "Dish: S.Jenni",
+   "endDate": null,
+   "date": "2027-10-03"
+  },
+  {
+   "id": "NvX8Z5AEV3tAyxWBXgWH",
+   "date": "2027-12-26",
+   "notes": null,
+   "who": "B.Noel",
+   "end": null,
+   "start": null,
+   "allDay": true,
+   "location": null,
+   "groups": [
+    "YA"
+   ],
+   "category": "Details",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Dish: B.Noel",
+   "repeat": null,
+   "kind": "duty",
+   "endDate": null
+  },
+  {
+   "id": "O30skE8La9N5LdMFNilG",
+   "allDay": false,
+   "notes": "E.Jonas (LV)",
+   "seriesId": "smx47g3va",
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-02-21",
+   "start": "11:00",
+   "who": null,
+   "end": "12:30",
+   "kind": "event",
+   "category": "Church",
+   "location": "LA Central Church",
+   "title": "Sunday Service (P.Shin)",
+   "updatedBy": "noah72496@gmail.com",
+   "endDate": null,
+   "repeat": null
+  },
+  {
+   "id": "OCAHeDq1KaaPGicYzseM",
+   "date": "2027-10-31",
+   "title": "Dish: B.Willis",
+   "endDate": null,
+   "repeat": null,
+   "location": null,
+   "who": "B.Willis",
+   "category": "Details",
+   "end": null,
+   "notes": null,
+   "start": null,
+   "kind": "duty",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "updatedBy": "stephen@lacc-ya.bot"
+  },
+  {
+   "id": "ODYpzJGmkNroSz0L8Nol",
+   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Joel)",
+   "endDate": null,
+   "kind": "event",
+   "repeat": null,
+   "category": "Church",
+   "location": "LA Central Church",
+   "date": "2027-01-24",
+   "notes": "Eng: B. Jason\nP.Shin (LV)",
+   "end": "12:30",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "who": null,
+   "start": "11:00",
+   "updatedBy": "noah72496@gmail.com"
+  },
+  {
+   "id": "OTezZokEc6k2ikPlk6zX",
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-01-10",
+   "title": "Sunday Service (P.Shin)",
+   "allDay": false,
+   "who": null,
+   "groups": [
+    "YA"
+   ],
+   "end": "12:30",
+   "seriesId": "smx47g3va",
+   "endDate": null,
+   "notes": "Eng: S. Kelly",
+   "category": "Church",
+   "location": "LA Central Church",
+   "start": "11:00",
+   "kind": "event",
+   "repeat": null
+  },
+  {
+   "id": "P0z9vqyCinmVJiPUpOVX",
+   "seriesId": null,
+   "date": "2027-02-11",
+   "repeat": null,
+   "title": "WC Staff Retreat",
+   "kind": "event",
+   "category": "Church",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
+   "endDate": "2027-02-13",
+   "start": null,
+   "end": null,
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null
+  },
+  {
+   "id": "pca7oTkeV3znyz4E5bam",
+   "category": "Details",
+   "location": null,
+   "end": null,
+   "who": "B.William Sid",
+   "repeat": null,
+   "date": "2027-07-25",
+   "title": "Dish: B.William Sid",
+   "kind": "duty",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "endDate": null,
+   "start": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "notes": null
+  },
+  {
+   "id": "PFYV1CSNjEabjp9HqNiZ",
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "category": "Church",
+   "location": "LA Central Church",
+   "start": "11:00",
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "title": "Sunday Service (P.Shin)",
+   "date": "2027-11-07",
+   "endDate": null,
+   "end": "12:30",
+   "who": null,
+   "seriesId": "smx47g3va",
+   "repeat": null
+  },
+  {
+   "id": "pIFE8c1NKFHsv8dY2Ly9",
+   "notes": null,
+   "repeat": null,
+   "location": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "date": "2027-07-18",
+   "category": "Details",
+   "start": null,
+   "endDate": null,
+   "who": "B.Misael",
+   "end": null,
+   "title": "Dish: B.Misael",
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "allDay": true
+  },
+  {
+   "id": "POQcoUB58Jd8WlVcngjh",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "title": "Sunday Service (P.Ezra)",
+   "date": "2026-12-27",
+   "updatedBy": "noah72496@gmail.com",
+   "endDate": null,
+   "kind": "event",
+   "who": null,
+   "end": null,
+   "replaces": "c_KDIG2918901437",
+   "notes": "Eng: S. Christiana",
+   "category": "Church",
+   "start": "11:00",
+   "location": null,
+   "repeat": null
+  },
+  {
+   "id": "PvkIAdAUezLfKslIG9qL",
+   "repeat": null,
+   "kind": "duty",
+   "start": null,
+   "endDate": null,
+   "location": null,
+   "notes": null,
+   "category": "Details",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "title": "Dish: S.Sun",
+   "who": "S.Sun",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "date": "2027-12-12",
+   "end": null
+  },
+  {
+   "id": "PWuBpztXiPb6Xvjt8ZOC",
+   "title": "Sunday Service (P.Shin)",
+   "seriesId": "smx47g3va",
+   "repeat": null,
+   "who": null,
+   "end": "12:30",
+   "date": "2027-07-11",
+   "location": "LA Central Church",
+   "notes": null,
+   "category": "Church",
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "endDate": null,
+   "groups": [
+    "YA"
+   ],
+   "start": "11:00",
+   "allDay": false
+  },
+  {
+   "id": "Px7lNlJyhhvRLtC9zKLY",
+   "kind": "event",
+   "title": "WC Joint Fellowship (LV)",
+   "endDate": null,
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "end": null,
+   "who": null,
+   "notes": null,
+   "repeat": null,
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-03-20",
+   "location": "Las Vegas Church",
+   "start": null,
+   "category": "Church"
+  },
+  {
+   "id": "QI9wini4qioAbo2468CY",
+   "location": "LA Central Church",
+   "date": "2027-09-05",
+   "category": "Church",
+   "endDate": null,
+   "notes": null,
+   "who": null,
+   "repeat": null,
+   "end": "12:30",
+   "start": "11:00",
+   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Shin)",
+   "updatedBy": "noah72496@gmail.com",
+   "kind": "event",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "QmDaWCGsx6EloSKauqQE",
+   "endDate": null,
+   "repeat": null,
+   "end": "12:30",
+   "start": "11:00",
+   "who": null,
+   "location": "LA Central Church",
+   "date": "2027-04-25",
+   "category": "Church",
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "kind": "event",
+   "seriesId": "smx47g3va",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "title": "Sunday Service (P.Shin)"
+  },
+  {
+   "id": "qNvR2XZmdSUqVI2nNMs4",
+   "kind": "event",
+   "allDay": false,
+   "notes": null,
+   "seriesId": "smx47g3va",
+   "groups": [
+    "YA"
+   ],
+   "start": "11:00",
+   "end": "12:30",
+   "who": null,
+   "category": "Church",
+   "location": "LA Central Church",
+   "title": "Sunday Service (P.Shin)",
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-04-11",
+   "endDate": null,
+   "repeat": null
+  },
+  {
+   "id": "rAXnryBZq6SYp2GDAyrZ",
+   "notes": null,
+   "repeat": null,
+   "location": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "date": "2027-03-07",
+   "category": "Details",
+   "start": null,
+   "endDate": null,
+   "title": "Dish: B.Willis",
+   "who": "B.Willis",
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "allDay": true,
+   "end": null
+  },
+  {
+   "id": "RemqdzypLuliGS34uPEk",
+   "kind": "duty",
+   "title": "Dish: B.Noel",
+   "groups": [
+    "YA"
+   ],
+   "endDate": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "allDay": true,
+   "category": "Details",
+   "location": null,
+   "end": null,
+   "who": "B.Noel",
+   "notes": null,
+   "start": null,
+   "repeat": null,
+   "date": "2027-05-02"
+  },
+  {
+   "id": "rHlCIGgSbq2U1uALvDlJ",
+   "endDate": "2027-02-26",
+   "start": null,
+   "updatedBy": "noah72496@gmail.com",
+   "date": "2027-02-22",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "notes": "SF Church Inauguration 2/24",
+   "repeat": null,
+   "location": "San Francisco Church",
+   "category": "Details",
+   "title": "Pastor Retreat (SF)",
+   "end": null,
+   "kind": "event",
+   "who": null
+  },
+  {
+   "id": "rIKtP2aKKIJPxvVzPyQA",
+   "end": "12:30",
+   "who": null,
+   "endDate": null,
+   "kind": "event",
+   "title": "Sunday Service (P.Shin)",
+   "repeat": null,
+   "seriesId": "smx47g3va",
+   "notes": null,
+   "location": "LA Central Church",
+   "date": "2027-12-26",
+   "category": "Church",
+   "start": "11:00",
+   "allDay": false,
+   "updatedBy": "noah72496@gmail.com",
+   "groups": [
+    "YA"
+   ]
+  },
+  {
+   "id": "rpqZDmrGPdBowNctZlN8",
+   "who": null,
+   "end": "12:30",
+   "category": "Church",
+   "allDay": false,
+   "location": "LA Central Church",
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-05-23",
+   "start": "11:00",
+   "kind": "event",
+   "title": "Sunday Service (P.Shin)",
+   "updatedBy": "noah72496@gmail.com",
+   "seriesId": "smx47g3va",
+   "endDate": null,
+   "repeat": null
+  },
+  {
+   "id": "sKCiY2P1lCEf7moYS4zs",
+   "title": "Dish: B.Ryan",
+   "repeat": null,
+   "date": "2027-10-10",
+   "endDate": null,
+   "notes": null,
+   "location": null,
+   "category": "Details",
+   "who": "B.Ryan",
+   "end": null,
+   "start": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "kind": "duty"
+  },
+  {
+   "id": "SnsqyPTXPCNrncjbHd0l",
+   "start": "11:00",
+   "date": "2027-08-08",
+   "seriesId": "smx47g3va",
+   "repeat": null,
+   "notes": null,
+   "end": "12:30",
+   "updatedBy": "noah72496@gmail.com",
+   "who": null,
+   "endDate": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "category": "Church",
+   "location": "LA Central Church",
+   "title": "Sunday Service (P.Shin)",
+   "kind": "event"
+  },
+  {
+   "id": "SrKoHjNU99QlgZ07ZB7B",
+   "title": "Grand Bible Seminar",
+   "date": "2027-08-16",
+   "endDate": "2027-08-20",
+   "location": null,
+   "category": "Bible Seminar",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "who": null,
+   "kind": "event",
+   "end": null,
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "repeat": null,
+   "seriesId": null,
+   "start": null
+  },
+  {
+   "id": "SS4okQyfkZszrkIed0c1",
+   "groups": [
+    "Love"
+   ],
+   "allDay": true,
+   "endDate": null,
+   "title": "Cooking - Love (S)",
+   "date": "2027-01-02",
+   "replaces": "c_KDIG4621951275",
+   "kind": "duty",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "start": null,
+   "category": "Details",
+   "repeat": null,
+   "location": null,
+   "end": null,
+   "notes": null,
+   "who": "Sisters"
+  },
+  {
+   "id": "SXqXuZoLJen0swWDtd13",
+   "category": "Details",
+   "location": null,
+   "kind": "duty",
+   "title": "Dish: S.Renata",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "end": null,
+   "who": "S.Renata",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "notes": null,
+   "endDate": null,
+   "repeat": null,
+   "start": null,
+   "date": "2027-04-04"
+  },
+  {
+   "id": "TAh8cvxnFAUFmI1AekUO",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "category": "Details",
+   "location": null,
+   "endDate": null,
+   "title": "Dish: S.Joyce",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "kind": "duty",
+   "start": null,
+   "date": "2027-08-15",
+   "repeat": null,
+   "notes": null,
+   "who": "S.Joyce",
+   "end": null
+  },
+  {
+   "id": "tc6NKHhsBRfOni5KcQ3q",
+   "category": "Bible Seminar",
+   "location": null,
+   "start": null,
+   "date": "2027-07-12",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "notes": null,
+   "end": null,
+   "kind": "event",
+   "seriesId": null,
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "who": null,
+   "endDate": "2027-07-16",
+   "title": "Small Group Bible Seminar"
+  },
+  {
+   "id": "TeZg55ayNEbqEmZfe7Cj",
+   "title": "Dish: B.James",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "kind": "duty",
+   "end": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "who": "B.James",
+   "notes": null,
+   "endDate": null,
+   "date": "2027-01-17",
+   "category": "Details",
+   "start": null,
+   "location": null,
+   "repeat": null
+  },
+  {
+   "id": "TFZALOZaX0HiDvIgtV3R",
+   "start": null,
+   "groups": [
+    "YA"
+   ],
+   "notes": null,
+   "allDay": true,
+   "location": "CCC",
+   "category": "Church",
+   "kind": "event",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "repeat": null,
+   "endDate": "2027-11-28",
+   "date": "2027-11-26",
+   "title": "Winter Retreat at CCC",
+   "who": null,
+   "end": null
+  },
+  {
+   "id": "tMBNpV4RijbbxCZQTHRL",
+   "category": "Church",
+   "location": "LA Central Church",
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "who": null,
+   "end": "12:30",
+   "date": "2027-04-04",
+   "start": "11:00",
+   "updatedBy": "noah72496@gmail.com",
+   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Shin)",
+   "endDate": null,
+   "kind": "event",
+   "repeat": null
+  },
+  {
+   "id": "TQ2jMrb4syq4e26MB06X",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-05-16",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Dish: S.Ashley",
+   "endDate": null,
+   "start": null,
+   "end": null,
+   "category": "Details",
+   "who": "S.Ashley",
+   "location": null,
+   "kind": "duty",
+   "repeat": null,
+   "notes": null
+  },
+  {
+   "id": "tsOQI8BPFTZV4zRemNWD",
+   "start": null,
+   "date": "2027-10-25",
+   "allDay": true,
+   "endDate": "2027-10-31",
+   "groups": [
+    "YA"
+   ],
+   "notes": null,
+   "repeat": null,
+   "end": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "location": null,
+   "who": null,
+   "category": "Bible Seminar",
+   "kind": "event",
+   "title": "Grand Bible Seminar"
+  },
+  {
+   "id": "u6rWVNajNN833fJRhlGp",
+   "end": "12:30",
+   "who": null,
+   "location": "LA Central Church",
+   "category": "Church",
+   "date": "2027-12-12",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "title": "Sunday Service (P.Shin)",
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "seriesId": "smx47g3va",
+   "start": "11:00",
+   "endDate": null,
+   "notes": null
+  },
+  {
+   "id": "ueZSbTDPKkxHFvYAAKiF",
+   "end": null,
+   "who": "S.Renata",
+   "endDate": null,
+   "date": "2027-12-05",
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "location": null,
+   "title": "Dish: S.Renata",
+   "category": "Details",
+   "kind": "duty",
+   "repeat": null,
+   "start": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "notes": null
+  },
+  {
+   "id": "UMzX2UBpx4zHnDGXr54D",
+   "who": "S.Liz",
+   "end": null,
+   "notes": null,
+   "date": "2027-11-07",
+   "start": null,
+   "allDay": true,
+   "groups": [
+    "YA"
+   ],
+   "kind": "duty",
+   "location": null,
+   "category": "Details",
+   "repeat": null,
+   "title": "Dish: S.Liz",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "endDate": null
+  },
+  {
+   "id": "UnoHMvnHHmA5gDEidFid",
+   "kind": "event",
+   "notes": null,
+   "repeat": null,
+   "updatedBy": "noah72496@gmail.com",
+   "endDate": null,
+   "seriesId": "smx47g3va",
+   "start": "11:00",
+   "title": "Sunday Service (P.Shin)",
+   "location": "LA Central Church",
+   "end": "12:30",
+   "category": "Church",
+   "groups": [
+    "YA"
+   ],
+   "date": "2027-05-02",
+   "who": null,
+   "allDay": false
+  },
+  {
+   "id": "uQVieTShGOzeA0mb6wd3",
+   "seriesId": "smx47g3va",
+   "endDate": null,
+   "repeat": null,
+   "updatedBy": "noah72496@gmail.com",
+   "title": "Sunday Service (P.Shin)",
+   "kind": "event",
+   "who": null,
+   "date": "2027-12-19",
+   "start": "11:00",
+   "location": "LA Central Church",
+   "end": "12:30",
+   "category": "Church",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "notes": null
+  },
+  {
+   "id": "urpbk1KXRGxNCgcNFf3F",
+   "who": null,
+   "start": null,
+   "end": null,
+   "endDate": "2027-10-14",
+   "repeat": null,
+   "notes": null,
+   "kind": "event",
+   "date": "2027-10-11",
+   "allDay": true,
+   "category": "Church",
+   "groups": [
+    "YA"
+   ],
+   "location": "Kentucky Retreat Center",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Pastors’ Retreat at Kentucky Retreat Center"
+  },
+  {
+   "id": "VJnSzhVpo69t82uDIIRq",
+   "notes": null,
+   "who": "B.Anthony",
+   "end": null,
+   "date": "2027-04-25",
+   "category": "Details",
+   "endDate": null,
+   "repeat": null,
+   "location": null,
+   "start": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "title": "Dish: B.Anthony",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "kind": "duty"
+  },
+  {
+   "id": "VK5Wszg40ogXo6KDJRgI",
+   "notes": null,
+   "repeat": null,
+   "location": null,
+   "category": "Details",
+   "start": null,
+   "endDate": null,
+   "kind": "duty",
+   "title": "Dish: B.Greycin",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "date": "2027-08-22",
+   "end": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "who": "B.Greycin"
+  },
+  {
+   "id": "Vt7PoBjhhVBudqnvLdDa",
+   "category": "Details",
+   "location": "LA Central Church",
+   "title": "Cooking - Faith (B)",
+   "end": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "endDate": null,
+   "who": "Faith Brothers",
+   "kind": "duty",
+   "repeat": {
+    "rule": "w4",
+    "exdates": [],
+    "until": null
+   },
+   "date": "2027-01-16",
+   "notes": null,
+   "allDay": true,
+   "groups": [
+    "Faith"
+   ],
+   "start": null
+  },
+  {
+   "id": "WF7w5IOYLY6qA4IBR5W2",
+   "notes": null,
+   "groups": [
+    "Love"
+   ],
+   "endDate": null,
+   "allDay": true,
+   "date": "2027-01-02",
+   "start": null,
+   "replaces": "c_KDIG4621963554",
+   "title": "Cleaning - Love (B)",
+   "kind": "duty",
+   "category": "Details",
+   "who": "Brothers",
+   "location": null,
+   "end": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "repeat": null
+  },
+  {
+   "id": "WIv4GByAhm4H4R9oIrL2",
+   "repeat": null,
+   "title": "Dish: B.Carlos",
+   "who": "B.Carlos",
+   "kind": "duty",
+   "category": "Details",
+   "end": null,
+   "location": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "start": null,
+   "date": "2027-06-13",
+   "notes": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "endDate": null
+  },
+  {
+   "id": "wTuSofPvU6AtASdXn9Oa",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "start": "13:30",
+   "date": "2027-01-03",
+   "endDate": null,
+   "category": "Details",
+   "notes": null,
+   "location": "LA Central Church",
+   "end": "15:00",
+   "kind": "event",
+   "who": null,
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": {
+    "until": null,
+    "exdates": [],
+    "rule": "mw"
+   },
+   "title": "Fellowship by Languages"
+  },
+  {
+   "id": "X5sYs8HaflrQbskOiqDd",
+   "end": "12:30",
+   "who": null,
+   "kind": "event",
+   "seriesId": "smx47g3va",
+   "title": "Sunday Service (P.Shin)",
+   "updatedBy": "noah72496@gmail.com",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "location": "LA Central Church",
+   "category": "Church",
+   "notes": null,
+   "repeat": null,
+   "date": "2027-06-27",
+   "endDate": null,
+   "start": "11:00"
+  },
+  {
+   "id": "xPr9L16hQQY2l3wIhm81",
+   "location": null,
+   "category": "Details",
+   "notes": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "who": "S.Alice",
+   "start": null,
+   "groups": [
+    "YA"
+   ],
+   "end": null,
+   "date": "2027-10-17",
+   "allDay": true,
+   "endDate": null,
+   "kind": "duty",
+   "title": "Dish: S.Alice",
+   "repeat": null
+  },
+  {
+   "id": "yBReca5ZGDvA1aJ153pF",
+   "end": null,
+   "who": "Love Brothers",
+   "kind": "duty",
+   "title": "Cooking - Love (B)",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "endDate": null,
+   "allDay": true,
+   "groups": [
+    "Love"
+   ],
+   "notes": null,
+   "repeat": {
+    "rule": "w4",
+    "exdates": [],
+    "until": null
+   },
+   "date": "2027-01-23",
+   "location": "LA Central Church",
+   "start": null,
+   "category": "Details"
+  },
+  {
+   "id": "yJyI5aF7RDrf2vYr1YY5",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "kind": "duty",
+   "allDay": true,
+   "title": "Dish: S.Jenni",
+   "groups": [
+    "YA"
+   ],
+   "category": "Details",
+   "endDate": null,
+   "location": null,
+   "end": null,
+   "who": "S.Jenni",
+   "notes": null,
+   "date": "2027-02-14",
+   "start": null,
+   "repeat": null
+  },
+  {
+   "id": "yMb6Q3rikV3D6CS7e6wB",
+   "start": null,
+   "date": "2027-11-14",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "repeat": null,
+   "notes": null,
+   "end": null,
+   "who": "B.Alexis",
+   "category": "Details",
+   "location": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "title": "Dish: B.Alexis",
+   "endDate": null,
+   "kind": "duty"
+  },
+  {
+   "id": "yRWEpRQVElbUeCW6PUHQ",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "start": null,
+   "date": "2027-07-11",
+   "notes": null,
+   "end": null,
+   "category": "Details",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "who": "B.Adam",
+   "location": null,
+   "endDate": null,
+   "title": "Dish: B.Adam",
+   "repeat": null,
+   "kind": "duty"
+  },
+  {
+   "id": "YslNouuvsTzZiLuJlc2D",
+   "category": "Bible Seminar",
+   "notes": null,
+   "updatedBy": "noah72496@gmail.com",
+   "location": "LA Central Church",
+   "groups": [
+    "YA"
+   ],
+   "allDay": true,
+   "endDate": "2027-03-18",
+   "end": null,
+   "who": null,
+   "start": null,
+   "kind": "event",
+   "title": "Small Group Bible Seminar",
+   "date": "2027-03-15",
+   "repeat": null
+  },
+  {
+   "id": "YVQh3sHkzyw5dWMZUtn0",
+   "start": "11:00",
+   "date": "2027-12-05",
+   "seriesId": "smx47g3va",
+   "updatedBy": "noah72496@gmail.com",
+   "repeat": null,
+   "notes": null,
+   "end": "12:30",
+   "who": null,
+   "endDate": null,
+   "groups": [
+    "YA"
+   ],
+   "allDay": false,
+   "category": "Church",
+   "location": "LA Central Church",
+   "title": "Sunday Service (P.Shin)",
+   "kind": "event"
+  },
+  {
+   "id": "ZMHQGBOju1ed5f2nc8K8",
+   "endDate": null,
+   "who": "B.Jason",
+   "end": null,
+   "kind": "duty",
+   "repeat": null,
+   "title": "Dish: B.Jason",
+   "start": null,
+   "updatedBy": "stephen@lacc-ya.bot",
+   "date": "2027-08-01",
+   "location": null,
+   "allDay": true,
+   "category": "Details",
+   "groups": [
+    "YA"
+   ],
+   "notes": null
+  },
+  {
+   "id": "zo8SKvsUF14LgEIdC3KO",
+   "repeat": null,
+   "start": null,
+   "location": null,
+   "category": "Details",
+   "date": "2027-09-26",
+   "endDate": null,
+   "notes": null,
+   "groups": [
+    "YA"
+   ],
+   "title": "Dish: S.Jin",
+   "updatedBy": "stephen@lacc-ya.bot",
+   "allDay": true,
+   "end": null,
+   "kind": "duty",
+   "who": "S.Jin"
+  },
+  {
+   "id": "zqhbmQ3wMazUPorTu5Ko",
+   "category": "Church",
+   "notes": null,
+   "location": "LA Central Church",
+   "date": "2027-06-13",
+   "repeat": null,
+   "start": "11:00",
+   "updatedBy": "noah72496@gmail.com",
+   "title": "Sunday Service (P.Shin)",
+   "groups": [
+    "YA"
+   ],
+   "kind": "event",
+   "allDay": false,
+   "seriesId": "smx47g3va",
+   "who": null,
+   "end": "12:30",
+   "endDate": null
+  },
+  {
+   "id": "zQRqul9uSpNlBtIZRdn8",
+   "start": "11:00",
+   "repeat": null,
+   "endDate": null,
+   "location": "LA Central Church",
+   "category": "Church",
+   "who": null,
+   "end": "12:30",
+   "kind": "event",
+   "updatedBy": "noah72496@gmail.com",
+   "notes": null,
+   "seriesId": "smx47g3va",
+   "date": "2027-10-24",
+   "allDay": false,
+   "groups": [
+    "YA"
+   ],
+   "title": "Sunday Service (P.Shin)"
+  }
+ ],
+ "announcement": {
+  "until": null,
+  "updatedBy": "noah72496@gmail.com",
+  "text": ""
+ }
+}
