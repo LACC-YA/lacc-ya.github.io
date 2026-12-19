@@ -60,7 +60,7 @@ function whenText(ev) {
   let t = fmtDateLong(ev.date);
   if (ev.endDate && ev.endDate !== ev.date) t += ` – ${fmtDateLong(ev.endDate)}`;
   if (!ev.allDay && ev.start) t += ` · ${fmtTime(ev.start)}${ev.end ? " – " + fmtTime(ev.end) : ""}`;
-  else t += " · All day";
+  else if (ev.kind !== "duty") t += " · All day";
   return t;
 }
 
@@ -455,7 +455,7 @@ function listView(c) {
     const sec = el("section", { class: "lday" + (ds === t ? " today" : "") + (ds < t ? " past" : ""), "data-date": ds },
       el("h2", { text: fmtDateLong(ds) + (ds === t ? " · Today" : "") }));
     evs.forEach(ev => sec.append(el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
-      el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
+      el("span", { class: "lt", text: ev.kind === "duty" ? "" : ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
       el("span", { class: "lb" },
         el("span", { class: "ln" }, gdot(ev), ev.title),
         el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who, ev.location].filter(Boolean).join(" · ") })))));
@@ -518,7 +518,7 @@ dlg.addEventListener("click", e => { if (e.target === dlg && downOnBackdrop) clo
 
 function dayRows(evs) {
   return el("div", { class: "daylist" }, evs.map(ev => el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
-    el("span", { class: "lt", text: ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
+    el("span", { class: "lt", text: ev.kind === "duty" ? "" : ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
     el("span", { class: "lb" }, el("span", { class: "ln" }, gdot(ev), ev.title),
       el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who].filter(Boolean).join(" · ") })))));
 }
@@ -736,8 +736,9 @@ function openForm(ev) {
     return el("label", { class: `gpick ${name.toLowerCase() === "ya" ? "ya" : name.toLowerCase()}` }, b, name === "YA" ? "YA (everyone)" : name === "Faith" ? "🕊️ Faith" : "❤️ Love");
   });
   const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
-  const syncTime = () => { timeRow.hidden = f.allDay.checked; };
-  f.allDay.addEventListener("change", syncTime); syncTime();
+  const allDayLbl = el("label", { class: "check" }, f.allDay, "All day");
+  const syncTime = () => { const duty = f.kind.value === "duty"; allDayLbl.hidden = duty; timeRow.hidden = duty || f.allDay.checked; };
+  f.allDay.addEventListener("change", syncTime); f.kind.addEventListener("change", syncTime); syncTime();
 
   const legacy = editing && !isOcc ? legacySeries(ev) : [];
   const isLegacy = legacy.length > 1;
@@ -783,6 +784,7 @@ function openForm(ev) {
     };
     if (!data.title) return showErr("Add a title.");
     if (!data.allDay && !data.start) data.allDay = true;
+    if (data.kind === "duty") Object.assign(data, { allDay: true, start: null, end: null }); // a duty is just a thing for that day
     const repeat = f.repeat.value === "none" ? null : {
       rule: f.repeat.value, until: f.ends.value === "on" ? f.until.value || null : null, exdates: []
     };
@@ -829,7 +831,7 @@ function openForm(ev) {
     field("Who (for duties)", f.who, "wide"),
     el("div", { class: "f wide" }, el("span", { text: "Group" }), el("div", { class: "gpicks" }, gBoxes)),
     el("div", { class: "row" }, field("Date", f.date), field("End date (multi-day)", f.endDate)),
-    el("label", { class: "check" }, f.allDay, "All day"),
+    allDayLbl,
     timeRow,
     field("Location", f.location, "wide"),
     field("Notes", f.notes, "wide"),
@@ -1209,7 +1211,7 @@ function histWhen(e) {
 // what changed between two versions of an event, as short "Field: old → new" lines
 function histDiff(b, a) {
   const out = [], short = d => d ? fmtDateLong(d).replace(/, \d{4}$/, "") : "none";
-  const t = e => e.allDay || !e.start ? "all day" : fmtTime(e.start, true) + (e.end ? "–" + fmtTime(e.end, true) : "");
+  const t = e => e.kind === "duty" ? "" : e.allDay || !e.start ? "all day" : fmtTime(e.start, true) + (e.end ? "–" + fmtTime(e.end, true) : "");
   const rep = e => e.repeat && e.repeat.rule && e.repeat.rule !== "none" ? repeatLabel(e.repeat.rule, e.date).toLowerCase() + (e.repeat.until ? " until " + short(e.repeat.until) : "") : "doesn't repeat";
   const same = (x, y) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null);
   if (!same(b.title, a.title)) out.push(`Title: “${b.title || ""}” → “${a.title || ""}”`);
