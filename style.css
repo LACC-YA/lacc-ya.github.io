@@ -745,20 +745,6 @@ html[data-theme="dark"].try-solidbar .toolbar { background: #121c2e !important; 
 html.try-solidbar .topbar { background: #0b3d6b !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html[data-theme="dark"].try-solidbar .topbar { background: #081c36 !important; }
 
-/* ---------- Groups: All YA (no dot), YA, CM, Church, Faith, Love ---------- */
-:root { --yag: #1863b0; --yag-bg: #e6f0fb; --cm: #94600a; --cm-bg: #fbf0dc; --church: #a8323f; --church-bg: #fbe8ea; }
-html[data-theme="dark"] { --yag: #6fb1f2; --yag-bg: #14304f; --cm: #f0b45a; --cm-bg: #3a2a10; --church: #f08a96; --church-bg: #3d1a20; }
-.gdot.yag { background: var(--yag); } .gdot.cm { background: var(--cm); } .gdot.church { background: var(--church); }
-.gdot + .gdot { margin-left: -3px; }
-.chip.yag.on { background: var(--yag) !important; border-color: var(--yag) !important; color: #fff; }
-.chip.cm.on { background: var(--cm) !important; border-color: var(--cm) !important; color: #fff; }
-.chip.church.on { background: var(--church) !important; border-color: var(--church) !important; color: #fff; }
-html[data-theme="dark"] .chip.yag.on, html[data-theme="dark"] .chip.cm.on, html[data-theme="dark"] .chip.church.on { color: #0b1322; }
-.gpick.yag { border-color: var(--yag); } .gpick.cm { border-color: var(--cm); } .gpick.church { border-color: var(--church); }
-.tagline.yag .gtag { background: var(--yag-bg); color: var(--yag); }
-.tagline.cm .gtag { background: var(--cm-bg); color: var(--cm); }
-.tagline.church .gtag { background: var(--church-bg); color: var(--church); }
-
 /* ---------- Print: one clean white page (no screen logo layers, no translucent boxes) ---------- */
 @media print {
   html, body, html[data-theme="dark"] body { background: #fff !important; }

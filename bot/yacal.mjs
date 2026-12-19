@@ -21,7 +21,7 @@ const PROJECT = "lacc-ya-calendar", API_KEY = "AIzaSyAXdWH9ZLdZOnlZHGbVn3HZ3syfK
 const SITE = "https://lacc-ya.github.io";
 const DB = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 const CATEGORIES = ["Bible Seminar", "Church", "Young Adults", "Details", "STAFF"];
-const GROUPS = ["YA", "YAG", "CM", "Church", "Faith", "Love"]; // YA = All YA (everyone), YAG = YA group, CM = College Ministry
+const GROUPS = ["YA", "Faith", "Love"];
 const RULES = { d1: "every day", w1: "every week", w2: "every 2 weeks", w3: "every 3 weeks", w4: "every 4 weeks", m1: "every month (same date)", mw: "every month (same weekday, e.g. 2nd Sat)", y1: "every year" };
 const FIELDS = ["title", "date", "endDate", "allDay", "start", "end", "groups", "kind", "category", "who", "location", "notes", "repeat"];
 
