@@ -754,3 +754,17 @@ html[data-theme="dark"].try-solidbar .topbar { background: #081c36 !important; }
   .print-area .bg.today:not(.out) { background: #eef6fc !important; }
   .print-area .month.pcolor { background: #fff !important; box-shadow: none !important; }
 }
+
+/* ---------- Print layout: rounded banner card, rounded calendar card, key along the bottom ---------- */
+@media print {
+  html .print-area .topbar.ptop { border-radius: 14px !important; margin: 0 0 8px !important; padding: 10px 16px !important; }
+  html .print-area .month.pcolor { border-radius: 14px !important; border: 1px solid #dfe4ec !important; overflow: hidden; }
+  .print-area .pkey { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin: 8px 0 0; padding: 6px 12px;
+    font-size: 9px; color: #3d4558; border: 1px solid #dfe4ec; border-radius: 999px; }
+  .print-area .pkey > span { display: inline-flex; align-items: center; gap: 5px; }
+  .print-area .pkey b { font-weight: 700; color: #1c2233; }
+  .print-area .pk-sw { width: 16px; height: 9px; border-radius: 3px; display: inline-block; }
+  .print-area .pkey .gdot { width: 7px; height: 7px; margin: 0; display: inline-block; }
+  .print-area .pk-gap { width: 1px; height: 12px; background: #dfe4ec; }
+  .print-area .pk-muted { color: #6a7187; }
+}

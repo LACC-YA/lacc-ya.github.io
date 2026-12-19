@@ -1332,6 +1332,18 @@ function printMonth() {
   forceLight = true;
   try { buildPrint(); } finally { forceLight = false; }
 }
+// the key under the printed month: what each color, dot and italic line means
+function printKey() {
+  const sw = c => el("i", { class: "pk-sw", style: `background:${colorsOf(c).bg};${colorsOf(c).bg.toLowerCase() === "#ffffff" ? "border:1px solid #c9ced9" : ""}` });
+  return el("div", { class: "pkey" },
+    el("b", { text: "Key" }),
+    CATEGORIES.map(c => el("span", {}, sw(c), c.name)),
+    el("span", { class: "pk-gap" }),
+    el("span", {}, el("i", { class: "gdot faith" }), "Faith"),
+    el("span", {}, el("i", { class: "gdot love" }), "Love"),
+    el("span", { class: "pk-muted", text: "No dot = All YA" }),
+    el("span", {}, el("em", { text: "Italic" }), " = duty"));
+}
 function buildPrint() {
   // looks like the screen: header with logo, the colored month grid and the legend (no toolbar or filters)
   const c = state.cursor;
@@ -1348,7 +1360,7 @@ function buildPrint() {
         el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "Young Adult · Faith · Love" + (filters ? " · " + filters : "") }))),
       el("div", { class: "pmonth", text: `${MONTHS[c.getMonth()]} ${c.getFullYear()}` })),
     grid,
-    document.querySelector(".legend").cloneNode(true));
+    printKey());
   const img = $("#printArea .logo");
   // the printout is always light: switch the page to light while printing, then put the theme back
   const go = () => {
