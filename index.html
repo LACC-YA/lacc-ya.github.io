@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=202612190158">
+  <link rel="stylesheet" href="style.css?v=202612190203">
 </head>
 <body>
 <div class="sticky-head">
@@ -26,7 +26,7 @@
     <img class="logo" src="logo.svg" alt="JBCH logo" width="44" height="42">
     <div>
     <h1>LA Central Young Adult Calendar</h1>
-    <span class="sub">Young Adult · Faith · Love</span>
+    <span class="sub">All YA · YA · CM · Church · Faith · Love</span>
     </div>
   </div>
   <div class="top-right"><button id="themeBtn" class="theme-btn" aria-label="Switch light or dark mode"></button><div class="auth" id="auth"></div></div>
@@ -57,6 +57,10 @@
         <div class="keyrow"><i class="sw" style="background:#5b4bb7"></i>STAFF</div>
         <div class="keyrow"><i class="sw sw-plain"></i>Details (plain text)</div>
         <div class="ddsec">Groups</div>
+        <div class="keyrow"><i class="sw sw-none"></i>No dot = All YA</div>
+        <div class="keyrow"><i class="gdot yag"></i>YA</div>
+        <div class="keyrow"><i class="gdot cm"></i>CM (College Ministry)</div>
+        <div class="keyrow"><i class="gdot church"></i>Church</div>
         <div class="keyrow"><i class="gdot faith"></i>Faith</div>
         <div class="keyrow"><i class="gdot love"></i>Love</div>
         <div class="keyrow"><i class="sw sw-none"></i><span><em>Italic</em> text = a duty</span></div>
@@ -68,6 +72,9 @@
         <div class="ddsec">Show</div>
         <div class="filters" role="group" aria-label="Group filter">
           <button data-group="all" class="chip on">All</button>
+          <button data-group="YAG" class="chip yag">YA</button>
+          <button data-group="CM" class="chip cm">CM</button>
+          <button data-group="Church" class="chip church">Church</button>
           <button data-group="Faith" class="chip faith">🕊️ Faith</button>
           <button data-group="Love" class="chip love">❤️ Love</button>
         </div>
@@ -111,6 +118,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612190158"></script>
+<script type="module" src="app.js?v=202612190203"></script>
 </body>
 </html>

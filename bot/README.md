@@ -33,7 +33,7 @@ Add `--dry` to `add`, `edit` or `delete` to see what would be written without wr
 - `title` (required), `date` YYYY-MM-DD (required), `endDate` for multi-day events
 - `start`, `end`: 24-hour `HH:MM`. Leave out `start` for an all-day event
 - `category`: `Bible Seminar`, `Church`, `Young Adults`, `Details`, `STAFF`
-- `groups`: any of `YA`, `Faith`, `Love` (default `["YA"]`)
+- `groups`: `YA` = All YA (everyone, the default), `YAG` = the YA group, `CM` = College Ministry, `Church` = church-wide, `Faith`, `Love`. Use `["YA"]` alone for everyone, or any mix of the others, e.g. `["YAG","CM"]`
 - `kind`: `event` (default) or `duty` (someone's assignment, e.g. cleaning; category `Details`)
 - `who`, `location`, `notes`: text
 - `repeat`: `{"rule": "w1", "until": "2027-06-30"}`, or `"until": null` for never-ending.

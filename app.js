@@ -1,4 +1,4 @@
-// LACC YA Calendar — shared calendar for YA, Faith and Love.
+// LACC YA Calendar — shared calendar for All YA, YA, CM (College Ministry), Church, Faith and Love.
 // Everyone can view. Signed-in editors (owner + emails in config/editors) can change events.
 
 const OWNER = "noah72496@gmail.com";
@@ -11,12 +11,22 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=202612161100";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=202612190201";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar"]);
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
-const GROUPS = ["YA", "Faith", "Love"];
+// Groups. "YA" is stored for everyone (shown as "All YA"); "YAG" is the YA group itself, "CM" College Ministry.
+const GROUP_DEFS = [
+  { id: "YA", label: "All YA", cls: "ya", short: "All" },
+  { id: "YAG", label: "YA", cls: "yag", short: "YA" },
+  { id: "CM", label: "CM", cls: "cm", short: "CM" },
+  { id: "Church", label: "Church", cls: "church", short: "Ch" },
+  { id: "Faith", label: "Faith", cls: "faith", short: "F", emoji: "🕊️ " },
+  { id: "Love", label: "Love", cls: "love", short: "L", emoji: "❤️ " },
+];
+const GROUPS = GROUP_DEFS.map(g => g.id);
+const gdef = id => GROUP_DEFS.find(g => g.id === id);
 const CATEGORIES = [ // display order everywhere; d* = dark mode colors (white text passes contrast on all fills)
   { name: "Bible Seminar", bg: "#2e7d4f", fg: "#ffffff", accent: "#1f5c39", dbg: "#2e7d4f", dfg: "#ffffff", dac: "#5fbf86" },
   { name: "Church", bg: "#b03a48", fg: "#ffffff", accent: "#852a36", dbg: "#b03a48", dfg: "#ffffff", dac: "#e07a87" },
@@ -102,16 +112,14 @@ const isOwner = () => !!state.user && state.user.email?.toLowerCase() === OWNER;
 const isEditor = () => isOwner() || (!!state.user && state.editors.includes(state.user.email?.toLowerCase()));
 
 // ---------- event logic ----------
-function groupKey(ev) {
-  const g = ev.groups || [];
-  if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return "ya";
-  return g.includes("Faith") ? "faith" : "love";
+// the specific groups an event is for ([] = everyone)
+function groupsOf(ev) {
+  const g = (ev.groups || []).filter(x => gdef(x));
+  return !g.length || g.includes("YA") ? [] : g;
 }
-function groupLabel(ev) {
-  const g = ev.groups || [];
-  if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return "YA";
-  return g.join(" · ");
-}
+function groupKey(ev) { const g = groupsOf(ev); return g.length === 1 ? gdef(g[0]).cls : g.length ? "multi" : "ya"; }
+function groupLabel(ev) { const g = groupsOf(ev); return g.length ? g.map(x => gdef(x).label).join(" · ") : "All YA"; }
+function groupTag(ev) { const g = groupsOf(ev); return g.length ? g.map(x => gdef(x).short).join("/") : "All"; }
 function visible(ev) {
   if (state.dutiesOnly && ev.kind !== "duty") return false;
   if (state.hiddenCats.has(catOf(ev))) return false;
@@ -292,7 +300,7 @@ function render() {
   }
 }
 
-function gdot(ev) { const g = groupKey(ev); return g === "ya" ? null : el("i", { class: "gdot " + g, title: g === "faith" ? "Faith" : "Love" }); }
+function gdot(ev) { const g = groupsOf(ev); return g.length ? g.map(x => el("i", { class: "gdot " + gdef(x).cls, title: gdef(x).label })) : null; }
 
 function chip(ev, compact) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
@@ -339,7 +347,7 @@ function weekRow(days, o) {
     const style = `grid-column:${p.s + 1} / ${p.e + 2};grid-row:${p.lane + 2};${catVars(ev)}`;
     const cls = `ev span${ev.kind === "duty" ? " is-duty" : ""}${p.cl ? " cl" : ""}${p.cr ? " cr" : ""}`;
     row.append(o.print
-      ? el("div", { class: "pl " + cls, style }, el("b", { text: `[${{ ya: "YA", faith: "F", love: "L" }[groupKey(ev)]}] ` }), time, ev.title)
+      ? el("div", { class: "pl " + cls, style }, el("b", { text: `[${groupTag(ev)}] ` }), time, ev.title)
       : draggable(ev, el("button", { class: cls, style, title: ev.title, onclick: e => { e.stopPropagation(); if (Date.now() < noClickUntil) return; openEvent(ev); } },
           p.cl ? el("span", { class: "arr", text: "◂ " }) : null, gdot(ev), time ? el("span", { class: "t", text: time }) : null,
           el("span", { class: "n", text: ev.title }), p.cr ? el("span", { class: "arr r", text: " ▸" }) : null)));
@@ -436,7 +444,7 @@ addEventListener("scroll", () => {
 }, { passive: true });
 
 function printLine(ev) {
-  const tag = { ya: "YA", faith: "F", love: "L" }[groupKey(ev)];
+  const tag = groupTag(ev);
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return el("div", { class: `pl ${ev.kind === "duty" ? "is-duty" : ""}` },
     el("b", { text: `[${tag}] ` }), time, ev.title, ev.who ? el("span", { class: "who", text: " — " + ev.who }) : null);
@@ -733,7 +741,12 @@ function openForm(ev) {
   const gBoxes = GROUPS.map(name => {
     const b = el("input", { type: "checkbox", value: name });
     b.checked = g.has(name);
-    return el("label", { class: `gpick ${name.toLowerCase() === "ya" ? "ya" : name.toLowerCase()}` }, b, name === "YA" ? "YA (everyone)" : name === "Faith" ? "🕊️ Faith" : "❤️ Love");
+    const d = gdef(name);
+    b.addEventListener("change", () => { // "All YA" and specific groups don't mix
+      if (!b.checked) return;
+      gBoxes.forEach(l => { const o = l.querySelector("input"); if (o !== b && (name === "YA" || o.value === "YA")) o.checked = false; });
+    });
+    return el("label", { class: `gpick ${d.cls}` }, b, (d.emoji || "") + d.label);
   });
   const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
   const allDayLbl = el("label", { class: "check" }, f.allDay, "All day");
@@ -938,7 +951,7 @@ function parseBulk(text) {
     const p = line.split("|").map(s => s.trim());
     const date = parseLooseDate(p[0], yr);
     if (!date || !p[1]) { bad.push(idx + 1); return; }
-    const groups = (p[2] || "YA").split(/[,/&]| and /i).map(s => s.trim()).map(s => GROUPS.find(G => G.toLowerCase() === s.toLowerCase())).filter(Boolean);
+    const groups = (p[2] || "All YA").split(/[,/&]| and /i).map(s => s.trim().toLowerCase()).map(s => s === "all" || s === "everyone" ? "YA" : GROUP_DEFS.find(G => G.label.toLowerCase() === s)?.id).filter(Boolean);
     const who = p[3] || null;
     const tm = parseLooseTimes(p[4] || "");
     rows.push({ title: p[1].slice(0, 200), date, endDate: null, groups: groups.length ? groups : ["YA"], who, kind: who ? "duty" : "event", category: who ? "Details" : "Young Adults",
@@ -966,7 +979,7 @@ function parseLooseTimes(s) {
   return { start: parts[0] ? one(parts[0], endAp || null) : null, end: parts[1] ? one(parts[1], null) : null };
 }
 function openBulk() {
-  const ta = el("textarea", { rows: 9, class: "mono", placeholder: "12/5 | Cooking – Faith (B) | Faith | B.Noah, B.Daniel\n12/5 | Saturday Fellowship | YA | | 5pm-8pm\n12/12 | Cleaning – Love (S) | Love | S.Grace, S.Hannah" });
+  const ta = el("textarea", { rows: 9, class: "mono", placeholder: "12/5 | Cooking – Faith (B) | Faith | B.Noah, B.Daniel\n12/5 | Saturday Fellowship | All YA | | 5pm-8pm\n12/9 | College Bible Study | CM | | 7pm\n12/12 | Cleaning – Love (S) | Love | S.Grace, S.Hannah" });
   const prev = el("p", { class: "muted" });
   const go = el("button", { class: "btn primary", text: "Add events", disabled: true });
   const update = () => {
@@ -982,7 +995,7 @@ function openBulk() {
   });
   openDialog(
     el("h2", { text: "Bulk add" }),
-    el("p", { class: "muted", text: "One per line:  date | title | group | who | time.  Group is YA, Faith or Love (or Faith, Love). Lines with a 'who' become duties. Leave time blank for all day." }),
+    el("p", { class: "muted", text: "One per line:  date | title | group | who | time.  Group is All YA, YA, CM, Church, Faith or Love (several: Faith, Love). Lines with a 'who' become duties. Leave time blank for all day." }),
     ta, prev, el("div", { class: "actions" }, go, el("button", { class: "btn", onclick: () => closeDialog(), text: "Cancel" })));
 }
 
@@ -1340,17 +1353,22 @@ function buildPrint() {
   const grid = el("div", { class: "month pcolor" }, el("div", { class: "dowrow" }, DOW.map(d => el("div", { class: "dow", text: d }))));
   grid.style.setProperty("--ph", (6.4 / weeks).toFixed(2) + "in");
   for (let w = 0; w < weeks; w++) grid.append(weekRow(Array.from({ length: 7 }, (_, i) => addDays(start, w * 7 + i)), { month: c.getMonth(), limit: 0, still: true }));
-  const filters = [state.group !== "all" ? state.group + " + YA" : null, state.dutiesOnly ? "Duties only" : null,
+  const filters = [state.group !== "all" ? gdef(state.group).label + " + All YA" : null, state.dutiesOnly ? "Duties only" : null,
     state.hiddenCats.size ? "Showing: " + CATEGORIES.filter(x => !state.hiddenCats.has(x.name)).map(x => x.name).join(", ") : null].filter(Boolean).join(" · ");
   $("#printArea").replaceChildren(
     el("header", { class: "topbar ptop" },
       el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.svg", alt: "" }),
-        el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "Young Adult · Faith · Love" + (filters ? " · " + filters : "") }))),
+        el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "All YA · YA · CM · Church · Faith · Love" + (filters ? " · " + filters : "") }))),
       el("div", { class: "pmonth", text: `${MONTHS[c.getMonth()]} ${c.getFullYear()}` })),
     grid,
     document.querySelector(".legend").cloneNode(true));
   const img = $("#printArea .logo");
-  const go = () => window.print();
+  // the printout is always light: switch the page to light while printing, then put the theme back
+  const go = () => {
+    const root = document.documentElement, was = root.dataset.theme;
+    if (was === "dark") { root.dataset.theme = "light"; addEventListener("afterprint", () => { root.dataset.theme = was; }, { once: true }); }
+    window.print();
+  };
   img.complete ? go() : (img.onload = img.onerror = go);
 }
 
