@@ -815,3 +815,4 @@ html[data-theme="dark"] .popt.on { background: rgba(58,166,230,.45) !important; 
   .ddpanel.pyears .popt { flex: 1 0 28%; }
 }
 @media (max-width: 640px) { .ddpanel.pgrid, .ddpanel.pyears { position: fixed; left: 12px; right: 12px; width: auto; } }
+@media (max-width: 640px) { .ddpanel.narrow { left: auto; right: 12px; width: min(260px, calc(100vw - 24px)); transform-origin: top right; } }
