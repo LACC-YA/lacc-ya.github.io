@@ -25,15 +25,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:c_KDIG3806327304@lacc-ya.github.io
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20260821
-DTEND;VALUE=DATE:20260822
-SUMMARY:Wedding Rehearsal
-DESCRIPTION:Category: Details
-CATEGORIES:Details
-END:VEVENT
-BEGIN:VEVENT
 UID:c_KDIG2031032629@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20260822
@@ -1380,6 +1371,16 @@ DESCRIPTION:Category: Church\nEng: S. Christiana
 CATEGORIES:Church
 END:VEVENT
 BEGIN:VEVENT
+UID:ZFqkGrQ8p70WpqIG3wWd@lacc-ya.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=America/Los_Angeles:20261222T210000
+DTEND;TZID=America/Los_Angeles:20261222T220000
+SUMMARY:Virtual Staff Meeting
+DESCRIPTION:Category: STAFF
+LOCATION:Virtual
+CATEGORIES:STAFF
+END:VEVENT
+BEGIN:VEVENT
 UID:c_KDIG2030736986@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20261223T193000
@@ -1548,23 +1549,21 @@ LOCATION:LA Central Church
 CATEGORIES:Young Adults
 END:VEVENT
 BEGIN:VEVENT
-UID:20mQ51B8ChUCJGP9CTkf@2027-01-09@lacc-ya.github.io
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
-LOCATION:LA Central Church
-CATEGORIES:Details
-END:VEVENT
-BEGIN:VEVENT
-UID:gC6HZlicczHrxDo5Nb6L@2027-01-09@lacc-ya.github.io
+UID:a33WOi0NdDgH8FaJPtlx@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Cooking - Faith (S)
 DESCRIPTION:Who: Faith Sisters\nCategory: Details
-LOCATION:LA Central Church
+CATEGORIES:Details
+END:VEVENT
+BEGIN:VEVENT
+UID:KtgQ5dyjNZfPDECuA9HB@lacc-ya.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -1610,40 +1609,10 @@ BEGIN:VEVENT
 UID:DkKGfxdx6vz6GlLLHKNF@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
 SUMMARY:Grand Bible Seminar (KR-P.Pedro / SPA-E.Jonas / ENG-E.Shin)
 DESCRIPTION:Category: Bible Seminar
 CATEGORIES:Bible Seminar
-END:VEVENT
-BEGIN:VEVENT
-UID:jfctR0orJxYw8Hnk66e2@2027-01-16@lacc-ya.github.io
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
-LOCATION:LA Central Church
-CATEGORIES:Details
-END:VEVENT
-BEGIN:VEVENT
-UID:Vt7PoBjhhVBudqnvLdDa@2027-01-16@lacc-ya.github.io
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
-LOCATION:LA Central Church
-CATEGORIES:Details
-END:VEVENT
-BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-01-16@lacc-ya.github.io
-DTSTAMP:20260101T000000Z
-DTSTART;TZID=America/Los_Angeles:20270116T193000
-DTEND;TZID=America/Los_Angeles:20270116T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
-DESCRIPTION:Category: Young Adults
-LOCATION:LA Central Church
-CATEGORIES:Young Adults
 END:VEVENT
 BEGIN:VEVENT
 UID:TeZg55ayNEbqEmZfe7Cj@lacc-ya.github.io
@@ -1709,8 +1678,8 @@ UID:LclcjOlTNHozv34nFKBl@2027-01-23@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -1719,17 +1688,17 @@ UID:yBReca5ZGDvA1aJ153pF@2027-01-23@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-01-23@lacc-ya.github.io
+UID:lTdzLz7HOKq7vmrd9qq8@2027-01-23@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270123T193000
-DTEND;TZID=America/Los_Angeles:20270123T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270123T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -1788,8 +1757,8 @@ UID:4rGAOZZB4Y0HkBcP9y8f@2027-01-30@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -1798,17 +1767,17 @@ UID:ckX6FLI7WlJlwiWVsOiB@2027-01-30@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:GO1eSYbQBe76CPdpNNTu@lacc-ya.github.io
+UID:4owHaS5g6FbEYb83aMZw@2027-01-30@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270130T193000
-DTEND;TZID=America/Los_Angeles:20270130T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270130T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -1867,8 +1836,8 @@ UID:20mQ51B8ChUCJGP9CTkf@2027-02-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -1877,17 +1846,17 @@ UID:gC6HZlicczHrxDo5Nb6L@2027-02-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-02-06@lacc-ya.github.io
+UID:lTdzLz7HOKq7vmrd9qq8@2027-02-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270206T193000
-DTEND;TZID=America/Los_Angeles:20270206T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270206T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -1956,8 +1925,8 @@ UID:jfctR0orJxYw8Hnk66e2@2027-02-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -1966,17 +1935,17 @@ UID:Vt7PoBjhhVBudqnvLdDa@2027-02-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-02-13@lacc-ya.github.io
+UID:4owHaS5g6FbEYb83aMZw@2027-02-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270213T193000
-DTEND;TZID=America/Los_Angeles:20270213T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270213T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2045,8 +2014,8 @@ UID:LclcjOlTNHozv34nFKBl@2027-02-20@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2055,17 +2024,17 @@ UID:yBReca5ZGDvA1aJ153pF@2027-02-20@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-02-20@lacc-ya.github.io
+UID:lTdzLz7HOKq7vmrd9qq8@2027-02-20@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270220T193000
-DTEND;TZID=America/Los_Angeles:20270220T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270220T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2144,8 +2113,8 @@ UID:4rGAOZZB4Y0HkBcP9y8f@2027-02-27@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2154,17 +2123,17 @@ UID:ckX6FLI7WlJlwiWVsOiB@2027-02-27@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-02-27@lacc-ya.github.io
+UID:4owHaS5g6FbEYb83aMZw@2027-02-27@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270227T193000
-DTEND;TZID=America/Los_Angeles:20270227T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270227T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2233,8 +2202,8 @@ UID:20mQ51B8ChUCJGP9CTkf@2027-03-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2243,17 +2212,17 @@ UID:gC6HZlicczHrxDo5Nb6L@2027-03-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-03-06@lacc-ya.github.io
+UID:lTdzLz7HOKq7vmrd9qq8@2027-03-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270306T193000
-DTEND;TZID=America/Los_Angeles:20270306T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270306T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2312,8 +2281,8 @@ UID:jfctR0orJxYw8Hnk66e2@2027-03-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2322,17 +2291,17 @@ UID:Vt7PoBjhhVBudqnvLdDa@2027-03-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-03-13@lacc-ya.github.io
+UID:4owHaS5g6FbEYb83aMZw@2027-03-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270313T193000
-DTEND;TZID=America/Los_Angeles:20270313T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270313T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2411,8 +2380,8 @@ UID:LclcjOlTNHozv34nFKBl@2027-03-20@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2431,20 +2400,10 @@ UID:yBReca5ZGDvA1aJ153pF@2027-03-20@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
-END:VEVENT
-BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-03-20@lacc-ya.github.io
-DTSTAMP:20260101T000000Z
-DTSTART;TZID=America/Los_Angeles:20270320T193000
-DTEND;TZID=America/Los_Angeles:20270320T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
-DESCRIPTION:Category: Young Adults
-LOCATION:LA Central Church
-CATEGORIES:Young Adults
 END:VEVENT
 BEGIN:VEVENT
 UID:lBKIValSzAGsqNgSGsXJ@lacc-ya.github.io
@@ -2509,8 +2468,8 @@ UID:4rGAOZZB4Y0HkBcP9y8f@2027-03-27@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2519,13 +2478,13 @@ UID:ckX6FLI7WlJlwiWVsOiB@2027-03-27@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-03-27@lacc-ya.github.io
+UID:GO1eSYbQBe76CPdpNNTu@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270327T193000
 DTEND;TZID=America/Los_Angeles:20270327T213000
@@ -2598,8 +2557,8 @@ UID:20mQ51B8ChUCJGP9CTkf@2027-04-03@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2608,17 +2567,17 @@ UID:gC6HZlicczHrxDo5Nb6L@2027-04-03@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-04-03@lacc-ya.github.io
+UID:kVPoJgviHjoeuEpM2TtD@2027-04-03@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270403T193000
-DTEND;TZID=America/Los_Angeles:20270403T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270403T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2677,8 +2636,8 @@ UID:jfctR0orJxYw8Hnk66e2@2027-04-10@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2687,17 +2646,17 @@ UID:Vt7PoBjhhVBudqnvLdDa@2027-04-10@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-04-10@lacc-ya.github.io
+UID:fQ32uEgN0qLrXfoxSHcJ@2027-04-10@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270410T193000
-DTEND;TZID=America/Los_Angeles:20270410T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270410T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2766,8 +2725,8 @@ UID:LclcjOlTNHozv34nFKBl@2027-04-17@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2776,17 +2735,17 @@ UID:yBReca5ZGDvA1aJ153pF@2027-04-17@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-04-17@lacc-ya.github.io
+UID:kVPoJgviHjoeuEpM2TtD@2027-04-17@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270417T193000
-DTEND;TZID=America/Los_Angeles:20270417T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270417T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2825,8 +2784,8 @@ UID:4rGAOZZB4Y0HkBcP9y8f@2027-04-24@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2835,17 +2794,17 @@ UID:ckX6FLI7WlJlwiWVsOiB@2027-04-24@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-04-24@lacc-ya.github.io
+UID:fQ32uEgN0qLrXfoxSHcJ@2027-04-24@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270424T193000
-DTEND;TZID=America/Los_Angeles:20270424T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270424T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2914,8 +2873,8 @@ UID:20mQ51B8ChUCJGP9CTkf@2027-05-01@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -2924,17 +2883,17 @@ UID:gC6HZlicczHrxDo5Nb6L@2027-05-01@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-05-01@lacc-ya.github.io
+UID:kVPoJgviHjoeuEpM2TtD@2027-05-01@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270501T193000
-DTEND;TZID=America/Los_Angeles:20270501T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270501T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -2993,8 +2952,8 @@ UID:jfctR0orJxYw8Hnk66e2@2027-05-08@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -3003,17 +2962,17 @@ UID:Vt7PoBjhhVBudqnvLdDa@2027-05-08@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-05-08@lacc-ya.github.io
+UID:fQ32uEgN0qLrXfoxSHcJ@2027-05-08@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270508T193000
-DTEND;TZID=America/Los_Angeles:20270508T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270508T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3101,8 +3060,8 @@ UID:LclcjOlTNHozv34nFKBl@2027-05-15@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -3111,17 +3070,17 @@ UID:yBReca5ZGDvA1aJ153pF@2027-05-15@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-05-15@lacc-ya.github.io
+UID:kVPoJgviHjoeuEpM2TtD@2027-05-15@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270515T193000
-DTEND;TZID=America/Los_Angeles:20270515T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270515T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3180,8 +3139,8 @@ UID:4rGAOZZB4Y0HkBcP9y8f@2027-05-22@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270522
 DTEND;VALUE=DATE:20270523
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
@@ -3199,17 +3158,17 @@ UID:ckX6FLI7WlJlwiWVsOiB@2027-05-22@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270522
 DTEND;VALUE=DATE:20270523
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-05-22@lacc-ya.github.io
+UID:fQ32uEgN0qLrXfoxSHcJ@2027-05-22@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270522T193000
-DTEND;TZID=America/Los_Angeles:20270522T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270522T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3308,8 +3267,8 @@ UID:Cj4Vwl8ZdQEn91tCGOHA@2027-06-05@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3317,12 +3276,12 @@ UID:GFCQIeZltWwP3gEym0aC@2027-06-05@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-06-05@lacc-ya.github.io
+UID:GnBVgmIvzmKE1JQKmDIs@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270605T193000
 DTEND;TZID=America/Los_Angeles:20270605T213000
@@ -3395,8 +3354,8 @@ UID:qjgDSG1XXulgZTYwZNmH@2027-06-12@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3404,16 +3363,16 @@ UID:rHDbVXqV9z9YbJziktac@2027-06-12@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-06-12@lacc-ya.github.io
+UID:fZPdqo0kHlq3ohLzigJ7@2027-06-12@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270612T193000
-DTEND;TZID=America/Los_Angeles:20270612T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270612T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3472,8 +3431,8 @@ UID:KYGoLBYZC7vXOQtaPLxw@2027-06-19@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270620
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3481,16 +3440,16 @@ UID:vG971YXkXVJKwJibqSeJ@2027-06-19@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270620
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-06-19@lacc-ya.github.io
+UID:HO0IpUcLtOHpRBnuhb3Z@2027-06-19@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270619T193000
-DTEND;TZID=America/Los_Angeles:20270619T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270619T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3559,8 +3518,8 @@ UID:eM4p0gJPb0WTBbtVY3Hk@2027-06-26@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270627
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3568,16 +3527,16 @@ UID:GL1VmFVvLifiBEtYBYWa@2027-06-26@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270627
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-06-26@lacc-ya.github.io
+UID:fZPdqo0kHlq3ohLzigJ7@2027-06-26@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270626T193000
-DTEND;TZID=America/Los_Angeles:20270626T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270626T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3645,8 +3604,8 @@ UID:Cj4Vwl8ZdQEn91tCGOHA@2027-07-03@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270704
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3654,16 +3613,16 @@ UID:GFCQIeZltWwP3gEym0aC@2027-07-03@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270704
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-07-03@lacc-ya.github.io
+UID:HO0IpUcLtOHpRBnuhb3Z@2027-07-03@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270703T193000
-DTEND;TZID=America/Los_Angeles:20270703T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270703T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3732,8 +3691,8 @@ UID:qjgDSG1XXulgZTYwZNmH@2027-07-10@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270711
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3741,16 +3700,16 @@ UID:rHDbVXqV9z9YbJziktac@2027-07-10@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270711
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-07-10@lacc-ya.github.io
+UID:fZPdqo0kHlq3ohLzigJ7@2027-07-10@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270710T193000
-DTEND;TZID=America/Los_Angeles:20270710T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270710T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3818,8 +3777,8 @@ UID:KYGoLBYZC7vXOQtaPLxw@2027-07-17@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3827,16 +3786,16 @@ UID:vG971YXkXVJKwJibqSeJ@2027-07-17@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-07-17@lacc-ya.github.io
+UID:HO0IpUcLtOHpRBnuhb3Z@2027-07-17@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270717T193000
-DTEND;TZID=America/Los_Angeles:20270717T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270717T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3905,8 +3864,8 @@ UID:eM4p0gJPb0WTBbtVY3Hk@2027-07-24@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270724
 DTEND;VALUE=DATE:20270725
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3914,16 +3873,16 @@ UID:GL1VmFVvLifiBEtYBYWa@2027-07-24@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270724
 DTEND;VALUE=DATE:20270725
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-07-24@lacc-ya.github.io
+UID:fZPdqo0kHlq3ohLzigJ7@2027-07-24@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270724T193000
-DTEND;TZID=America/Los_Angeles:20270724T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270724T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -3982,8 +3941,8 @@ UID:Cj4Vwl8ZdQEn91tCGOHA@2027-07-31@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -3991,16 +3950,16 @@ UID:GFCQIeZltWwP3gEym0aC@2027-07-31@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-07-31@lacc-ya.github.io
+UID:HO0IpUcLtOHpRBnuhb3Z@2027-07-31@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270731T193000
-DTEND;TZID=America/Los_Angeles:20270731T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270731T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4069,8 +4028,8 @@ UID:qjgDSG1XXulgZTYwZNmH@2027-08-07@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270807
 DTEND;VALUE=DATE:20270808
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4078,16 +4037,16 @@ UID:rHDbVXqV9z9YbJziktac@2027-08-07@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270807
 DTEND;VALUE=DATE:20270808
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-08-07@lacc-ya.github.io
+UID:fZPdqo0kHlq3ohLzigJ7@2027-08-07@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270807T193000
-DTEND;TZID=America/Los_Angeles:20270807T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270807T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4146,8 +4105,8 @@ UID:KYGoLBYZC7vXOQtaPLxw@2027-08-14@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270815
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4155,16 +4114,16 @@ UID:vG971YXkXVJKwJibqSeJ@2027-08-14@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270815
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-08-14@lacc-ya.github.io
+UID:HO0IpUcLtOHpRBnuhb3Z@2027-08-14@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270814T193000
-DTEND;TZID=America/Los_Angeles:20270814T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270814T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4242,8 +4201,8 @@ UID:eM4p0gJPb0WTBbtVY3Hk@2027-08-21@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270821
 DTEND;VALUE=DATE:20270822
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4251,16 +4210,16 @@ UID:GL1VmFVvLifiBEtYBYWa@2027-08-21@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270821
 DTEND;VALUE=DATE:20270822
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-08-21@lacc-ya.github.io
+UID:fZPdqo0kHlq3ohLzigJ7@2027-08-21@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270821T193000
-DTEND;TZID=America/Los_Angeles:20270821T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270821T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4319,8 +4278,8 @@ UID:Cj4Vwl8ZdQEn91tCGOHA@2027-08-28@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4328,16 +4287,16 @@ UID:GFCQIeZltWwP3gEym0aC@2027-08-28@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-08-28@lacc-ya.github.io
+UID:HO0IpUcLtOHpRBnuhb3Z@2027-08-28@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270828T193000
-DTEND;TZID=America/Los_Angeles:20270828T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270828T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4445,8 +4404,8 @@ UID:ADGXVML3o1UmwfX9B9Ur@2027-09-11@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4454,12 +4413,12 @@ UID:rDVXmcmgsUklsYVJ0JgA@2027-09-11@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-09-11@lacc-ya.github.io
+UID:JNPJ3ZYs4nL8qDxHXwaf@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270911T193000
 DTEND;TZID=America/Los_Angeles:20270911T213000
@@ -4532,8 +4491,8 @@ UID:sZUPSAuJyYoFSMcK14Jj@2027-09-18@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270919
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4541,16 +4500,16 @@ UID:ZZDAHbr2T5IdyF7KPsvv@2027-09-18@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270919
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-09-18@lacc-ya.github.io
+UID:TZ4dqHa6ZaUHu8HkOXmg@2027-09-18@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270918T193000
-DTEND;TZID=America/Los_Angeles:20270918T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270918T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4618,8 +4577,8 @@ UID:nyGANJpUKrZczALMwzeb@2027-09-25@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4627,16 +4586,16 @@ UID:r9RJqPE6ySfvlnfyeGin@2027-09-25@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-09-25@lacc-ya.github.io
+UID:Y5Oudz2LbKPLZgAlGrMJ@2027-09-25@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270925T193000
-DTEND;TZID=America/Los_Angeles:20270925T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20270925T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4705,8 +4664,8 @@ UID:cQDKTHjVtnoGR05bvsK0@2027-10-02@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4714,16 +4673,16 @@ UID:lEAjz4bKXfbMtuQgm2mL@2027-10-02@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-10-02@lacc-ya.github.io
+UID:TZ4dqHa6ZaUHu8HkOXmg@2027-10-02@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271002T193000
-DTEND;TZID=America/Los_Angeles:20271002T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271002T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4782,8 +4741,8 @@ UID:ADGXVML3o1UmwfX9B9Ur@2027-10-09@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4791,16 +4750,16 @@ UID:rDVXmcmgsUklsYVJ0JgA@2027-10-09@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-10-09@lacc-ya.github.io
+UID:Y5Oudz2LbKPLZgAlGrMJ@2027-10-09@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271009T193000
-DTEND;TZID=America/Los_Angeles:20271009T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271009T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4889,8 +4848,8 @@ UID:sZUPSAuJyYoFSMcK14Jj@2027-10-16@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271017
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4898,16 +4857,16 @@ UID:ZZDAHbr2T5IdyF7KPsvv@2027-10-16@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271017
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-10-16@lacc-ya.github.io
+UID:TZ4dqHa6ZaUHu8HkOXmg@2027-10-16@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271016T193000
-DTEND;TZID=America/Los_Angeles:20271016T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271016T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -4966,8 +4925,8 @@ UID:nyGANJpUKrZczALMwzeb@2027-10-23@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271024
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -4975,16 +4934,16 @@ UID:r9RJqPE6ySfvlnfyeGin@2027-10-23@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271024
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-10-23@lacc-ya.github.io
+UID:Y5Oudz2LbKPLZgAlGrMJ@2027-10-23@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271023T193000
-DTEND;TZID=America/Los_Angeles:20271023T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271023T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5062,8 +5021,8 @@ UID:cQDKTHjVtnoGR05bvsK0@2027-10-30@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271031
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5071,16 +5030,16 @@ UID:lEAjz4bKXfbMtuQgm2mL@2027-10-30@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271031
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-10-30@lacc-ya.github.io
+UID:TZ4dqHa6ZaUHu8HkOXmg@2027-10-30@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271030T193000
-DTEND;TZID=America/Los_Angeles:20271030T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271030T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5129,8 +5088,8 @@ UID:ADGXVML3o1UmwfX9B9Ur@2027-11-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271107
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5138,16 +5097,16 @@ UID:rDVXmcmgsUklsYVJ0JgA@2027-11-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271107
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-11-06@lacc-ya.github.io
+UID:Y5Oudz2LbKPLZgAlGrMJ@2027-11-06@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271106T193000
-DTEND;TZID=America/Los_Angeles:20271106T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271106T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5216,8 +5175,8 @@ UID:sZUPSAuJyYoFSMcK14Jj@2027-11-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271114
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5225,16 +5184,16 @@ UID:ZZDAHbr2T5IdyF7KPsvv@2027-11-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271114
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-11-13@lacc-ya.github.io
+UID:TZ4dqHa6ZaUHu8HkOXmg@2027-11-13@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271113T193000
-DTEND;TZID=America/Los_Angeles:20271113T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271113T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5293,8 +5252,8 @@ UID:nyGANJpUKrZczALMwzeb@2027-11-20@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5302,16 +5261,16 @@ UID:r9RJqPE6ySfvlnfyeGin@2027-11-20@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-11-20@lacc-ya.github.io
+UID:Y5Oudz2LbKPLZgAlGrMJ@2027-11-20@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271120T193000
-DTEND;TZID=America/Los_Angeles:20271120T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271120T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5430,8 +5389,8 @@ UID:Gl03sjHHevr1jy78CWm4@2027-12-04@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5439,12 +5398,12 @@ UID:LKjsRlYF7XSTEfGmNb5o@2027-12-04@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-12-04@lacc-ya.github.io
+UID:WwqQCkFVYPUVpL1dvOhQ@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271204T193000
 DTEND;TZID=America/Los_Angeles:20271204T213000
@@ -5517,8 +5476,8 @@ UID:1biC0nfa7ODwETApnFK9@2027-12-11@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5526,16 +5485,16 @@ UID:LW6ECTQWnKNEPnRyrjLw@2027-12-11@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-12-11@lacc-ya.github.io
+UID:GFUhyWkPStnoXGBlXxdh@2027-12-11@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271211T193000
-DTEND;TZID=America/Los_Angeles:20271211T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271211T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5603,8 +5562,8 @@ UID:h7zGqVMUm4csKpBOWiRp@2027-12-18@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271218
 DTEND;VALUE=DATE:20271219
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5612,16 +5571,16 @@ UID:HZgXZCiBZLEOh4bXYmz9@2027-12-18@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271218
 DTEND;VALUE=DATE:20271219
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2027-12-18@lacc-ya.github.io
+UID:2vOgiOoN2nc7SjkkKkct@2027-12-18@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271218T193000
-DTEND;TZID=America/Los_Angeles:20271218T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271218T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5690,8 +5649,8 @@ UID:d5VRYZet8B70hvBa6HMO@2027-12-25@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5699,16 +5658,16 @@ UID:JI0En6yJgR8vckCzEJ54@2027-12-25@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2027-12-25@lacc-ya.github.io
+UID:GFUhyWkPStnoXGBlXxdh@2027-12-25@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20271225T193000
-DTEND;TZID=America/Los_Angeles:20271225T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20271225T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5767,8 +5726,8 @@ UID:Gl03sjHHevr1jy78CWm4@2028-01-01@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
-SUMMARY:Cooking - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cooking - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5776,16 +5735,16 @@ UID:LKjsRlYF7XSTEfGmNb5o@2028-01-01@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
-SUMMARY:Cleaning - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2028-01-01@lacc-ya.github.io
+UID:2vOgiOoN2nc7SjkkKkct@2028-01-01@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20280101T193000
-DTEND;TZID=America/Los_Angeles:20280101T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20280101T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5835,8 +5794,8 @@ UID:1biC0nfa7ODwETApnFK9@2028-01-08@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280108
 DTEND;VALUE=DATE:20280109
-SUMMARY:Cooking - Faith (B)
-DESCRIPTION:Who: Faith Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5844,16 +5803,16 @@ UID:LW6ECTQWnKNEPnRyrjLw@2028-01-08@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280108
 DTEND;VALUE=DATE:20280109
-SUMMARY:Cleaning - Faith (S)
-DESCRIPTION:Who: Faith Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2028-01-08@lacc-ya.github.io
+UID:GFUhyWkPStnoXGBlXxdh@2028-01-08@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20280108T193000
-DTEND;TZID=America/Los_Angeles:20280108T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20280108T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5893,8 +5852,8 @@ UID:h7zGqVMUm4csKpBOWiRp@2028-01-15@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280115
 DTEND;VALUE=DATE:20280116
-SUMMARY:Cooking - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cooking - Faith (B)
+DESCRIPTION:Who: Faith Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5902,16 +5861,16 @@ UID:HZgXZCiBZLEOh4bXYmz9@2028-01-15@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280115
 DTEND;VALUE=DATE:20280116
-SUMMARY:Cleaning - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cleaning - Faith (S)
+DESCRIPTION:Who: Faith Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:KmA0eYQCr8yL7sLoIzeF@2028-01-15@lacc-ya.github.io
+UID:2vOgiOoN2nc7SjkkKkct@2028-01-15@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20280115T193000
-DTEND;TZID=America/Los_Angeles:20280115T213000
-SUMMARY:YA All-Together Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20280115T210000
+SUMMARY:YA Group Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
@@ -5961,8 +5920,8 @@ UID:d5VRYZet8B70hvBa6HMO@2028-01-22@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280122
 DTEND;VALUE=DATE:20280123
-SUMMARY:Cleaning - Love (B)
-DESCRIPTION:Who: Love Brothers\nCategory: Details
+SUMMARY:Cleaning - Love (S)
+DESCRIPTION:Who: Love Sisters\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
@@ -5970,16 +5929,16 @@ UID:JI0En6yJgR8vckCzEJ54@2028-01-22@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280122
 DTEND;VALUE=DATE:20280123
-SUMMARY:Cooking - Love (S)
-DESCRIPTION:Who: Love Sisters\nCategory: Details
+SUMMARY:Cooking - Love (B)
+DESCRIPTION:Who: Love Brothers\nCategory: Details
 CATEGORIES:Details
 END:VEVENT
 BEGIN:VEVENT
-UID:4owHaS5g6FbEYb83aMZw@2028-01-22@lacc-ya.github.io
+UID:GFUhyWkPStnoXGBlXxdh@2028-01-22@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20280122T193000
-DTEND;TZID=America/Los_Angeles:20280122T210000
-SUMMARY:YA Group Fellowship (E.Jonas)
+DTEND;TZID=America/Los_Angeles:20280122T213000
+SUMMARY:YA All-Together Fellowship (E.Jonas)
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
