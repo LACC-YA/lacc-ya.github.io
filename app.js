@@ -1428,11 +1428,11 @@ applyTheme();
 $("#prev").onclick = () => shift(-1);
 $("#next").onclick = () => shift(1);
 const sameMonth = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
-function scrollToToday() {
+function scrollToToday(instant = false) {
   const t = document.querySelector(".lday.today") || [...document.querySelectorAll(".lday")].find(s => s.dataset.date > todayStr());
   if (!t) return;
   const head = document.querySelector(".sticky-head")?.getBoundingClientRect().bottom || 0;
-  scrollTo({ top: scrollY + t.getBoundingClientRect().top - head - 12, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  scrollTo({ top: scrollY + t.getBoundingClientRect().top - head - 12, behavior: instant || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 $("#today").onclick = () => { if (state.view === "month") goMonth(new Date()); else { state.cursor = new Date(); render(); scrollToToday(); } };
 $("#fab").onclick = () => {
@@ -1442,11 +1442,26 @@ $("#fab").onclick = () => {
 $("#printBtn").onclick = () => { closePanels(); printMonth(); };
 $("#subBtn").onclick = () => { closePanels(); openSubscribe(); };
 $("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render(); };
-document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
-  if (state.view === b.dataset.view) return;
-  state.view = b.dataset.view; localStorageSet("view", state.view);
-  if (state.view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); } else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(); }
-});
+// Month ⇄ List slides sideways: List comes in from the right, Month from the left
+function switchView(view) {
+  const swap = () => {
+    state.view = view; localStorageSet("view", view);
+    if (view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); }
+    else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(true); }
+  };
+  const root = document.documentElement, dir = view === "list" ? "fwd" : "back";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
+  if (document.startViewTransition) {
+    root.classList.add("vt-" + dir);
+    const t = document.startViewTransition(swap);
+    t.finished.finally(() => root.classList.remove("vt-fwd", "vt-back"));
+    return;
+  }
+  // older browsers: slide the new view in
+  swap();
+  const m = $("#main"); m.classList.remove("slide-fwd", "slide-back"); void m.offsetWidth; m.classList.add("slide-" + dir);
+}
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (state.view !== b.dataset.view) switchView(b.dataset.view); });
 document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
 document.addEventListener("keydown", e => {
   if (dlg.open || /input|textarea|select/i.test(e.target.tagName)) return;

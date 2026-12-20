@@ -768,3 +768,32 @@ html[data-theme="dark"].try-solidbar .topbar { background: #081c36 !important; }
   .print-area .pk-gap { width: 1px; height: 12px; background: #dfe4ec; }
   .print-area .pk-muted { color: #6a7187; }
 }
+
+/* ---------- Month ⇄ List: slide across ---------- */
+#main { view-transition-name: cal; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(cal) { animation-duration: 340ms; }
+::view-transition-old(cal), ::view-transition-new(cal) { animation-duration: 340ms; animation-timing-function: var(--ease-out); animation-fill-mode: both; height: 100%; object-fit: none; object-position: top; }
+html.vt-fwd::view-transition-old(cal) { animation-name: vt-out-left; }
+html.vt-fwd::view-transition-new(cal) { animation-name: vt-in-right; }
+html.vt-back::view-transition-old(cal) { animation-name: vt-out-right; }
+html.vt-back::view-transition-new(cal) { animation-name: vt-in-left; }
+@keyframes vt-out-left { to { transform: translateX(-28%); opacity: 0; } }
+@keyframes vt-in-right { from { transform: translateX(28%); opacity: 0; } }
+@keyframes vt-out-right { to { transform: translateX(28%); opacity: 0; } }
+@keyframes vt-in-left { from { transform: translateX(-28%); opacity: 0; } }
+#main.slide-fwd { animation: vt-in-right 340ms var(--ease-out); }
+#main.slide-back { animation: vt-in-left 340ms var(--ease-out); }
+html { overflow-x: clip; }
+
+/* the Month / List pill slides too */
+.views { position: relative; isolation: isolate; }
+.views::before { content: ""; position: absolute; z-index: -1; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 999px;
+  background: var(--brand); transition: transform 300ms var(--ease-out); }
+html[data-theme="dark"] .views::before { background: rgba(58,166,230,.45); }
+.views:has([data-view="list"].on)::before { transform: translateX(100%); }
+.views .seg { flex: 1 1 0; min-width: 64px; justify-content: center; transition: color 200ms; }
+.views .seg.on, html[data-theme="dark"] .views .seg.on { background: transparent !important; }
+@media (prefers-reduced-motion: reduce) { .views::before { transition: none; } #main.slide-fwd, #main.slide-back { animation: none; } }
+.sticky-head { view-transition-name: head; }
+::view-transition-old(head), ::view-transition-new(head), ::view-transition-group(head) { animation: none; }
