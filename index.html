@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=202612201021">
+  <link rel="stylesheet" href="style.css?v=202612201025">
 </head>
 <body>
 <div class="sticky-head">
@@ -38,8 +38,16 @@
     <button id="today" class="btn">Today</button>
     <button id="next" class="icon-btn" aria-label="Next">›</button>
     <div class="period" id="period">
-      <select id="pMonth" aria-label="Month"></select>
-      <select id="pYear" aria-label="Year"></select>
+      <select id="pMonth" aria-label="Month" hidden></select>
+      <select id="pYear" aria-label="Year" hidden></select>
+      <div class="dd pdd">
+        <button id="pmBtn" class="pbtn" aria-haspopup="true" aria-label="Pick month"><span id="pmLabel">Month</span><i class="caret" aria-hidden="true"></i></button>
+        <div id="pmPanel" class="ddpanel pgrid" hidden></div>
+      </div>
+      <div class="dd pdd">
+        <button id="pyBtn" class="pbtn" aria-haspopup="true" aria-label="Pick year"><span id="pyLabel">Year</span><i class="caret" aria-hidden="true"></i></button>
+        <div id="pyPanel" class="ddpanel pyears" hidden></div>
+      </div>
     </div>
   </div>
   <div class="views" role="group" aria-label="View">
@@ -111,6 +119,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612201021"></script>
+<script type="module" src="app.js?v=202612201025"></script>
 </body>
 </html>

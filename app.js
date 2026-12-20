@@ -474,7 +474,7 @@ function renderAuth() {
   }
   // on phones these fold into a "Menu" dropdown so the pinned header stays short
   const list = el("div", { class: "authlist" });
-  const item = (text, fn) => el("button", { class: "btn ghost small", text, onclick: () => { list.classList.remove("open"); fn(); } });
+  const item = (text, fn) => el("button", { class: "btn ghost small", text, onclick: () => { closeMenu(list); fn(); } });
   if (isEditor()) {
     list.append(item("Announcement", openAnnouncement), item("History", openHistory), item("Bulk add", openBulk));
     if (isOwner()) list.append(item("Editors", openEditors), item("AI key", openAiKey));
@@ -483,12 +483,17 @@ function renderAuth() {
   }
   list.append(el("button", { class: "btn ghost small", title: state.user.email, onclick: () => store.signOut(), text: "Sign out" }));
   const mt = el("button", { class: "btn ghost small menu-toggle", text: "☰ Menu", "aria-haspopup": "true", "aria-expanded": "false",
-    onclick: e => { e.stopPropagation(); const o = list.classList.toggle("open"); mt.setAttribute("aria-expanded", String(o)); } });
-  list.addEventListener("click", () => { list.classList.remove("open"); mt.setAttribute("aria-expanded", "false"); });
+    onclick: e => { e.stopPropagation(); if (list.classList.contains("open") && !list.classList.contains("closing")) closeMenu(list); else { list.classList.remove("closing"); list.classList.add("open"); mt.setAttribute("aria-expanded", "true"); } } });
+  list.addEventListener("click", () => closeMenu(list));
   a.append(mt, list);
 }
-document.addEventListener("click", e => { const l = document.querySelector(".authlist.open"); if (l && !l.contains(e.target)) { l.classList.remove("open"); document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false"); } });
-document.addEventListener("keydown", e => { if (e.key !== "Escape") return; const l = document.querySelector(".authlist.open"); if (l) { l.classList.remove("open"); const t = document.querySelector(".menu-toggle"); t?.setAttribute("aria-expanded", "false"); t?.focus(); } });
+function closeMenu(l) {
+  if (!l.classList.contains("open") || l.classList.contains("closing")) return;
+  document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
+  fadeOut(l, () => l.classList.remove("open"));
+}
+document.addEventListener("click", e => { const l = document.querySelector(".authlist.open"); if (l && !l.contains(e.target)) closeMenu(l); });
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; const l = document.querySelector(".authlist.open"); if (l) { closeMenu(l); document.querySelector(".menu-toggle")?.focus(); } });
 
 // ---------- dialogs ----------
 const dlg = $("#dlg");
@@ -1145,11 +1150,25 @@ function renderCatPanel() {
 
 }
 // toolbar dropdowns: Filters and ⋯ (close when tapping elsewhere)
-const DROPDOWNS = [["#filterBtn", "#filterPanel"], ["#moreBtn", "#morePanel"], ["#keyBtn", "#keyPanel"]];
-function closePanels() { DROPDOWNS.forEach(([b, p]) => { $(p).hidden = true; $(b).setAttribute("aria-expanded", "false"); }); }
+const DROPDOWNS = [["#filterBtn", "#filterPanel"], ["#moreBtn", "#morePanel"], ["#keyBtn", "#keyPanel"], ["#pmBtn", "#pmPanel"], ["#pyBtn", "#pyPanel"]];
+// closing plays the opening fade in reverse, then hides
+function fadeOut(node, finish) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+  node.classList.add("closing");
+  let done = false;
+  const end = () => { if (done) return; done = true; node.classList.remove("closing"); node.removeEventListener("animationend", end); finish(); };
+  node.addEventListener("animationend", end); setTimeout(end, 260);
+}
+function hidePanel(p) { if (p.hidden || p.classList.contains("closing")) return; fadeOut(p, () => { p.hidden = true; }); }
+function closePanels(except) { DROPDOWNS.forEach(([b, p]) => { if (p === except) return; hidePanel($(p)); $(b).setAttribute("aria-expanded", "false"); }); }
 for (const [btn, panel] of DROPDOWNS) {
   $(btn).setAttribute("aria-expanded", "false");
-  $(btn).onclick = e => { e.stopPropagation(); const open = $(panel).hidden; closePanels(); $(panel).hidden = !open; $(btn).setAttribute("aria-expanded", String(open)); };
+  $(btn).onclick = e => {
+    e.stopPropagation();
+    const p = $(panel), open = p.hidden || p.classList.contains("closing");
+    closePanels(open ? panel : null);
+    if (open) { p.classList.remove("closing"); p.hidden = false; $(btn).setAttribute("aria-expanded", "true"); const on = p.querySelector(".on"); if (on && p.scrollHeight > p.clientHeight) p.scrollTop = on.offsetTop - p.clientHeight / 2 + on.offsetHeight / 2; }
+  };
   $(panel).addEventListener("click", e => e.stopPropagation());
 }
 document.addEventListener("click", closePanels);
@@ -1394,6 +1413,10 @@ function showPeriod(d) {
     py.dataset.range = `${lo}-${hi}`;
   }
   pm.value = d.getMonth(); py.value = y;
+  $("#pmLabel").textContent = MONTHS[d.getMonth()]; $("#pyLabel").textContent = y;
+  const pick = (sel, v) => () => { sel.value = v; closePanels(); pickPeriod(); };
+  $("#pmPanel").replaceChildren(...MONTHS.map((n, i) => el("button", { class: "popt" + (i === d.getMonth() ? " on" : ""), text: n.slice(0, 3), "aria-label": n, onclick: pick(pm, i) })));
+  $("#pyPanel").replaceChildren(...[...py.options].map(o => el("button", { class: "popt" + (+o.value === y ? " on" : ""), text: o.value, onclick: pick(py, o.value) })));
 }
 function pickPeriod() {
   const d = new Date(+$("#pYear").value, +$("#pMonth").value, 1);
@@ -1442,24 +1465,26 @@ $("#fab").onclick = () => {
 $("#printBtn").onclick = () => { closePanels(); printMonth(); };
 $("#subBtn").onclick = () => { closePanels(); openSubscribe(); };
 $("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render(); };
-// Month ⇄ List slides sideways: List comes in from the right, Month from the left
+// Month ⇄ List slides sideways: the old view slides out, the new one slides in (straight across, never diagonal)
+let switching = false;
 function switchView(view) {
   const swap = () => {
     state.view = view; localStorageSet("view", view);
     if (view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); }
     else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(true); }
   };
-  const root = document.documentElement, dir = view === "list" ? "fwd" : "back";
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
-  if (document.startViewTransition) {
-    root.classList.add("vt-" + dir);
-    const t = document.startViewTransition(swap);
-    t.finished.finally(() => root.classList.remove("vt-fwd", "vt-back"));
-    return;
-  }
-  // older browsers: slide the new view in
-  swap();
-  const m = $("#main"); m.classList.remove("slide-fwd", "slide-back"); void m.offsetWidth; m.classList.add("slide-" + dir);
+  const m = $("#main");
+  if (switching || !m.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
+  switching = true;
+  const dx = view === "list" ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
+  m.animate([{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${-dx * 12}%)`, opacity: 0 }], { duration: 150, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
+    .finished.then(() => {
+      swap();
+      const a = m.animate([{ transform: `translateX(${dx * 12}%)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }], { duration: 260, easing: ease });
+      m.getAnimations().forEach(x => { if (x !== a) x.cancel(); });
+      return a.finished;
+    })
+    .catch(() => {}).finally(() => { switching = false; });
 }
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (state.view !== b.dataset.view) switchView(b.dataset.view); });
 document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
