@@ -1050,3 +1050,4 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%); }
 @media (max-width: 760px) { .pscroll { max-height: 340px; } }
 .print-area .pscroll { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.pscroll > * { flex-shrink: 0; } /* rows keep their full height inside the scrolling list */
