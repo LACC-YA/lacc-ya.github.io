@@ -274,6 +274,8 @@ const isSunClean = ev => /^\s*sun(day)?\s*clean/i.test(ev.title || "");
 // group name only: "Faith (all)" or "All Faith" reads as "Faith"
 const sunCleanName = ev => (ev.who || ev.title.replace(/^\s*sun(day)?\s*cleaning\s*[:\-–]?\s*/i, ""))
   .replace(/\(\s*all\s*\)/gi, "").replace(/^\s*all\s+/i, "").replace(/\s+all\s*$/i, "").replace(/\s{2,}/g, " ").trim();
+// how an item's name shows on the calendar: Sunday cleaning reads "Cleaning: Faith"
+const shownTitle = ev => isSunClean(ev) && sunCleanName(ev) ? "Cleaning: " + sunCleanName(ev) : (ev.title || "");
 // both Sunday duties for one date: { dish: { items, text }, clean: { items, text } }
 function sundayDuties(ds) {
   const on = f => state.events.filter(ev => f(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
@@ -336,7 +338,7 @@ function homeView(forPrint = false) {
     if (!evs.length) continue;
     list.append(el("div", { class: "hday" + (ds === today ? " now" : "") }, el("span", { class: "hdate", text: ds === today && !forPrint ? "Today" : fmtDateShort(ds) }),
       el("div", { class: "hevs" }, evs.map(ev => el("button", { class: "hev", style: catVars(ev), onclick: () => openEvent(ev) },
-        el("i", { class: "hsw" }), el("span", { class: "ht", text: ev.allDay || !ev.start ? (ev.endDate ? "Multi-day" : "All day") : fmtTime(ev.start) }), el("span", { class: "hn", text: ev.title }))))));
+        el("i", { class: "hsw" }), el("span", { class: "ht", text: ev.allDay || !ev.start ? (ev.endDate ? "Multi-day" : "All day") : fmtTime(ev.start) }), el("span", { class: "hn", text: shownTitle(ev) }))))));
   }
   sched.append(list.childNodes.length ? list : el("p", { class: "empty", text: REVIEW && !state.loaded ? "Loading…" : "Nothing scheduled this week." }));
   if (REVIEW && !forPrint) sched.append(el("div", { class: "subcta" }, el("button", { class: "btn", onclick: () => openSubscribe(), text: "📅 Add to my calendar" }))); // review fix 3
@@ -447,9 +449,9 @@ function chip(ev, compact) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return draggable(ev, el("button", {
     class: `ev${ev.kind === "duty" ? " is-duty" : ""}`, style: catVars(ev),
-    title: `${ev.title}${ev.who ? " — " + ev.who : ""}`,
+    title: `${shownTitle(ev)}${ev.who && !isSunClean(ev) ? " — " + ev.who : ""}`,
     onclick: e => { e.stopPropagation(); if (Date.now() < noClickUntil) return; openEvent(ev); }
-  }, gdot(ev), time ? el("span", { class: "t", text: time }) : null, el("span", { class: "n", text: ev.title }),
+  }, gdot(ev), time ? el("span", { class: "t", text: time }) : null, el("span", { class: "n", text: shownTitle(ev) }),
      !compact && ev.who ? el("span", { class: "who", text: " · " + ev.who }) : null));
 }
 
@@ -488,10 +490,10 @@ function weekRow(days, o) {
     const style = `grid-column:${p.s + 1} / ${p.e + 2};grid-row:${p.lane + 2};${catVars(ev)}`;
     const cls = `ev span${ev.kind === "duty" ? " is-duty" : ""}${p.cl ? " cl" : ""}${p.cr ? " cr" : ""}`;
     row.append(o.print
-      ? el("div", { class: "pl " + cls, style }, el("b", { text: `[${{ ya: "YA", faith: "F", love: "L" }[groupKey(ev)]}] ` }), time, ev.title)
-      : draggable(ev, el("button", { class: cls, style, title: ev.title, onclick: e => { e.stopPropagation(); if (Date.now() < noClickUntil) return; openEvent(ev); } },
+      ? el("div", { class: "pl " + cls, style }, el("b", { text: `[${{ ya: "YA", faith: "F", love: "L" }[groupKey(ev)]}] ` }), time, shownTitle(ev))
+      : draggable(ev, el("button", { class: cls, style, title: shownTitle(ev), onclick: e => { e.stopPropagation(); if (Date.now() < noClickUntil) return; openEvent(ev); } },
           p.cl ? el("span", { class: "arr", text: "◂ " }) : null, gdot(ev), time ? el("span", { class: "t", text: time }) : null,
-          el("span", { class: "n", text: ev.title }), p.cr ? el("span", { class: "arr r", text: " ▸" }) : null)));
+          el("span", { class: "n", text: shownTitle(ev) }), p.cr ? el("span", { class: "arr r", text: " ▸" }) : null)));
   });
   days.forEach((d, i) => {
     const s = ymd(d), out = o.month != null && d.getMonth() !== o.month;
@@ -588,7 +590,7 @@ function printLine(ev) {
   const tag = { ya: "YA", faith: "F", love: "L" }[groupKey(ev)];
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return el("div", { class: `pl ${ev.kind === "duty" ? "is-duty" : ""}` },
-    el("b", { text: `[${tag}] ` }), time, ev.title, ev.who ? el("span", { class: "who", text: " — " + ev.who }) : null);
+    el("b", { text: `[${tag}] ` }), time, shownTitle(ev), ev.who && !isSunClean(ev) ? el("span", { class: "who", text: " — " + ev.who }) : null);
 }
 
 
@@ -606,7 +608,7 @@ function listView(c) {
     evs.forEach(ev => sec.append(el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
       el("span", { class: "lt", text: ev.kind === "duty" ? "" : ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
       el("span", { class: "lb" },
-        el("span", { class: "ln" }, gdot(ev), ev.title),
+        el("span", { class: "ln" }, gdot(ev), shownTitle(ev)),
         el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who, ev.location].filter(Boolean).join(" · ") })))));
     wrap.append(sec);
   }
@@ -678,7 +680,7 @@ dlg.addEventListener("click", e => { if (e.target === dlg && downOnBackdrop) clo
 function dayRows(evs) {
   return el("div", { class: "daylist" }, evs.map(ev => el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
     el("span", { class: "lt", text: ev.kind === "duty" ? "" : ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
-    el("span", { class: "lb" }, el("span", { class: "ln" }, gdot(ev), ev.title),
+    el("span", { class: "lb" }, el("span", { class: "ln" }, gdot(ev), shownTitle(ev)),
       el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who].filter(Boolean).join(" · ") })))));
 }
 // Preview (?try=dots): on phones a tapped day shows its events under that month instead of a pop-up
@@ -773,7 +775,7 @@ function openEvent(ev) {
   openDialog(
     el("div", { class: `tagline ${groupKey(ev)}` }, REVIEW && groupLabel(ev) === catOf(ev) ? null : el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
       el("span", { class: "gtag cat", style: catVars(ev), text: catOf(ev) })),
-    el("h2", { text: ev.title }),
+    el("h2", { text: shownTitle(ev) }),
     el("p", { class: "when", text: whenText(ev) }),
     rep ? el("p", { class: "muted", text: "🔁 " + rep }) : null,
     ev.who ? el("p", {}, el("b", { text: "Who: " }), ev.who) : null,
@@ -1434,7 +1436,7 @@ function openHistory() {
         ...shown.map(it => el("div", { class: "hitem" },
           el("span", { class: "hbadge " + it.kind, text: { added: "Added", edited: "Edited", removed: "Removed" }[it.kind] }),
           el("div", { class: "hbody" },
-            el("div", { class: "htitle", text: it.ev.title || "Event" }),
+            el("div", { class: "htitle", text: shownTitle(it.ev) || "Event" }),
             el("div", { class: "muted", text: histWhen(it.ev) }),
             it.details.length ? el("ul", {}, it.details.map(d => el("li", { text: d }))) : null))),
         (h.count || items.length) > shown.length ? el("div", { class: "muted", text: `…and ${(h.count || items.length) - shown.length} more` }) : null,
