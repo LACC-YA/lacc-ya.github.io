@@ -13,10 +13,10 @@ const firebaseConfig = {
 const DEMO = new URLSearchParams(location.search).has("demo");
 import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=202612190205";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
-const TRY = new Set(["dots", "onebar", "key", "solidbar", "home"]);
+const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
-// ?try=review: the Dec 21 design-review fixes, for checking before they go live
+// "review": the Dec 21 design-review fixes, live by default since Dec 21
 const REVIEW = TRY.has("review");
 const YA_NAME = REVIEW ? "Young Adults" : "All YA";
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
