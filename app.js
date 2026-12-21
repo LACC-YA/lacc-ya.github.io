@@ -16,6 +16,9 @@ import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
+// ?try=review: the Dec 21 design-review fixes, for checking before they go live
+const REVIEW = TRY.has("review");
+const YA_NAME = REVIEW ? "Young Adults" : "All YA";
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 const GROUPS = ["YA", "Faith", "Love"];
 const CATEGORIES = [ // display order everywhere; d* = dark mode colors (white text passes contrast on all fills)
@@ -111,7 +114,7 @@ function groupKey(ev) {
 }
 function groupLabel(ev) {
   const g = ev.groups || [];
-  if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return "All YA";
+  if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return YA_NAME;
   return g.join(" · ");
 }
 function visible(ev) {
@@ -283,6 +286,7 @@ function homeView(forPrint = false) {
       v ? el("blockquote", { class: "mverse" }, el("p", { text: v.text }), el("cite", { text: v.ref })) : el("p", { class: "empty", text: "Not added yet" })); };
   const verse = card("Memory verse", null, el("div", { class: "mvgrid" }, mini(-1, "Last week"), mini(0, "This week"), mini(1, "Next week")));
   verse.classList.add("verse-card");
+  const showVerse = !REVIEW || !!memoryVerses; // review fix 2: hide the verse card until memory-verses.json exists
   // this week's events (not duties)
   const [m0, d0] = fmtDateShort(days[0]).split(", ")[1].split(" "), [m6, d6] = fmtDateShort(days[6]).split(", ")[1].split(" ");
   const sched = card(`Coming up · ${m0} ${d0}–${m6 === m0 ? "" : m6 + " "}${d6}`, go("month"));
@@ -294,7 +298,8 @@ function homeView(forPrint = false) {
       el("div", { class: "hevs" }, evs.map(ev => el("button", { class: "hev", style: catVars(ev), onclick: () => openEvent(ev) },
         el("i", { class: "hsw" }), el("span", { class: "ht", text: ev.allDay || !ev.start ? (ev.endDate ? "Multi-day" : "All day") : fmtTime(ev.start) }), el("span", { class: "hn", text: ev.title }))))));
   }
-  sched.append(list.childNodes.length ? list : el("p", { class: "empty", text: "Nothing scheduled this week." }));
+  sched.append(list.childNodes.length ? list : el("p", { class: "empty", text: REVIEW && !state.loaded ? "Loading…" : "Nothing scheduled this week." }));
+  if (REVIEW && !forPrint) sched.append(el("div", { class: "subcta" }, el("button", { class: "btn", onclick: () => openSubscribe(), text: "📅 Add to my calendar" }))); // review fix 3
   // reading: yesterday, today and the next 2 days (or today and the next 3 when there's no yesterday)
   const readDays = () => { if (forPrint) return days.filter(readingFor); const y = ymd(addDays(t0, -1)); const base = readingFor(y) ? [-1, 0, 1, 2] : [0, 1, 2, 3]; return base.map(i => ymd(addDays(t0, i))).filter(readingFor); };
   const read = card("Bible reading", go("plans"),
@@ -307,7 +312,7 @@ function homeView(forPrint = false) {
     el("span", { class: "pdate", text: (nextSun === today && !forPrint ? "Today" : fmtDateShort(nextSun)) }),
     el("span", { class: "pval" + (items.length ? "" : " muted"), text: items.map(dishName).join(", ") || "Not assigned yet" }))));
   dish.classList.add("dish-card");
-  return el("div", { class: "home" }, verse, el("div", { class: "hcol" }, sched, dish), el("div", { class: "hcol" }, read));
+  return el("div", { class: "home" }, showVerse ? verse : null, el("div", { class: "hcol" }, sched, dish), el("div", { class: "hcol" }, read));
 }
 function plansView() {
   const today = todayStr(), wrap = el("div", { class: "plans" });
@@ -376,6 +381,13 @@ function render() {
   renderAuth();
   const main = $("#main");
   const c = state.cursor;
+  document.documentElement.classList.toggle("view-month", state.view === "month");
+  if (REVIEW) { // review fix 4: a one-line color key under the toolbar (phones, month view; shown by CSS)
+    const k = $("#mkey"), short = { "Bible Seminar": "Seminar", "STAFF": "Staff" };
+    k.hidden = false;
+    k.replaceChildren(...["Church", "Young Adults", "STAFF", "Bible Seminar", "Details"].map(n => { const c = colorsOf(catInfo(n));
+      return el("span", {}, el("i", { class: "mkdot" + (n === "Details" ? " hollow" : ""), style: n === "Details" ? "" : `background:${c.bg}` }), short[n] || n); }));
+  }
   document.documentElement.classList.toggle("view-plans", state.view === "plans" || state.view === "home");
   if (state.view === "month") {
     renderMonthScroll();
@@ -612,6 +624,11 @@ function closeDialog() {
 function openDialog(...content) {
   if (stopClosing) stopClosing();
   dlg.replaceChildren(el("button", { class: "x", "aria-label": "Close", onclick: () => closeDialog(), text: "×" }), ...content.flat().filter(Boolean));
+  if (REVIEW) { // review fix 8: screen readers read the title (and when/where) instead of just "dialog"
+    const h = dlg.querySelector("h2"); if (h) { h.id = "dlgTitle"; dlg.setAttribute("aria-labelledby", "dlgTitle"); } else dlg.removeAttribute("aria-labelledby");
+    const ds = [...dlg.querySelectorAll(".when, .where")]; ds.forEach((x, i) => x.id = "dlgDesc" + i);
+    if (ds.length) dlg.setAttribute("aria-describedby", ds.map(x => x.id).join(" ")); else dlg.removeAttribute("aria-describedby");
+  }
   if (!dlg.open) dlg.showModal();
 }
 // Escape key: animate too
@@ -718,13 +735,13 @@ function openEvent(ev) {
   const rep = master && isRepeating(master)
     ? `Repeats: ${repeatLabel(master.repeat.rule, master.date)}${master.repeat.until ? ` until ${fmtDateLong(master.repeat.until)}` : " — no end date"}` : null;
   openDialog(
-    el("div", { class: `tagline ${groupKey(ev)}` }, el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
+    el("div", { class: `tagline ${groupKey(ev)}` }, REVIEW && groupLabel(ev) === catOf(ev) ? null : el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
       el("span", { class: "gtag cat", style: catVars(ev), text: catOf(ev) })),
     el("h2", { text: ev.title }),
     el("p", { class: "when", text: whenText(ev) }),
     rep ? el("p", { class: "muted", text: "🔁 " + rep }) : null,
     ev.who ? el("p", {}, el("b", { text: "Who: " }), ev.who) : null,
-    ev.location ? el("p", {}, el("b", { text: "Where: " }), ev.location) : null,
+    ev.location ? el("p", { class: "where" }, el("b", { text: "Where: " }), ev.location) : null,
     ev.notes ? el("p", { class: "notes", text: ev.notes }) : null,
     ev.source === "church" ? el("p", { class: "muted", text: isEditor() ? "From the church calendar (calendar.online). Changes you make here are kept even when the daily sync runs." : "From the church calendar." }) : null,
     ev.replaces ? el("p", { class: "muted", text: "Changed from the church calendar version." }) : null,
@@ -841,7 +858,7 @@ function openForm(ev) {
   const gBoxes = GROUPS.map(name => {
     const b = el("input", { type: "checkbox", value: name });
     b.checked = g.has(name);
-    return el("label", { class: `gpick ${name.toLowerCase() === "ya" ? "ya" : name.toLowerCase()}` }, b, name === "YA" ? "All YA" : name === "Faith" ? "🕊️ Faith" : "❤️ Love");
+    return el("label", { class: `gpick ${name.toLowerCase() === "ya" ? "ya" : name.toLowerCase()}` }, b, name === "YA" ? YA_NAME : name === "Faith" ? "🕊️ Faith" : "❤️ Love");
   });
   const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
   const allDayLbl = el("label", { class: "check" }, f.allDay, "All day");
@@ -1504,7 +1521,7 @@ function printKey() {
     el("span", { class: "pk-gap" }),
     el("span", {}, el("i", { class: "gdot faith" }), "Faith"),
     el("span", {}, el("i", { class: "gdot love" }), "Love"),
-    el("span", { class: "pk-muted", text: "No dot = All YA" }),
+    el("span", { class: "pk-muted", text: "No dot = " + YA_NAME }),
     el("span", {}, el("em", { text: "Italic" }), " = duty"));
 }
 function buildPrint() {
