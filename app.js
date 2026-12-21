@@ -1693,7 +1693,7 @@ $("#mKeyBtn").onclick = openFromMore("#keyBtn", "#keyPanel");
 $("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render(); };
 // Month ⇄ List slides sideways: the old view slides out, the new one slides in (straight across, never diagonal)
 let switching = false;
-function switchView(view) {
+function switchView(view, fromPx = 0) {
   const swap = () => {
     state.view = view; localStorageSet("view", view);
     if (view === "plans") for (const k in plansScroll) delete plansScroll[k]; // open Plans at today again
@@ -1705,7 +1705,7 @@ function switchView(view) {
   if (switching || !m.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
   switching = true;
   const order = { home: -1, month: 0, list: 1, plans: 2 }, dx = order[view] > order[state.view] ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
-  m.animate([{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${-dx * 12}%)`, opacity: 0 }], { duration: 150, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
+  m.animate([{ transform: `translateX(${fromPx}px)`, opacity: fromPx ? Math.max(.35, 1 - Math.abs(fromPx) / innerWidth) : 1 }, { transform: `translateX(${-dx * 12}%)`, opacity: 0 }], { duration: fromPx ? 120 : 150, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
     .finished.then(() => {
       swap();
       const a = m.animate([{ transform: `translateX(${dx * 12}%)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }], { duration: 260, easing: ease });
@@ -1715,6 +1715,41 @@ function switchView(view) {
     .catch(() => {}).finally(() => { switching = false; });
 }
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (state.view !== b.dataset.view) switchView(b.dataset.view); });
+
+// Swipe left / right on the page to move between tabs (touch screens). The page follows your finger;
+// a short or mostly-vertical swipe snaps back. Edges are left alone so the phone's own back gesture still works.
+(() => {
+  const TABS = () => [...document.querySelectorAll(".views [data-view]")].filter(b => getComputedStyle(b).display !== "none").map(b => b.dataset.view);
+  const m = $("#main");
+  let sx = 0, sy = 0, st = 0, dx = 0, mode = null; // mode: null (deciding) | "x" (swiping) | "no"
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  m.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1 || switching || dlg.open || document.body.classList.contains("dragging")) { mode = "no"; return; }
+    const t = e.touches[0];
+    if (t.clientX < 24 || t.clientX > innerWidth - 24 || e.target.closest("input, textarea, select, .ddpanel")) { mode = "no"; return; }
+    sx = t.clientX; sy = t.clientY; st = performance.now(); dx = 0; mode = null;
+  }, { passive: true });
+  m.addEventListener("touchmove", e => {
+    if (mode === "no" || document.body.classList.contains("dragging")) { if (mode === "x") m.style.transform = ""; mode = "no"; return; }
+    const t = e.touches[0], ddx = t.clientX - sx, ddy = t.clientY - sy;
+    if (mode === null) { if (Math.abs(ddx) < 12 && Math.abs(ddy) < 12) return; mode = Math.abs(ddx) > Math.abs(ddy) * 1.3 ? "x" : "no"; if (mode === "no") return; }
+    const tabs = TABS(), i = tabs.indexOf(state.view);
+    const edge = (ddx > 0 && i === 0) || (ddx < 0 && i === tabs.length - 1);
+    dx = edge ? ddx * 0.25 : ddx;                      // resist at the first and last tab
+    if (!reduce()) { m.style.transform = `translateX(${dx}px)`; m.style.opacity = String(Math.max(.4, 1 - Math.abs(dx) / (innerWidth * 1.2))); }
+  }, { passive: true });
+  const end = () => {
+    if (mode !== "x") { mode = null; return; }
+    mode = null;
+    const tabs = TABS(), i = tabs.indexOf(state.view), fast = Math.abs(dx) / Math.max(1, performance.now() - st) > 0.45;
+    const target = (Math.abs(dx) > innerWidth * 0.22 || (fast && Math.abs(dx) > 40)) ? tabs[i + (dx < 0 ? 1 : -1)] : null;
+    const from = dx;
+    m.style.transform = ""; m.style.opacity = "";
+    if (target) { switchView(target, reduce() ? 0 : from); return; }
+    if (from && !reduce()) m.animate([{ transform: `translateX(${from}px)` }, { transform: "translateX(0)" }], { duration: 220, easing: "cubic-bezier(.22,1,.36,1)" });
+  };
+  m.addEventListener("touchend", end); m.addEventListener("touchcancel", end);
+})();
 document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
 document.addEventListener("keydown", e => {
   if (dlg.open || /input|textarea|select/i.test(e.target.tagName)) return;

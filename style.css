@@ -1051,3 +1051,4 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 @media (max-width: 760px) { .pscroll { max-height: 340px; } }
 .print-area .pscroll { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .pscroll > * { flex-shrink: 0; } /* rows keep their full height inside the scrolling list */
+#main { touch-action: pan-y pinch-zoom; }
