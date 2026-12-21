@@ -369,13 +369,13 @@ function plansView() {
   const lastDish = state.events.filter(isDish).reduce((m, ev) => ev.date > m ? ev.date : m, "");
   const lastClean = Object.keys(sundayCleaning?.days || {}).sort().pop() || "";
   const endStr = [ymd(addDays(new Date(), 26 * 7)), lastDish, lastClean].sort().pop();
-  const end = new Date(Math.min(parse(endStr), addDays(new Date(), 400)));
-  let nextMarked = false;
-  for (; d <= end; d = addDays(d, 7)) {
-    const ds = ymd(d);
+  const end = [endStr, ymd(addDays(new Date(), 400))].sort()[0];
+  let nextMarked = false, lastYear = new Date().getFullYear();
+  for (; ymd(d) <= end; d = addDays(d, 7)) {
+    const ds = ymd(d), newYear = d.getFullYear() !== lastYear; lastYear = d.getFullYear();
     const next = !nextMarked && ds >= today; if (next) nextMarked = true;
     rows.push(el("div", { class: "prow duty-row" + (next ? " now" : "") + (ds < today ? " past" : "") },
-      el("span", { class: "pdate", text: fmtDateShort(ds) + (next ? (ds === today ? " · Today" : " · Next") : "") }),
+      el("span", { class: "pdate", text: fmtDateShort(ds) + (newYear ? ", " + d.getFullYear() : "") + (next ? (ds === today ? " · Today" : " · Next") : "") }),
       dutyLines(ds)));
   }
   dcard.append(scrollBox("duty", rows));
