@@ -893,3 +893,9 @@ html[data-theme="dark"] .hday { border-color: rgba(255,255,255,.07); }
 html.try-home .views .seg { align-items: center; }
 .pchead .linkbtn { white-space: nowrap; }
 .pchead .linkbtn::after { content: " ›"; }
+/* reading entries have several lines (OT / Proverbs / NT) */
+.prow .pval, .dayread { white-space: pre-line; line-height: 1.45; }
+.prow:has(.pval) { align-items: start; }
+.prow .pdate { padding-top: 1px; }
+/* phones: keep the order verse → coming up → reading → dish */
+@media (max-width: 760px) { .home { display: flex; flex-direction: column; align-items: stretch; } .hcol { display: contents; } .home .dish-card { order: 9; } }

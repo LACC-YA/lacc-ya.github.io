@@ -299,7 +299,8 @@ function homeView() {
   const dish = card("Dish duty", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now" },
     el("span", { class: "pdate", text: (nextSun === today ? "Today" : fmtDateShort(nextSun)) }),
     el("span", { class: "pval" + (items.length ? "" : " muted"), text: items.map(dishName).join(", ") || "Not assigned yet" }))));
-  return el("div", { class: "home" }, verse, el("div", { class: "hcol" }, sched), el("div", { class: "hcol" }, read, dish));
+  dish.classList.add("dish-card");
+  return el("div", { class: "home" }, verse, el("div", { class: "hcol" }, sched, dish), el("div", { class: "hcol" }, read));
 }
 function plansView() {
   const today = todayStr(), wrap = el("div", { class: "plans" });
@@ -629,7 +630,7 @@ function showAgenda(ds, scroll = true) {
   const evs = eventsOn(ds);
   const box = el("section", { class: "agenda", "aria-live": "polite" },
     el("h3", { text: fmtDateLong(ds) + (ds === todayStr() ? " · Today" : "") }),
-    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds) }) : null,
+    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds).replace(/\n/g, " · ") }) : null,
     evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
     isEditor() ? el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" }) : null);
   cell.closest(".mblock").append(box);
@@ -646,7 +647,7 @@ function openDay(ds) {
   const evs = eventsOn(ds);
   openDialog(
     el("h2", { text: fmtDateLong(ds) }),
-    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds) }) : null,
+    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds).replace(/\n/g, " · ") }) : null,
     evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
     isEditor() ? el("div", { class: "actions" }, el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" })) : null
   );
