@@ -925,7 +925,7 @@ html.view-plans .toolbar > .nav-btns { visibility: hidden; }
 html.view-plans .phone-only { display: none !important; }
 /* memory verse: last / this / next week as mini cards */
 .mvgrid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 10px; align-items: stretch; }
-@media (max-width: 760px) { .mvgrid { grid-template-columns: 1fr; } .mvmini.now { order: -1; } }
+@media (max-width: 760px) { .mvgrid { grid-template-columns: 1fr; } }
 .mvmini { border-radius: 14px; padding: 12px 14px; background: rgba(11,61,107,.04); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 html[data-theme="dark"] .mvmini { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.07); }
 .mvmini:not(.now) { opacity: .8; }
@@ -939,3 +939,52 @@ html[data-theme="dark"] .mvmini.now { background: rgba(58,166,230,.12); border-c
 .mvmini.now .mverse p { font-size: 17px; }
 .mvmini .mverse cite { margin-top: 6px; font-size: 13px; }
 .mvmini .empty { margin: 0; }
+/* announcements: several lines, editor list with status */
+.announce { flex-direction: column; gap: 6px; }
+.announce .aline { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; position: relative; }
+.announce .aline .ax { position: absolute; right: -44px; }
+.annlist { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; max-height: 40vh; overflow-y: auto; }
+.annrow { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.annrow.editing { border-color: var(--accent); }
+html[data-theme="dark"] .annrow { border-color: rgba(255,255,255,.1); }
+.annst { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.annst.live { background: #dff3e6; color: #1d6b3a; } .annst.scheduled { background: #e3effb; color: #0b5c99; } .annst.ended { background: #eceef2; color: #5a6275; }
+html[data-theme="dark"] .annst.live { background: #173a25; color: #8fe0aa; } html[data-theme="dark"] .annst.scheduled { background: #14304f; color: #8fc9f0; } html[data-theme="dark"] .annst.ended { background: #262b36; color: #a7afbf; }
+.anntext { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.annwhen { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.annacts { grid-column: 1 / -1; display: flex; gap: 6px; }
+.annnew { margin: 6px 0 8px; font-size: 15px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+
+/* tabs: equal-width segments so the sliding pill sits exactly under each label */
+html .views { display: grid !important; grid-template-columns: repeat(3, 1fr); }
+html.try-home .views { grid-template-columns: repeat(4, 1fr); }
+html .views .seg { min-width: 0 !important; justify-content: center; text-align: center; padding-inline: 12px; }
+html.try-home .views::before { width: calc(25% - 1px); }
+@media (max-width: 640px) { html .views .seg { padding-inline: 6px; } }
+
+/* ---------- Print this week (Home tab) ---------- */
+@page weekly { size: letter portrait; margin: 0.4in; }
+@media print {
+  body.print-week .print-area { page: weekly; }
+  .print-area .phome { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0; max-width: none; }
+  .print-area .phome .verse-card { grid-column: 1 / -1; }
+  .print-area .phome .hcol { display: flex !important; flex-direction: column; gap: 10px; }
+  .print-area .phome .pcard { background: #fff !important; border: 1px solid #dfe4ec !important; box-shadow: none !important; border-radius: 14px; padding: 12px; break-inside: avoid; }
+  .print-area .phome .linkbtn { display: none !important; }
+  .print-area .phome .pcard h2 { font-size: 14px; }
+  .print-area .phome .mvgrid { grid-template-columns: 1fr 1.25fr 1fr !important; }
+  .print-area .phome .mvmini { opacity: 1 !important; }
+  .print-area .phome .pcard h2 { font-size: 17px !important; }
+  .print-area .phome .mverse p { font-size: 13px !important; }
+  .print-area .phome .mvmini.now .mverse p { font-size: 15px !important; }
+  .print-area .phome .mvlabel { font-size: 13px; } .print-area .phome .mverse cite { font-size: 12px; }
+  .print-area .phome .hday { padding: 7px 2px; }
+  .print-area .phome .hev { min-height: 0; padding: 4px 4px; font-size: 13px; }
+  .print-area .phome .prow { min-height: 0; padding: 6px 8px; font-size: 13px; }
+  .print-area .phome .prow.past { opacity: 1; }
+  .print-area .phome .hdate, .print-area .phome .pdate, .print-area .phome .ht { font-size: 12px; padding-top: 0; }
+  .print-area .phome .dish-card { order: 0 !important; }
+}
+@media print { .print-area .phome .hev .hn { white-space: normal; overflow: visible; } }

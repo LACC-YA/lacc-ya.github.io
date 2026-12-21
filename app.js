@@ -215,7 +215,7 @@ function demoStore() {
     async add(ev) { const id = "d" + n++; events.push({ ...clean(ev), id }); emit(); return id; },
     async addMany(list) { const ids = list.map(ev => { const id = "d" + n++; events.push({ ...clean(ev), id }); return id; }); emit(); return ids; },
     subscribeAnnouncement(cb) { annCb = cb; setTimeout(() => cb(ann), 60); },
-    async setAnnouncement(data) { ann = data.text ? data : null; annCb && annCb(ann); },
+    async setAnnouncement(data) { ann = (data.items && data.items.length) || data.text ? data : null; annCb && annCb(ann); },
     async logHistory(entry) { hist.unshift({ ...entry, id: "h" + n++, at: new Date(), by: OWNER }); },
     async loadHistory() { return hist; },
     async updateMany(pairs) { pairs.forEach(p => { const i = events.findIndex(e => e.id === p.id); if (i >= 0) events[i] = { ...clean(p.data), id: p.id }; else events.push({ ...clean(p.data), id: p.id }); }); emit(); },
@@ -267,7 +267,7 @@ const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "
 // memory-verses.json: { "verses": { "2026-12-20": { "ref": "John 3:16", "text": "..." }, ... } }  keyed by the week's Sunday
 let memoryVerses = null;
 fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.verses) { memoryVerses = j; if (state.view === "home") render(); } }).catch(() => {});
-function homeView() {
+function homeView(forPrint = false) {
   const t0 = new Date(), today = todayStr(), days = [...Array(7)].map((_, i) => ymd(addDays(t0, i)));
   const sunday = ymd(addDays(t0, -t0.getDay())), nextSun = ymd(addDays(t0, (7 - t0.getDay()) % 7));
   const go = v => el("button", { class: "linkbtn", onclick: () => switchView(v), text: v === "month" ? "Calendar" : "Plans" });
@@ -290,21 +290,21 @@ function homeView() {
   for (const ds of days) {
     const evs = state.events.filter(ev => ev.kind !== "duty" && ev.date <= ds && (ev.endDate || ev.date) >= ds).sort(sortEvs);
     if (!evs.length) continue;
-    list.append(el("div", { class: "hday" + (ds === today ? " now" : "") }, el("span", { class: "hdate", text: ds === today ? "Today" : fmtDateShort(ds) }),
+    list.append(el("div", { class: "hday" + (ds === today ? " now" : "") }, el("span", { class: "hdate", text: ds === today && !forPrint ? "Today" : fmtDateShort(ds) }),
       el("div", { class: "hevs" }, evs.map(ev => el("button", { class: "hev", style: catVars(ev), onclick: () => openEvent(ev) },
         el("i", { class: "hsw" }), el("span", { class: "ht", text: ev.allDay || !ev.start ? (ev.endDate ? "Multi-day" : "All day") : fmtTime(ev.start) }), el("span", { class: "hn", text: ev.title }))))));
   }
   sched.append(list.childNodes.length ? list : el("p", { class: "empty", text: "Nothing scheduled this week." }));
   // reading: yesterday, today and the next 2 days (or today and the next 3 when there's no yesterday)
-  const readDays = () => { const y = ymd(addDays(t0, -1)); const base = readingFor(y) ? [-1, 0, 1, 2] : [0, 1, 2, 3]; return base.map(i => ymd(addDays(t0, i))).filter(readingFor); };
+  const readDays = () => { if (forPrint) return days.filter(readingFor); const y = ymd(addDays(t0, -1)); const base = readingFor(y) ? [-1, 0, 1, 2] : [0, 1, 2, 3]; return base.map(i => ymd(addDays(t0, i))).filter(readingFor); };
   const read = card("Bible reading", go("plans"),
     readingPlan ? el("div", { class: "prows" }, readDays().map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
-      el("span", { class: "pdate", text: d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), el("span", { class: "pval", text: readingFor(d) }))))
+      el("span", { class: "pdate", text: forPrint ? fmtDateShort(d) : d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), el("span", { class: "pval", text: readingFor(d) }))))
       : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
   // dish duty this Sunday
   const items = state.events.filter(ev => isDish(ev) && ev.date <= nextSun && (ev.endDate || ev.date) >= nextSun);
   const dish = card("Dish duty", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now" },
-    el("span", { class: "pdate", text: (nextSun === today ? "Today" : fmtDateShort(nextSun)) }),
+    el("span", { class: "pdate", text: (nextSun === today && !forPrint ? "Today" : fmtDateShort(nextSun)) }),
     el("span", { class: "pval" + (items.length ? "" : " muted"), text: items.map(dishName).join(", ") || "Not assigned yet" }))));
   dish.classList.add("dish-card");
   return el("div", { class: "home" }, verse, el("div", { class: "hcol" }, sched, dish), el("div", { class: "hcol" }, read));
@@ -369,6 +369,7 @@ function render() {
   $("#filterBtn").textContent = nf ? `Filters (${nf}) ▾` : "Filters ▾";
   $("#filterBtn").classList.toggle("on", nf > 0);
   $("#moreBtn").classList.toggle("has-filters", nf > 0);
+  $("#printBtn").textContent = state.view === "home" ? "🖨 Print this week" : "🖨 Print this month";
   $("#mFilterBtn").textContent = nf ? `⚙︎ Filters (${nf})` : "⚙︎ Filters";
   $("#fab").hidden = !isEditor();
   renderCatPanel();
@@ -1392,34 +1393,75 @@ function openHistory() {
   }).catch(e => box.replaceChildren(el("p", { class: "err", text: "Couldn't load history: " + (e.code || e.message) })));
 }
 
-// ---------- announcement banner ----------
-function renderAnnouncement() {
-  const bar = $("#announce"), a = state.announcement;
-  const dismissed = localStorageGet("annDismissed");
-  const key = a ? (a.text + "|" + (a.until || "")) : "";
-  const expired = a && a.until && a.until < todayStr();
-  if (!a || !a.text || expired || dismissed === key) { bar.hidden = true; return; }
-  bar.hidden = false;
-  bar.replaceChildren(el("span", { class: "aicon", text: "📣" }), el("span", { class: "atext", text: a.text }),
-    el("button", { class: "ax", "aria-label": "Hide announcement", text: "×", onclick: () => { localStorageSet("annDismissed", key); renderAnnouncement(); } }));
+// ---------- announcement banner (with scheduling) ----------
+// config/announcement: { items: [{ id, text, from, until }], text } — from/until are local "YYYY-MM-DDTHH:MM" (either can be empty).
+// "text" mirrors the first item so older versions and the Firestore rule still work.
+const nowLocal = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+function annItems() {
+  const a = state.announcement;
+  if (!a) return [];
+  if (Array.isArray(a.items)) return a.items.filter(x => x && x.text);
+  return a.text ? [{ id: "legacy", text: a.text, from: null, until: a.until ? a.until + "T23:59" : null }] : [];
 }
-function openAnnouncement() {
-  const a = state.announcement || {};
-  const text = el("textarea", { rows: 3, maxlength: 300, placeholder: "e.g. Winter retreat sign-ups are due this Friday!" });
-  text.value = a.text || "";
-  const until = el("input", { type: "date", value: a.until || "" });
+const annUntil = x => x.until && x.until.length === 10 ? x.until + "T23:59" : x.until;
+const annStatus = (x, now = nowLocal()) => x.from && x.from > now ? "scheduled" : annUntil(x) && annUntil(x) < now ? "ended" : "live";
+function renderAnnouncement() {
+  const bar = $("#announce");
+  const dismissed = (localStorageGet("annDismissed") || "").split("\n");
+  const live = annItems().filter(x => annStatus(x) === "live" && !dismissed.includes(x.id + "|" + x.text));
+  if (!live.length) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.replaceChildren(...live.map(x => el("div", { class: "aline" }, el("span", { class: "aicon", text: "📣" }), el("span", { class: "atext", text: x.text }),
+    el("button", { class: "ax", "aria-label": "Hide announcement", text: "×", onclick: () => {
+      localStorageSet("annDismissed", [...dismissed, x.id + "|" + x.text].slice(-20).join("\n")); renderAnnouncement(); } }))));
+}
+setInterval(() => { if (state.announcement) renderAnnouncement(); }, 60000); // scheduled ones appear on time
+const fmtWhen = v => { if (!v) return ""; const [d, t] = (v.length === 10 ? v + "T00:00" : v).split("T"); return fmtDateShort(d) + (v.length > 10 ? " " + fmtTime(t) : ""); };
+async function saveAnnouncements(items) {
+  const now = nowLocal(), keep = items.filter(x => annStatus(x, now) !== "ended" || x._keep);
+  const first = keep.find(x => annStatus(x, now) === "live") || keep[0];
+  await store.setAnnouncement({ items: keep.map(({ _keep, ...x }) => x), text: first ? first.text.slice(0, 300) : "", until: null });
+}
+function openAnnouncement(editId) {
+  const items = annItems().map(x => ({ ...x, id: x.id === "legacy" ? Math.random().toString(36).slice(2, 10) : x.id }));
   const msg = el("p", { class: "err", hidden: true });
-  const save = async data => {
-    try { await store.setAnnouncement(data); localStorageSet("annDismissed", ""); closeDialog(); toast(data.text ? "Announcement posted" : "Announcement removed", true); }
-    catch (e) { msg.textContent = "Couldn't save: " + (e.code || e.message); msg.hidden = false; }
+  const fail = e => { msg.textContent = "Couldn't save: " + (e.code || e.message); msg.hidden = false; };
+  const cur = editId ? items.find(x => x.id === editId) : null;
+  const text = el("textarea", { rows: 3, maxlength: 300, placeholder: "e.g. Winter retreat sign-ups are due this Friday!" }); text.value = cur?.text || "";
+  const from = el("input", { type: "datetime-local", value: cur?.from || "" });
+  const until = el("input", { type: "datetime-local", value: annUntil(cur || {}) || "" });
+  const list = el("div", { class: "annlist" }, items.length ? items.sort((a, b) => (a.from || "").localeCompare(b.from || "")).map(x => {
+    const st = annStatus(x);
+    return el("div", { class: "annrow" + (x.id === editId ? " editing" : "") },
+      el("span", { class: "annst " + st, text: st === "live" ? "Showing now" : st === "scheduled" ? "Scheduled" : "Ended" }),
+      el("span", { class: "anntext", text: x.text }),
+      el("span", { class: "annwhen", text: [x.from ? "from " + fmtWhen(x.from) : null, annUntil(x) ? "until " + fmtWhen(annUntil(x)) : "until removed"].filter(Boolean).join(" · ") }),
+      el("span", { class: "annacts" },
+        el("button", { class: "btn small", text: "Edit", onclick: () => { closeDialog(); setTimeout(() => openAnnouncement(x.id), 200); } }),
+        el("button", { class: "btn small danger", text: "Remove", onclick: async () => { try { await saveAnnouncements(items.filter(y => y.id !== x.id)); closeDialog(); toast("Announcement removed", true); } catch (e) { fail(e); } } })));
+  }) : el("p", { class: "empty", text: "No announcements yet." }));
+  const post = async () => {
+    const t = text.value.trim();
+    if (!t) { msg.textContent = "Write a message first."; msg.hidden = false; return; }
+    if (from.value && until.value && until.value <= from.value) { msg.textContent = "“Hide after” has to be later than “Show from”."; msg.hidden = false; return; }
+    const item = { id: cur?.id || Math.random().toString(36).slice(2, 10), text: t, from: from.value || null, until: until.value || null };
+    try {
+      await saveAnnouncements(cur ? items.map(x => x.id === cur.id ? item : x) : [...items, item]);
+      closeDialog();
+      toast(annStatus(item) === "scheduled" ? `Announcement scheduled for ${fmtWhen(item.from)}` : "Announcement posted", true);
+    } catch (e) { fail(e); }
   };
-  openDialog(el("h2", { text: "Announcement" }),
-    el("p", { class: "muted", text: "Shows at the top of the calendar for everyone. Leave the date empty to keep it up until you remove it." }),
-    field("Message", text, "wide"), field("Hide after (optional)", until, "wide"), msg,
+  openDialog(el("h2", { text: "Announcements" }), list,
+    el("h3", { class: "annnew", text: cur ? "Edit announcement" : "New announcement" }),
+    field("Message", text, "wide"),
+    el("div", { class: "row2" }, field("Show from (optional)", from), field("Hide after (optional)", until)),
+    el("p", { class: "muted", text: "Leave “Show from” empty to post it now, and “Hide after” empty to keep it up until you remove it. Several can be scheduled." }),
+    msg,
     el("div", { class: "actions" },
-      el("button", { class: "btn primary", text: "Post", onclick: () => text.value.trim() ? save({ text: text.value.trim(), until: until.value || null }) : (msg.textContent = "Write a message first.", msg.hidden = false) }),
-      a.text ? el("button", { class: "btn danger", text: "Remove", onclick: () => save({ text: "", until: null }) }) : null,
-      el("button", { class: "btn", text: "Cancel", onclick: () => closeDialog() })));
+      el("button", { class: "btn primary", text: cur ? "Save" : (from.value ? "Schedule" : "Post"), onclick: post }),
+      el("button", { class: "btn", text: "Close", onclick: () => closeDialog() })));
+  const pbtn = document.querySelector("dialog[open] .actions .btn.primary");
+  if (!cur && pbtn) from.addEventListener("input", () => { pbtn.textContent = from.value && from.value > nowLocal() ? "Schedule" : "Post"; });
 }
 
 // ---------- subscribe in Google / Apple calendar ----------
@@ -1482,6 +1524,26 @@ function buildPrint() {
       el("div", { class: "pmonth", text: `${MONTHS[c.getMonth()]} ${c.getFullYear()}` })),
     grid,
     printKey());
+  printNow();
+}
+// print the Home tab: memory verses, the coming week, Bible reading and dish duty
+function printWeek() {
+  forceLight = true;
+  let home;
+  try { home = homeView(true); } finally { forceLight = false; }
+  home.classList.add("phome");
+  const t0 = new Date(), a = fmtDateShort(ymd(t0)).split(", ")[1], b = fmtDateShort(ymd(addDays(t0, 6))).split(", ")[1];
+  document.body.classList.add("print-week");
+  addEventListener("afterprint", () => document.body.classList.remove("print-week"), { once: true });
+  $("#printArea").replaceChildren(
+    el("header", { class: "topbar ptop" },
+      el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.svg", alt: "" }),
+        el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "This week" }))),
+      el("div", { class: "pmonth", text: `${a} – ${b}, ${t0.getFullYear()}` })),
+    home);
+  printNow();
+}
+function printNow() {
   const img = $("#printArea .logo");
   // the printout is always light: switch the page to light while printing, then put the theme back
   const go = () => {
@@ -1564,7 +1626,7 @@ $("#fab").onclick = () => {
   const c = state.cursor, now = new Date();
   openForm({ date: c.getFullYear() === now.getFullYear() && c.getMonth() === now.getMonth() ? todayStr() : ymd(new Date(c.getFullYear(), c.getMonth(), 1)) });
 };
-$("#printBtn").onclick = () => { closePanels(); printMonth(); };
+$("#printBtn").onclick = () => { closePanels(); state.view === "home" ? printWeek() : printMonth(); };
 $("#subBtn").onclick = () => { closePanels(); openSubscribe(); };
 // phones: Filters and Key live in the ⋯ menu, so the tabs fit on one row
 const openFromMore = (btn, panel) => e => { e.stopPropagation(); hidePanel($("#morePanel")); $("#moreBtn").setAttribute("aria-expanded", "false"); setTimeout(() => { $(panel).classList.remove("closing"); $(panel).hidden = false; $(btn).setAttribute("aria-expanded", "true"); }, 160); };
