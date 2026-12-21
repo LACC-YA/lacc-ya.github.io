@@ -271,7 +271,9 @@ const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "
 let sundayCleaning = null;
 fetch("sunday-cleaning.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { sundayCleaning = j; if (state.view === "plans" || state.view === "home") render(); } }).catch(() => {});
 const isSunClean = ev => /^\s*sun(day)?\s*clean/i.test(ev.title || "");
-const sunCleanName = ev => (ev.who || ev.title.replace(/^\s*sun(day)?\s*cleaning\s*[:\-–]?\s*/i, "")).trim();
+// group name only: "Faith (all)" or "All Faith" reads as "Faith"
+const sunCleanName = ev => (ev.who || ev.title.replace(/^\s*sun(day)?\s*cleaning\s*[:\-–]?\s*/i, ""))
+  .replace(/\(\s*all\s*\)/gi, "").replace(/^\s*all\s+/i, "").replace(/\s+all\s*$/i, "").replace(/\s{2,}/g, " ").trim();
 // both Sunday duties for one date: { dish: { items, text }, clean: { items, text } }
 function sundayDuties(ds) {
   const on = f => state.events.filter(ev => f(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
