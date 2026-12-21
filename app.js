@@ -362,6 +362,8 @@ function render() {
   const nf = (state.group !== "all") + state.dutiesOnly + (state.hiddenCats.size > 0);
   $("#filterBtn").textContent = nf ? `Filters (${nf}) ▾` : "Filters ▾";
   $("#filterBtn").classList.toggle("on", nf > 0);
+  $("#moreBtn").classList.toggle("has-filters", nf > 0);
+  $("#mFilterBtn").textContent = nf ? `⚙︎ Filters (${nf})` : "⚙︎ Filters";
   $("#fab").hidden = !isEditor();
   renderCatPanel();
   renderAuth();
@@ -1558,6 +1560,10 @@ $("#fab").onclick = () => {
 };
 $("#printBtn").onclick = () => { closePanels(); printMonth(); };
 $("#subBtn").onclick = () => { closePanels(); openSubscribe(); };
+// phones: Filters and Key live in the ⋯ menu, so the tabs fit on one row
+const openFromMore = (btn, panel) => e => { e.stopPropagation(); hidePanel($("#morePanel")); $("#moreBtn").setAttribute("aria-expanded", "false"); setTimeout(() => { $(panel).classList.remove("closing"); $(panel).hidden = false; $(btn).setAttribute("aria-expanded", "true"); }, 160); };
+$("#mFilterBtn").onclick = openFromMore("#filterBtn", "#filterPanel");
+$("#mKeyBtn").onclick = openFromMore("#keyBtn", "#keyPanel");
 $("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render(); };
 // Month ⇄ List slides sideways: the old view slides out, the new one slides in (straight across, never diagonal)
 let switching = false;

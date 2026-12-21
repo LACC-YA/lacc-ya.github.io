@@ -899,3 +899,27 @@ html.try-home .views .seg { align-items: center; }
 .prow .pdate { padding-top: 1px; }
 /* phones: keep the order verse → coming up → reading → dish */
 @media (max-width: 760px) { .home { display: flex; flex-direction: column; align-items: stretch; } .hcol { display: contents; } .home .dish-card { order: 9; } }
+
+/* ---------- Toolbar layout: tabs on the left, calendar controls in the middle, tools on the right.
+   The tabs stay in the same place on every tab. ---------- */
+html .toolbar { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 16px; row-gap: 8px; }
+html .toolbar > .views { grid-column: 1; grid-row: 1; justify-self: start; order: 0 !important; }
+html .toolbar > .nav-btns { grid-column: 2; grid-row: 1; justify-self: center; order: 0 !important; }
+html .toolbar > .tools { grid-column: 3; grid-row: 1; justify-self: end; order: 0 !important; margin-left: 0 !important; }
+html.view-plans .toolbar > .nav-btns { visibility: hidden; }
+@media (max-width: 900px) {
+  html .toolbar { grid-template-columns: 1fr auto; }
+  html .toolbar > .views { grid-column: 1; grid-row: 1; }
+  html .toolbar > .tools { grid-column: 2; grid-row: 1; }
+  html .toolbar > .nav-btns { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  html.view-plans .toolbar > .nav-btns { display: none; }
+}
+.phone-only { display: none !important; }
+@media (max-width: 640px) {
+  .phone-only { display: flex !important; }
+  .toolbar .keydd > #keyBtn, .toolbar #filterBtn { display: none !important; }
+  /* their panels still open (from the ⋯ menu), pinned under the toolbar */
+  #moreBtn { position: relative; }
+  #moreBtn.has-filters::after { content: ""; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+}
+html.view-plans .phone-only { display: none !important; }

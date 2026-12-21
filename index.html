@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=202612202019">
+  <link rel="stylesheet" href="style.css?v=202612202022">
 </head>
 <body>
 <div class="sticky-head">
@@ -89,6 +89,8 @@
     <div class="dd">
       <button id="moreBtn" class="btn" aria-haspopup="true" aria-label="More options">⋯</button>
       <div id="morePanel" class="ddpanel narrow" hidden>
+        <button id="mFilterBtn" class="ddbtn phone-only">⚙︎ Filters</button>
+        <button id="mKeyBtn" class="ddbtn phone-only">🎨 Color key</button>
         <button id="subBtn" class="ddbtn">📅 Add to my calendar</button>
         <button id="printBtn" class="ddbtn">🖨 Print this month</button>
       </div>
@@ -121,6 +123,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612202019"></script>
+<script type="module" src="app.js?v=202612202022"></script>
 </body>
 </html>
