@@ -835,3 +835,27 @@ html[data-theme="dark"] .mscroll .bg.today:not(.out)::before { background: radia
   .mscroll .bg.today:not(.out) { backdrop-filter: none; -webkit-backdrop-filter: none; background: #e3f2fc !important; }
   html[data-theme="dark"] .mscroll .bg.today:not(.out) { background: #1d4366 !important; }
 }
+
+/* ---------- Plans tab ---------- */
+.views::before { width: calc(33.333% - 1.4px); }
+.views:has([data-view="list"].on)::before { transform: translateX(100%); }
+.views:has([data-view="plans"].on)::before { transform: translateX(200%); }
+html.view-plans #period, html.view-plans .nav-btns > .btn, html.view-plans .nav-btns > .icon-btn, html.view-plans .keydd, html.view-plans #filterBtn, html.view-plans .legend { display: none !important; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; align-items: start; }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; gap: 12px; padding: 12px 2px 24px; } }
+.pcard { background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 2px 10px rgba(11,61,107,.06); }
+html[data-theme="dark"] .pcard { background: rgba(15,24,40,.92); border-color: rgba(255,255,255,.08); box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+.pcard h2 { margin: 0 0 10px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.prows { display: flex; flex-direction: column; gap: 2px; }
+.prow { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; align-items: center; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 12px;
+  background: transparent; font: inherit; color: var(--ink); text-align: left; }
+button.prow { cursor: pointer; } button.prow:hover { background: rgba(11,61,107,.06); }
+html[data-theme="dark"] button.prow:hover { background: rgba(255,255,255,.06); }
+.prow .pdate { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.prow .pval { font-weight: 600; } .prow .pval.muted { font-weight: 500; color: var(--muted); }
+.prow.past { opacity: .6; }
+.prow.now { background: rgba(11,120,194,.10); box-shadow: inset 0 0 0 1px rgba(11,120,194,.25); }
+html[data-theme="dark"] .prow.now { background: rgba(58,166,230,.14); box-shadow: inset 0 0 0 1px rgba(140,205,250,.25); }
+.prow.now .pdate { color: var(--accent); font-weight: 600; }
+html[data-theme="dark"] .prow.now .pdate { color: #8fc9f0; }
+.dayread { margin: -4px 0 10px; font-weight: 600; }

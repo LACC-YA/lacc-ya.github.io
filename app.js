@@ -52,6 +52,7 @@ function fmtTime(t, compact) {
   h = h % 12 || 12;
   return compact ? `${h}${m ? ":" + pad(m) : ""}${ap}` : `${h}:${pad(m)}${ap}`;
 }
+function fmtDateShort(s) { const d = parse(s); return `${DOW[d.getDay()]}, ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}`; }
 function fmtDateLong(s) {
   const d = parse(s);
   return `${DOW[d.getDay()]}, ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}, ${d.getFullYear()}`;
@@ -81,7 +82,7 @@ const $ = s => document.querySelector(s);
 
 // ---------- state ----------
 const state = {
-  view: localStorageGet("view") === "list" ? "list" : "month",
+  view: ["list", "plans"].includes(localStorageGet("view")) ? localStorageGet("view") : "month",
   cursor: new Date(),
   group: localStorageGet("group") || "all",
   dutiesOnly: false,
@@ -254,6 +255,48 @@ function sampleEvents() {
 
 let store;
 
+// ---------- Plans tab: Bible reading plan + Sunday dish duty ----------
+// reading-plan.json: { "title": "...", "days": { "2027-01-01": "Genesis 1–3", ... } }  (added once the list is ready)
+let readingPlan = null;
+fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; if (state.view === "plans") render(); } }).catch(() => {});
+const readingFor = ds => readingPlan?.days?.[ds] || null;
+const isDish = ev => /^\s*dish\b/i.test(ev.title || "");
+const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "")).trim();
+function plansView() {
+  const today = todayStr(), wrap = el("div", { class: "plans" });
+  // Bible reading
+  const rcard = el("section", { class: "pcard" }, el("h2", { text: readingPlan?.title || "Bible reading" }));
+  if (!readingPlan) rcard.append(el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
+  else {
+    const days = Object.keys(readingPlan.days).sort();
+    const start = Math.max(0, days.findIndex(d => d >= today) - 3);
+    rcard.append(el("div", { class: "prows" }, days.slice(start, start + 45).map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
+      el("span", { class: "pdate", text: fmtDateShort(d) + (d === today ? " · Today" : "") }), el("span", { class: "pval", text: readingPlan.days[d] })))));
+  }
+  // Sunday dish duty, from the calendar's "Dish: ..." items
+  const dcard = el("section", { class: "pcard" }, el("h2", { text: "Sunday dish duty" }));
+  const rows = [];
+  let d = addDays(new Date(), -21); d = addDays(d, (7 - d.getDay()) % 7);
+  const end = addDays(new Date(), 26 * 7);
+  let nextMarked = false;
+  for (; d <= end; d = addDays(d, 7)) {
+    const ds = ymd(d), items = state.events.filter(ev => isDish(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
+    const next = !nextMarked && ds >= today; if (next) nextMarked = true;
+    const names = items.map(dishName).join(", ");
+    const row = el(isEditor() || items.length ? "button" : "div", { class: "prow" + (next ? " now" : "") + (ds < today ? " past" : ""),
+      onclick: items.length ? () => openEvent(items[0]) : isEditor() ? () => openForm({ date: ds, title: "Dish: ", kind: "duty", category: "Details" }) : null },
+      el("span", { class: "pdate", text: fmtDateShort(ds) + (next ? (ds === today ? " · Today" : " · Next") : "") }),
+      el("span", { class: "pval" + (names ? "" : " muted"), text: names || (isEditor() ? "＋ Assign" : "Not assigned yet") }));
+    rows.push(row);
+  }
+  // show through the last assigned Sunday, and at least 8 weeks ahead
+  const nextIdx = rows.findIndex(r => r.classList.contains("now"));
+  let lastIdx = -1; rows.forEach((r, i) => { if (!r.querySelector(".pval.muted")) lastIdx = i; });
+  dcard.append(el("div", { class: "prows" }, rows.slice(0, Math.max(lastIdx, nextIdx + 7) + 1)));
+  wrap.append(rcard, dcard);
+  return wrap;
+}
+
 // ---------- rendering ----------
 const mobile = () => matchMedia("(max-width: 640px)").matches;
 
@@ -261,8 +304,9 @@ const firstOf = d => new Date(d.getFullYear(), d.getMonth(), 1);
 const scroller = { first: null, last: null }; // months rendered in the scrolling month view
 function rebuild() {
   const c = state.cursor;
-  const a0 = state.view === "month" && scroller.first ? scroller.first : new Date(c.getFullYear(), c.getMonth() - 1, 1);
-  const a1 = state.view === "month" && scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
+  const now = new Date();
+  const a0 = state.view === "plans" ? new Date(now.getFullYear(), now.getMonth() - 1, 1) : state.view === "month" && scroller.first ? scroller.first : new Date(c.getFullYear(), c.getMonth() - 1, 1);
+  const a1 = state.view === "plans" ? new Date(now.getFullYear(), now.getMonth() + 6, 1) : state.view === "month" && scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
   const from = ymd(addDays(a0, -7)), to = ymd(addDays(new Date(a1.getFullYear(), a1.getMonth() + 1, 0), 7));
   // church events that editors changed/moved/deleted are replaced by a saved copy (replaces: <church id>)
   const replaced = new Set(state.ownEvents.filter(e => e.replaces).map(e => e.replaces));
@@ -282,8 +326,12 @@ function render() {
   renderAuth();
   const main = $("#main");
   const c = state.cursor;
+  document.documentElement.classList.toggle("view-plans", state.view === "plans");
   if (state.view === "month") {
     renderMonthScroll();
+  } else if (state.view === "plans") {
+    scroller.first = scroller.last = null;
+    main.replaceChildren(plansView());
   } else {
     scroller.first = scroller.last = null;
     main.replaceChildren();
@@ -539,6 +587,7 @@ function showAgenda(ds, scroll = true) {
   const evs = eventsOn(ds);
   const box = el("section", { class: "agenda", "aria-live": "polite" },
     el("h3", { text: fmtDateLong(ds) + (ds === todayStr() ? " · Today" : "") }),
+    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds) }) : null,
     evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
     isEditor() ? el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" }) : null);
   cell.closest(".mblock").append(box);
@@ -555,6 +604,7 @@ function openDay(ds) {
   const evs = eventsOn(ds);
   openDialog(
     el("h2", { text: fmtDateLong(ds) }),
+    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds) }) : null,
     evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
     isEditor() ? el("div", { class: "actions" }, el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" })) : null
   );
@@ -1471,12 +1521,13 @@ function switchView(view) {
   const swap = () => {
     state.view = view; localStorageSet("view", view);
     if (view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); }
+    else if (view === "plans") { render(); scrollTo(0, 0); }
     else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(true); }
   };
   const m = $("#main");
   if (switching || !m.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
   switching = true;
-  const dx = view === "list" ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
+  const order = { month: 0, list: 1, plans: 2 }, dx = order[view] > order[state.view] ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
   m.animate([{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${-dx * 12}%)`, opacity: 0 }], { duration: 150, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
     .finished.then(() => {
       swap();
@@ -1526,6 +1577,6 @@ $("#main").addEventListener("touchend", e => { if (tx == null || state.view !== 
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
   let landed = false;
   store.subscribe(evs => { state.ownEvents = evs; merge(); state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render();
-    if (!landed) { landed = true; if (state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(scrollToToday); } },
+    if (!landed) { landed = true; if (state.view === "plans") render(); if (state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(scrollToToday); } },
     e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
 })();
