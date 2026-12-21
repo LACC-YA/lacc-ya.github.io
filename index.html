@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=202612201829">
+  <link rel="stylesheet" href="style.css?v=202612201913">
 </head>
 <body>
 <div class="sticky-head">
@@ -51,6 +51,7 @@
     </div>
   </div>
   <div class="views" role="group" aria-label="View">
+    <button data-view="home" class="seg seg-home">Home</button>
     <button data-view="month" class="seg on">Month</button>
     <button data-view="list" class="seg">List</button>
     <button data-view="plans" class="seg">Plans</button>
@@ -120,6 +121,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=202612201829"></script>
+<script type="module" src="app.js?v=202612201913"></script>
 </body>
 </html>

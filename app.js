@@ -14,6 +14,7 @@ const DEMO = new URLSearchParams(location.search).has("demo");
 import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=202612190205";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar"]);
+(new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 const GROUPS = ["YA", "Faith", "Love"];
@@ -82,7 +83,7 @@ const $ = s => document.querySelector(s);
 
 // ---------- state ----------
 const state = {
-  view: ["list", "plans"].includes(localStorageGet("view")) ? localStorageGet("view") : "month",
+  view: TRY.has("home") && !new URLSearchParams(location.search).has("view") ? "home" : ["list", "plans"].includes(localStorageGet("view")) ? localStorageGet("view") : "month",
   cursor: new Date(),
   group: localStorageGet("group") || "all",
   dutiesOnly: false,
@@ -262,6 +263,44 @@ fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).the
 const readingFor = ds => readingPlan?.days?.[ds] || null;
 const isDish = ev => /^\s*dish\b/i.test(ev.title || "");
 const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "")).trim();
+// ---------- Home tab: the coming week at a glance ----------
+// memory-verses.json: { "verses": { "2026-12-20": { "ref": "John 3:16", "text": "..." }, ... } }  keyed by the week's Sunday
+let memoryVerses = null;
+fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.verses) { memoryVerses = j; if (state.view === "home") render(); } }).catch(() => {});
+function homeView() {
+  const t0 = new Date(), today = todayStr(), days = [...Array(7)].map((_, i) => ymd(addDays(t0, i)));
+  const sunday = ymd(addDays(t0, -t0.getDay())), nextSun = ymd(addDays(t0, (7 - t0.getDay()) % 7));
+  const go = v => el("button", { class: "linkbtn", onclick: () => switchView(v), text: v === "month" ? "Calendar" : "Plans" });
+  const card = (title, more, ...body) => el("section", { class: "pcard" }, el("div", { class: "pchead" }, el("h2", { text: title }), more), ...body);
+  // memory verse
+  const mv = memoryVerses?.verses?.[sunday];
+  const verse = card("Memory verse", null,
+    mv ? el("blockquote", { class: "mverse" }, el("p", { text: mv.text }), el("cite", { text: mv.ref })) : el("p", { class: "empty", text: "This week's memory verse will show here." }));
+  verse.classList.add("verse-card");
+  // this week's events (not duties)
+  const [m0, d0] = fmtDateShort(days[0]).split(", ")[1].split(" "), [m6, d6] = fmtDateShort(days[6]).split(", ")[1].split(" ");
+  const sched = card(`Coming up · ${m0} ${d0}–${m6 === m0 ? "" : m6 + " "}${d6}`, go("month"));
+  const list = el("div", { class: "prows" });
+  for (const ds of days) {
+    const evs = state.events.filter(ev => ev.kind !== "duty" && ev.date <= ds && (ev.endDate || ev.date) >= ds).sort(sortEvs);
+    if (!evs.length) continue;
+    list.append(el("div", { class: "hday" + (ds === today ? " now" : "") }, el("span", { class: "hdate", text: ds === today ? "Today" : fmtDateShort(ds) }),
+      el("div", { class: "hevs" }, evs.map(ev => el("button", { class: "hev", style: catVars(ev), onclick: () => openEvent(ev) },
+        el("i", { class: "hsw" }), el("span", { class: "ht", text: ev.allDay || !ev.start ? (ev.endDate ? "Multi-day" : "All day") : fmtTime(ev.start) }), el("span", { class: "hn", text: ev.title }))))));
+  }
+  sched.append(list.childNodes.length ? list : el("p", { class: "empty", text: "Nothing scheduled this week." }));
+  // reading for the coming 7 days
+  const read = card("Bible reading", go("plans"),
+    readingPlan ? el("div", { class: "prows" }, days.filter(d => readingFor(d)).map(d => el("div", { class: "prow" + (d === today ? " now" : "") },
+      el("span", { class: "pdate", text: d === today ? "Today" : fmtDateShort(d) }), el("span", { class: "pval", text: readingFor(d) }))))
+      : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
+  // dish duty this Sunday
+  const items = state.events.filter(ev => isDish(ev) && ev.date <= nextSun && (ev.endDate || ev.date) >= nextSun);
+  const dish = card("Dish duty", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now" },
+    el("span", { class: "pdate", text: (nextSun === today ? "Today" : fmtDateShort(nextSun)) }),
+    el("span", { class: "pval" + (items.length ? "" : " muted"), text: items.map(dishName).join(", ") || "Not assigned yet" }))));
+  return el("div", { class: "home" }, verse, el("div", { class: "hcol" }, sched), el("div", { class: "hcol" }, read, dish));
+}
 function plansView() {
   const today = todayStr(), wrap = el("div", { class: "plans" });
   // Bible reading
@@ -305,8 +344,8 @@ const scroller = { first: null, last: null }; // months rendered in the scrollin
 function rebuild() {
   const c = state.cursor;
   const now = new Date();
-  const a0 = state.view === "plans" ? new Date(now.getFullYear(), now.getMonth() - 1, 1) : state.view === "month" && scroller.first ? scroller.first : new Date(c.getFullYear(), c.getMonth() - 1, 1);
-  const a1 = state.view === "plans" ? new Date(now.getFullYear(), now.getMonth() + 6, 1) : state.view === "month" && scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
+  const a0 = state.view === "plans" || state.view === "home" ? new Date(now.getFullYear(), now.getMonth() - 1, 1) : state.view === "month" && scroller.first ? scroller.first : new Date(c.getFullYear(), c.getMonth() - 1, 1);
+  const a1 = state.view === "plans" || state.view === "home" ? new Date(now.getFullYear(), now.getMonth() + 6, 1) : state.view === "month" && scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
   const from = ymd(addDays(a0, -7)), to = ymd(addDays(new Date(a1.getFullYear(), a1.getMonth() + 1, 0), 7));
   // church events that editors changed/moved/deleted are replaced by a saved copy (replaces: <church id>)
   const replaced = new Set(state.ownEvents.filter(e => e.replaces).map(e => e.replaces));
@@ -326,9 +365,12 @@ function render() {
   renderAuth();
   const main = $("#main");
   const c = state.cursor;
-  document.documentElement.classList.toggle("view-plans", state.view === "plans");
+  document.documentElement.classList.toggle("view-plans", state.view === "plans" || state.view === "home");
   if (state.view === "month") {
     renderMonthScroll();
+  } else if (state.view === "home") {
+    scroller.first = scroller.last = null;
+    main.replaceChildren(homeView());
   } else if (state.view === "plans") {
     scroller.first = scroller.last = null;
     main.replaceChildren(plansView());
@@ -1521,13 +1563,13 @@ function switchView(view) {
   const swap = () => {
     state.view = view; localStorageSet("view", view);
     if (view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); }
-    else if (view === "plans") { render(); scrollTo(0, 0); }
+    else if (view === "plans" || view === "home") { render(); scrollTo(0, 0); }
     else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(true); }
   };
   const m = $("#main");
   if (switching || !m.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
   switching = true;
-  const order = { month: 0, list: 1, plans: 2 }, dx = order[view] > order[state.view] ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
+  const order = { home: -1, month: 0, list: 1, plans: 2 }, dx = order[view] > order[state.view] ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
   m.animate([{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${-dx * 12}%)`, opacity: 0 }], { duration: 150, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
     .finished.then(() => {
       swap();
@@ -1577,6 +1619,6 @@ $("#main").addEventListener("touchend", e => { if (tx == null || state.view !== 
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
   let landed = false;
   store.subscribe(evs => { state.ownEvents = evs; merge(); state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render();
-    if (!landed) { landed = true; if (state.view === "plans") render(); if (state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(scrollToToday); } },
+    if (!landed) { landed = true; if (state.view === "plans" || state.view === "home") render(); if (state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(scrollToToday); } },
     e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
 })();
