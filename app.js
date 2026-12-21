@@ -259,13 +259,51 @@ function sampleEvents() {
 
 let store;
 
-// ---------- Plans tab: Bible reading plan + Sunday dish duty ----------
+// ---------- Plans tab: Bible reading plan + Sunday duties (dishes and cleaning) ----------
 // reading-plan.json: { "title": "...", "days": { "2027-01-01": "Genesis 1–3", ... } }  (added once the list is ready)
 let readingPlan = null;
 fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; if (state.view === "plans") render(); } }).catch(() => {});
 const readingFor = ds => readingPlan?.days?.[ds] || null;
 const isDish = ev => /^\s*dish\b/i.test(ev.title || "");
 const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "")).trim();
+// Sunday cleaning: sunday-cleaning.json (from the 2027 YA Master's Schedule tab, "Sun Cleaning" column), keyed by Sunday.
+// A calendar item titled "Sun cleaning: ..." on that Sunday wins over the file, so editors can change one on the site.
+let sundayCleaning = null;
+fetch("sunday-cleaning.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { sundayCleaning = j; if (state.view === "plans" || state.view === "home") render(); } }).catch(() => {});
+const isSunClean = ev => /^\s*sun(day)?\s*clean/i.test(ev.title || "");
+const sunCleanName = ev => (ev.who || ev.title.replace(/^\s*sun(day)?\s*cleaning\s*[:\-–]?\s*/i, "")).trim();
+// both Sunday duties for one date: { dish: { items, text }, clean: { items, text } }
+function sundayDuties(ds) {
+  const on = f => state.events.filter(ev => f(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
+  const dish = on(isDish), clean = on(isSunClean);
+  return { dish: { items: dish, text: dish.map(dishName).join(", ") },
+           clean: { items: clean, text: clean.length ? clean.map(sunCleanName).join(", ") : (sundayCleaning?.days?.[ds] || "") } };
+}
+// one Sunday's two duties as labelled lines; a line opens its calendar item, or lets an editor assign dish duty
+function dutyLines(ds, forPrint = false) {
+  const d = sundayDuties(ds);
+  const line = (label, part, assign) => {
+    const open = !forPrint && part.items.length ? () => openEvent(part.items[0]) : !forPrint && assign && isEditor() ? assign : null;
+    return el(open ? "button" : "div", { class: "pduty", onclick: open },
+      el("span", { class: "plab", text: label }),
+      el("span", { class: "pname" + (part.text ? "" : " muted"), text: part.text || (open && !part.items.length ? "＋ Assign" : "Not assigned yet") }));
+  };
+  return el("div", { class: "pduties" },
+    line("Dishes", d.dish, () => openForm({ date: ds, title: "Dish: ", kind: "duty", category: "Details" })),
+    line("Cleaning", d.clean, null));
+}
+// keep each Plans card's scroll position while the page redraws; the first time, scroll to today
+const plansScroll = {};
+function scrollBox(key, ...rows) {
+  const box = el("div", { class: "prows pscroll" }, ...rows);
+  box.addEventListener("scroll", () => { plansScroll[key] = box.scrollTop; }, { passive: true });
+  requestAnimationFrame(() => {
+    if (plansScroll[key] != null) { box.scrollTop = plansScroll[key]; return; }
+    const now = box.querySelector(".now");
+    if (now) box.scrollTop = Math.max(0, now.offsetTop - 6 - (now.previousElementSibling ? now.previousElementSibling.offsetHeight : 0));
+  });
+  return box;
+}
 // ---------- Home tab: the coming week at a glance ----------
 // memory-verses.json: { "verses": { "2026-12-20": { "ref": "John 3:16", "text": "..." }, ... } }  keyed by the week's Sunday
 let memoryVerses = null;
@@ -306,11 +344,10 @@ function homeView(forPrint = false) {
     readingPlan ? el("div", { class: "prows" }, readDays().map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
       el("span", { class: "pdate", text: forPrint ? fmtDateShort(d) : d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), el("span", { class: "pval", text: readingFor(d) }))))
       : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
-  // dish duty this Sunday
-  const items = state.events.filter(ev => isDish(ev) && ev.date <= nextSun && (ev.endDate || ev.date) >= nextSun);
-  const dish = card("Dish duty", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now" },
+  // Sunday duties (dishes + cleaning) this Sunday
+  const dish = card("Sunday duties", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now duty-row" },
     el("span", { class: "pdate", text: (nextSun === today && !forPrint ? "Today" : fmtDateShort(nextSun)) }),
-    el("span", { class: "pval" + (items.length ? "" : " muted"), text: items.map(dishName).join(", ") || "Not assigned yet" }))));
+    dutyLines(nextSun, forPrint))));
   dish.classList.add("dish-card");
   return el("div", { class: "home" }, showVerse ? verse : null, el("div", { class: "hcol" }, sched, dish), el("div", { class: "hcol" }, read));
 }
@@ -321,30 +358,27 @@ function plansView() {
   if (!readingPlan) rcard.append(el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
   else {
     const days = Object.keys(readingPlan.days).sort();
-    const start = Math.max(0, days.findIndex(d => d >= today) - 3);
-    rcard.append(el("div", { class: "prows" }, days.slice(start, start + 45).map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
+    rcard.append(scrollBox("read", days.map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
       el("span", { class: "pdate", text: fmtDateShort(d) + (d === today ? " · Today" : "") }), el("span", { class: "pval", text: readingPlan.days[d] })))));
   }
-  // Sunday dish duty, from the calendar's "Dish: ..." items
-  const dcard = el("section", { class: "pcard" }, el("h2", { text: "Sunday dish duty" }));
+  // Sunday duties: dish duty (the calendar's "Dish: ..." items) and cleaning (sunday-cleaning.json / "Sun cleaning: ..." items)
+  const dcard = el("section", { class: "pcard" }, el("h2", { text: "Sunday duties" }));
   const rows = [];
   let d = addDays(new Date(), -21); d = addDays(d, (7 - d.getDay()) % 7);
-  const end = addDays(new Date(), 26 * 7);
+  // through the end of the cleaning list or the last dish duty, at least 26 weeks ahead, at most about 13 months
+  const lastDish = state.events.filter(isDish).reduce((m, ev) => ev.date > m ? ev.date : m, "");
+  const lastClean = Object.keys(sundayCleaning?.days || {}).sort().pop() || "";
+  const endStr = [ymd(addDays(new Date(), 26 * 7)), lastDish, lastClean].sort().pop();
+  const end = new Date(Math.min(parse(endStr), addDays(new Date(), 400)));
   let nextMarked = false;
   for (; d <= end; d = addDays(d, 7)) {
-    const ds = ymd(d), items = state.events.filter(ev => isDish(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
+    const ds = ymd(d);
     const next = !nextMarked && ds >= today; if (next) nextMarked = true;
-    const names = items.map(dishName).join(", ");
-    const row = el(isEditor() || items.length ? "button" : "div", { class: "prow" + (next ? " now" : "") + (ds < today ? " past" : ""),
-      onclick: items.length ? () => openEvent(items[0]) : isEditor() ? () => openForm({ date: ds, title: "Dish: ", kind: "duty", category: "Details" }) : null },
+    rows.push(el("div", { class: "prow duty-row" + (next ? " now" : "") + (ds < today ? " past" : "") },
       el("span", { class: "pdate", text: fmtDateShort(ds) + (next ? (ds === today ? " · Today" : " · Next") : "") }),
-      el("span", { class: "pval" + (names ? "" : " muted"), text: names || (isEditor() ? "＋ Assign" : "Not assigned yet") }));
-    rows.push(row);
+      dutyLines(ds)));
   }
-  // show through the last assigned Sunday, and at least 8 weeks ahead
-  const nextIdx = rows.findIndex(r => r.classList.contains("now"));
-  let lastIdx = -1; rows.forEach((r, i) => { if (!r.querySelector(".pval.muted")) lastIdx = i; });
-  dcard.append(el("div", { class: "prows" }, rows.slice(0, Math.max(lastIdx, nextIdx + 7) + 1)));
+  dcard.append(scrollBox("duty", rows));
   wrap.append(rcard, dcard);
   return wrap;
 }
@@ -358,7 +392,7 @@ function rebuild() {
   const c = state.cursor;
   const now = new Date();
   const a0 = state.view === "plans" || state.view === "home" ? new Date(now.getFullYear(), now.getMonth() - 1, 1) : state.view === "month" && scroller.first ? scroller.first : new Date(c.getFullYear(), c.getMonth() - 1, 1);
-  const a1 = state.view === "plans" || state.view === "home" ? new Date(now.getFullYear(), now.getMonth() + 6, 1) : state.view === "month" && scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
+  const a1 = state.view === "plans" || state.view === "home" ? new Date(now.getFullYear(), now.getMonth() + 13, 1) : state.view === "month" && scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
   const from = ymd(addDays(a0, -7)), to = ymd(addDays(new Date(a1.getFullYear(), a1.getMonth() + 1, 0), 7));
   // church events that editors changed/moved/deleted are replaced by a saved copy (replaces: <church id>)
   const replaced = new Set(state.ownEvents.filter(e => e.replaces).map(e => e.replaces));
@@ -1543,7 +1577,7 @@ function buildPrint() {
     printKey());
   printNow();
 }
-// print the Home tab: memory verses, the coming week, Bible reading and dish duty
+// print the Home tab: memory verses, the coming week, Bible reading and Sunday duties
 function printWeek() {
   forceLight = true;
   let home;
@@ -1658,6 +1692,7 @@ let switching = false;
 function switchView(view) {
   const swap = () => {
     state.view = view; localStorageSet("view", view);
+    if (view === "plans") for (const k in plansScroll) delete plansScroll[k]; // open Plans at today again
     if (view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); }
     else if (view === "plans" || view === "home") { render(); scrollTo(0, 0); }
     else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(true); }
