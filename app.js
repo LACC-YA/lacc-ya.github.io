@@ -273,9 +273,15 @@ function homeView() {
   const go = v => el("button", { class: "linkbtn", onclick: () => switchView(v), text: v === "month" ? "Calendar" : "Plans" });
   const card = (title, more, ...body) => el("section", { class: "pcard" }, el("div", { class: "pchead" }, el("h2", { text: title }), more), ...body);
   // memory verse
-  const mv = memoryVerses?.verses?.[sunday];
-  const verse = card("Memory verse", null,
-    mv ? el("blockquote", { class: "mverse" }, el("p", { text: mv.text }), el("cite", { text: mv.ref })) : el("p", { class: "empty", text: "This week's memory verse will show here." }));
+  // last week, this week and next week, as three mini cards
+  const wk = off => { const s0 = addDays(parse(sunday), off * 7), s6 = addDays(s0, 6);
+    const a = fmtDateShort(ymd(s0)).split(", ")[1], b = fmtDateShort(ymd(s6)).split(", ")[1];
+    return { key: ymd(s0), range: a.split(" ")[0] === b.split(" ")[0] ? `${a}–${b.split(" ")[1]}` : `${a} – ${b}` }; };
+  const mini = (off, label) => { const w = wk(off), v = memoryVerses?.verses?.[w.key];
+    return el("div", { class: "mvmini" + (off === 0 ? " now" : "") },
+      el("div", { class: "mvhead" }, el("span", { class: "mvlabel", text: label }), el("span", { class: "mvrange", text: w.range })),
+      v ? el("blockquote", { class: "mverse" }, el("p", { text: v.text }), el("cite", { text: v.ref })) : el("p", { class: "empty", text: "Not added yet" })); };
+  const verse = card("Memory verse", null, el("div", { class: "mvgrid" }, mini(-1, "Last week"), mini(0, "This week"), mini(1, "Next week")));
   verse.classList.add("verse-card");
   // this week's events (not duties)
   const [m0, d0] = fmtDateShort(days[0]).split(", ")[1].split(" "), [m6, d6] = fmtDateShort(days[6]).split(", ")[1].split(" ");
