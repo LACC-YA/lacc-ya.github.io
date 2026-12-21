@@ -1052,3 +1052,9 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .print-area .pscroll { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .pscroll > * { flex-shrink: 0; } /* rows keep their full height inside the scrolling list */
 #main { touch-action: pan-y pinch-zoom; }
+
+/* Home printout: show whole event names (the on-screen two-line clamp doesn't apply on paper) */
+@media print {
+  html .print-area .phome .hev .hn { display: block !important; -webkit-line-clamp: none !important; line-clamp: none !important;
+    -webkit-box-orient: initial !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; }
+}
