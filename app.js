@@ -289,10 +289,11 @@ function homeView() {
         el("i", { class: "hsw" }), el("span", { class: "ht", text: ev.allDay || !ev.start ? (ev.endDate ? "Multi-day" : "All day") : fmtTime(ev.start) }), el("span", { class: "hn", text: ev.title }))))));
   }
   sched.append(list.childNodes.length ? list : el("p", { class: "empty", text: "Nothing scheduled this week." }));
-  // reading for the coming 7 days
+  // reading: yesterday, today and the next 2 days (or today and the next 3 when there's no yesterday)
+  const readDays = () => { const y = ymd(addDays(t0, -1)); const base = readingFor(y) ? [-1, 0, 1, 2] : [0, 1, 2, 3]; return base.map(i => ymd(addDays(t0, i))).filter(readingFor); };
   const read = card("Bible reading", go("plans"),
-    readingPlan ? el("div", { class: "prows" }, days.filter(d => readingFor(d)).map(d => el("div", { class: "prow" + (d === today ? " now" : "") },
-      el("span", { class: "pdate", text: d === today ? "Today" : fmtDateShort(d) }), el("span", { class: "pval", text: readingFor(d) }))))
+    readingPlan ? el("div", { class: "prows" }, readDays().map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
+      el("span", { class: "pdate", text: d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), el("span", { class: "pval", text: readingFor(d) }))))
       : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
   // dish duty this Sunday
   const items = state.events.filter(ev => isDish(ev) && ev.date <= nextSun && (ev.endDate || ev.date) >= nextSun);
