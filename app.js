@@ -332,7 +332,6 @@ function homeView(forPrint = false) {
   // this week's events (not duties)
   const [m0, d0] = fmtDateShort(days[0]).split(", ")[1].split(" "), [m6, d6] = fmtDateShort(days[6]).split(", ")[1].split(" ");
   const sched = card(`Coming up · ${m0} ${d0}–${m6 === m0 ? "" : m6 + " "}${d6}`, go("month"));
-  sched.classList.add("sched-card");
   const list = el("div", { class: "prows" });
   for (const ds of days) {
     const evs = state.events.filter(ev => ev.kind !== "duty" && ev.date <= ds && (ev.endDate || ev.date) >= ds).sort(sortEvs);
