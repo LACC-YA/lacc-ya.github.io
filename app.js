@@ -13,13 +13,13 @@ const firebaseConfig = {
 const DEMO = new URLSearchParams(location.search).has("demo");
 import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=202612190205";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
-const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review"]);
+const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 // "review": the Dec 21 design-review fixes, live by default since Dec 21
 const REVIEW = TRY.has("review");
 const YA_NAME = REVIEW ? "Young Adults" : "All YA";
-// "smooth" (preview, ?try=smooth): faster opening, and a swipe between tabs where the next page follows your finger
+// "smooth": faster opening, and a swipe between tabs where the next page follows your finger; live by default since Dec 24
 const SMOOTH = TRY.has("smooth");
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 const GROUPS = ["YA", "Faith", "Love"];
@@ -107,7 +107,7 @@ function localStorageGet(k) { try { return localStorage.getItem("yacal." + k); }
 function localStorageSet(k, v) { try { localStorage.setItem("yacal." + k, v); } catch {} }
 const isOwner = () => !!state.user && state.user.email?.toLowerCase() === OWNER;
 const isEditorRole = () => isOwner() || (!!state.user && state.editors.includes(state.user.email?.toLowerCase()));
-// no editing while the screen still shows the remembered copy (preview "smooth"), so old data is never saved back
+// no editing while the screen still shows the remembered copy ("smooth"), so old data is never saved back
 const isEditor = () => !state.stale && isEditorRole();
 
 // ---------- event logic ----------
@@ -1740,7 +1740,7 @@ function switchView(view, fromPx = 0) {
     })
     .catch(() => {}).finally(() => { switching = false; });
 }
-// ---------- preview "smooth": both pages move together, and the next one follows your finger ----------
+// ---------- "smooth": both pages move together, and the next one follows your finger ----------
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tabsShown = () => [...document.querySelectorAll(".views [data-view]")].filter(b => getComputedStyle(b).display !== "none").map(b => b.dataset.view);
 const viewOrder = v => ["home", "month", "list", "plans"].indexOf(v);
@@ -1921,7 +1921,7 @@ let tx = null;
 $("#main").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
 $("#main").addEventListener("touchend", e => { if (SMOOTH || tx == null || state.view !== "list") return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) shift(dx < 0 ? 1 : -1); tx = null; });
 
-// preview "smooth": keep the last calendar on this device, so it shows at once while the live one loads
+// "smooth": keep the last calendar on this device, so it shows at once while the live one loads
 const CACHE_KEY = "yacal.cache.v1";
 let cacheTimer = 0;
 function saveCache() {
