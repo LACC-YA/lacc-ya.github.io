@@ -366,7 +366,7 @@ function plansView() {
       el("span", { class: "pdate", text: fmtDateShort(d) + (d === today ? " · Today" : "") }), el("span", { class: "pval", text: readingPlan.days[d] })))));
   }
   // Sunday duties: dish duty (the calendar's "Dish: ..." items) and cleaning (sunday-cleaning.json / "Sun cleaning: ..." items)
-  const dcard = el("section", { class: "pcard" }, el("h2", { text: "Sunday duties" }));
+  const dcard = el("section", { class: "pcard duties-card" }, el("h2", { text: "Sunday duties" }));
   const rows = [];
   let d = addDays(new Date(), -21); d = addDays(d, (7 - d.getDay()) % 7);
   // through the end of the cleaning list or the last dish duty, at least 26 weeks ahead, at most about 13 months
