@@ -1058,3 +1058,11 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
   html .print-area .phome .hev .hn { display: block !important; -webkit-line-clamp: none !important; line-clamp: none !important;
     -webkit-box-orient: initial !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; }
 }
+
+/* Plans: memory verses, one row per week, across the full width under the other two lists */
+.plans .verses-card { grid-column: 1 / -1; }
+.verse-row .pval { font-weight: 500; }
+.verse-row .vref { font-weight: 700; }
+.verse-row .vtext { max-width: 75ch; text-wrap: pretty; }
+.verse-row .vnow { display: block; }
+@media (max-width: 480px) { .prow.verse-row { grid-template-columns: 1fr; gap: 2px; } }

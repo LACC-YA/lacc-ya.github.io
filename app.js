@@ -311,7 +311,7 @@ function scrollBox(key, ...rows) {
 // ---------- Home tab: the coming week at a glance ----------
 // memory-verses.json: { "verses": { "2026-12-20": { "ref": "John 3:16", "text": "..." }, ... } }  keyed by the week's Sunday
 let memoryVerses = null;
-fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.verses) { memoryVerses = j; if (state.view === "home") render(); } }).catch(() => {});
+fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.verses) { memoryVerses = j; if (state.view === "home" || state.view === "plans") render(); } }).catch(() => {});
 function homeView(forPrint = false) {
   const t0 = new Date(), today = todayStr(), days = [...Array(7)].map((_, i) => ymd(addDays(t0, i)));
   const sunday = ymd(addDays(t0, -t0.getDay())), nextSun = ymd(addDays(t0, (7 - t0.getDay()) % 7));
@@ -383,7 +383,18 @@ function plansView() {
       dutyLines(ds)));
   }
   dcard.append(scrollBox("duty", rows));
-  wrap.append(rcard, dcard);
+  // Memory verses: every week in memory-verses.json, opening at this week's
+  const vcard = el("section", { class: "pcard verses-card" }, el("h2", { text: "Memory verses" }));
+  const vdays = Object.keys(memoryVerses?.verses || {}).sort();
+  if (!vdays.length) vcard.append(el("p", { class: "empty", text: "The memory verses will show here once they're added." }));
+  else {
+    const thisSun = ymd(addDays(new Date(), -new Date().getDay())), thisYear = today.slice(0, 4);
+    vcard.append(scrollBox("verse", vdays.map(ds => { const v = memoryVerses.verses[ds], now = ds === thisSun;
+      return el("div", { class: "prow verse-row" + (now ? " now" : "") + (ds < thisSun ? " past" : "") },
+        el("span", { class: "pdate" }, fmtDateShort(ds) + (ds.startsWith(thisYear) ? "" : ", " + ds.slice(0, 4)), now ? el("span", { class: "vnow", text: "This week" }) : null),
+        el("div", { class: "pval" }, el("div", { class: "vref", text: v.ref }), el("div", { class: "vtext", text: v.text }))); })));
+  }
+  wrap.append(rcard, dcard, vcard);
   return wrap;
 }
 
