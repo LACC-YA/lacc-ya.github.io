@@ -1952,7 +1952,7 @@ function loadChurch() {
   const cached = SMOOTH && !DEMO && showCache();
   render();
   if (cached && state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(() => scrollToToday(true));
-  if (SMOOTH) loadChurch(); // don't wait for the sign-in code first
+  if (cached) loadChurch(); // with a remembered copy on screen, don't wait for the sign-in code first
   try {
     store = instrument(DEMO ? demoStore() : await firebaseStore());
     if (DEMO) setStatus("Demo mode — sample events, nothing is saved.");
@@ -1970,7 +1970,7 @@ function loadChurch() {
     }
     render();
   });
-  if (!SMOOTH) loadChurch();
+  if (!cached) loadChurch();
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
   let landed = cached; // the remembered copy is already in place, so don't move the page again
   store.subscribe((evs, fromCache) => {
