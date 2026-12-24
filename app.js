@@ -388,11 +388,16 @@ function plansView() {
   const vdays = Object.keys(memoryVerses?.verses || {}).sort();
   if (!vdays.length) vcard.append(el("p", { class: "empty", text: "The memory verses will show here once they're added." }));
   else {
-    const thisSun = ymd(addDays(new Date(), -new Date().getDay())), thisYear = today.slice(0, 4);
-    vcard.append(scrollBox("verse", vdays.map(ds => { const v = memoryVerses.verses[ds], now = ds === thisSun;
-      return el("div", { class: "prow verse-row" + (now ? " now" : "") + (ds < thisSun ? " past" : "") },
-        el("span", { class: "pdate" }, fmtDateShort(ds) + (ds.startsWith(thisYear) ? "" : ", " + ds.slice(0, 4)), now ? el("span", { class: "vnow", text: "This week" }) : null),
-        el("div", { class: "pval" }, el("div", { class: "vref", text: v.ref }), el("div", { class: "vtext", text: v.text }))); })));
+    const sun = off => ymd(addDays(new Date(), off * 7 - new Date().getDay())), thisSun = sun(0), thisYear = today.slice(0, 4);
+    const tags = { [sun(-1)]: "Last week", [thisSun]: "This week", [sun(1)]: "Next week" };
+    const vbox = scrollBox("verse", vdays.map(ds => { const v = memoryVerses.verses[ds], now = ds === thisSun, tag = tags[ds];
+      return el("div", { class: "prow verse-row" + (now ? " now" : tag ? " near" : "") + (ds < thisSun ? " past" : "") },
+        el("span", { class: "pdate" }, fmtDateShort(ds) + (ds.startsWith(thisYear) ? "" : ", " + ds.slice(0, 4)), tag ? el("span", { class: "vnow", text: tag }) : null),
+        el("div", { class: "pval" }, el("div", { class: "vref", text: v.ref }), el("div", { class: "vtext", text: v.text }))); }));
+    vcard.append(vbox);
+    // tall enough to show last, this and next week together (up to 80% of the screen)
+    requestAnimationFrame(() => { const h = [...vbox.querySelectorAll(".near, .now")].reduce((s, n) => s + n.offsetHeight + 2, 34);
+      if (h > vbox.clientHeight) vbox.style.maxHeight = Math.min(h, innerHeight * .8) + "px"; });
   }
   wrap.append(rcard, dcard, vcard);
   return wrap;
