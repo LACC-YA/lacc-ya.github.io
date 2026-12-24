@@ -1744,7 +1744,7 @@ function switchView(view, fromPx = 0) {
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tabsShown = () => [...document.querySelectorAll(".views [data-view]")].filter(b => getComputedStyle(b).display !== "none").map(b => b.dataset.view);
 const viewOrder = v => ["home", "month", "list", "plans"].indexOf(v);
-const moveX = (x, y = 0) => `translate3d(${x}px, ${y}px, 0)`;
+const moveX = x => `translate3d(${x}px, 0, 0)`; // pages only ever move sideways
 let settle = null; // finishes the slide that's still running, so a new tap or swipe never has to wait
 const markTab = view => document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === view));
 // a second page, laid over the real one, just below the header
@@ -1786,7 +1786,8 @@ function makePeek(view) {
     if (t) off = Math.min(t.offsetTop - 12, p.inner.offsetHeight - (innerHeight - head));
   }
   p.inner.style.marginTop = -Math.max(0, off) + "px";
-  return { view, layer: p.layer, rise: head - parseFloat(p.layer.style.top) };
+  p.layer.style.top = head + "px"; // already at the height it lands on, so it only has to move across
+  return { view, layer: p.layer };
 }
 // glide each [node, from, to], then run done() once
 function glide(moves, duration, done) {
@@ -1862,7 +1863,7 @@ function smoothSwipe() {
       if (go && P.view === next) {
         markTab(next);
         const time = Math.min(280, Math.max(130, (w - Math.abs(dx)) / Math.max(1.4, Math.abs(speed))));
-        glide([[main, here, moveX(-side * w)], [P.layer, there, moveX(0, P.rise)]], time, () => { P.layer.remove(); showView(next); });
+        glide([[main, here, moveX(-side * w)], [P.layer, there, moveX(0)]], time, () => { P.layer.remove(); showView(next); });
       } else {
         glide([[main, here, moveX(0)], [P.layer, there, moveX(side * w)]], 200, () => P.layer.remove());
       }
