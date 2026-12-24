@@ -19,6 +19,8 @@ TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 // "review": the Dec 21 design-review fixes, live by default since Dec 21
 const REVIEW = TRY.has("review");
 const YA_NAME = REVIEW ? "Young Adults" : "All YA";
+// "smooth" (preview, ?try=smooth): faster opening, and a swipe between tabs where the next page follows your finger
+const SMOOTH = TRY.has("smooth");
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 const GROUPS = ["YA", "Faith", "Love"];
 const CATEGORIES = [ // display order everywhere; d* = dark mode colors (white text passes contrast on all fills)
@@ -104,7 +106,9 @@ const state = {
 function localStorageGet(k) { try { return localStorage.getItem("yacal." + k); } catch { return null; } }
 function localStorageSet(k, v) { try { localStorage.setItem("yacal." + k, v); } catch {} }
 const isOwner = () => !!state.user && state.user.email?.toLowerCase() === OWNER;
-const isEditor = () => isOwner() || (!!state.user && state.editors.includes(state.user.email?.toLowerCase()));
+const isEditorRole = () => isOwner() || (!!state.user && state.editors.includes(state.user.email?.toLowerCase()));
+// no editing while the screen still shows the remembered copy (preview "smooth"), so old data is never saved back
+const isEditor = () => !state.stale && isEditorRole();
 
 // ---------- event logic ----------
 function groupKey(ev) {
@@ -126,7 +130,7 @@ function visible(ev) {
 }
 function eventsOn(day) {
   return state.events
-    .filter(ev => visible(ev) && ev.date <= day && (ev.endDate || ev.date) >= day)
+    .filter(ev => ev.date <= day && (ev.endDate || ev.date) >= day && visible(ev))
     .sort(sortEvs);
 }
 
@@ -144,8 +148,8 @@ async function firebaseStore() {
   fb.getRedirectResult(auth).catch(() => {});
   return {
     subscribe(cb, onErr) {
-      return fb.onSnapshot(evCol,
-        snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() }))), onErr);
+      return fb.onSnapshot(evCol, { includeMetadataChanges: SMOOTH }, // so "smooth" hears when the server has answered
+        snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() })), snap.metadata.fromCache), onErr);
     },
     onAuth(cb) {
       fb.onAuthStateChanged(auth, u => {
@@ -262,14 +266,14 @@ let store;
 // ---------- Plans tab: Bible reading plan + Sunday duties (dishes and cleaning) ----------
 // reading-plan.json: { "title": "...", "days": { "2027-01-01": "Genesis 1–3", ... } }  (added once the list is ready)
 let readingPlan = null;
-fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; if (state.view === "plans") render(); } }).catch(() => {});
+fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {});
 const readingFor = ds => readingPlan?.days?.[ds] || null;
 const isDish = ev => /^\s*dish\b/i.test(ev.title || "");
 const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "")).trim();
 // Sunday cleaning: sunday-cleaning.json (from the 2027 YA Master's Schedule tab, "Sun Cleaning" column), keyed by Sunday.
 // A calendar item titled "Sun cleaning: ..." on that Sunday wins over the file, so editors can change one on the site.
 let sundayCleaning = null;
-fetch("sunday-cleaning.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { sundayCleaning = j; if (state.view === "plans" || state.view === "home") render(); } }).catch(() => {});
+fetch("sunday-cleaning.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { sundayCleaning = j; saveCache(); if (state.view === "plans" || state.view === "home") render(); } }).catch(() => {});
 const isSunClean = ev => /^\s*sun(day)?\s*clean/i.test(ev.title || "");
 // group name only: "Faith (all)" or "All Faith" reads as "Faith"
 const sunCleanName = ev => (ev.who || ev.title.replace(/^\s*sun(day)?\s*cleaning\s*[:\-–]?\s*/i, ""))
@@ -311,7 +315,7 @@ function scrollBox(key, ...rows) {
 // ---------- Home tab: the coming week at a glance ----------
 // memory-verses.json: { "verses": { "2026-12-20": { "ref": "John 3:16", "text": "..." }, ... } }  keyed by the week's Sunday
 let memoryVerses = null;
-fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.verses) { memoryVerses = j; if (state.view === "home" || state.view === "plans") render(); } }).catch(() => {});
+fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.verses) { memoryVerses = j; saveCache(); if (state.view === "home" || state.view === "plans") render(); } }).catch(() => {});
 function homeView(forPrint = false) {
   const t0 = new Date(), today = todayStr(), days = [...Array(7)].map((_, i) => ymd(addDays(t0, i)));
   const sunday = ymd(addDays(t0, -t0.getDay())), nextSun = ymd(addDays(t0, (7 - t0.getDay()) % 7));
@@ -642,7 +646,7 @@ function renderAuth() {
   // on phones these fold into a "Menu" dropdown so the pinned header stays short
   const list = el("div", { class: "authlist" });
   const item = (text, fn) => el("button", { class: "btn ghost small", text, onclick: () => { closeMenu(list); fn(); } });
-  if (isEditor()) {
+  if (isEditorRole()) {
     list.append(item("Announcement", openAnnouncement), item("History", openHistory), item("Bulk add", openBulk));
     if (isOwner()) list.append(item("Editors", openEditors), item("AI key", openAiKey));
   } else {
@@ -699,6 +703,14 @@ function dayRows(evs) {
     el("span", { class: "lb" }, el("span", { class: "ln" }, gdot(ev), shownTitle(ev)),
       el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who].filter(Boolean).join(" · ") })))));
 }
+function agendaBox(ds) {
+  const evs = eventsOn(ds);
+  return el("section", { class: "agenda", "aria-live": "polite" },
+    el("h3", { text: fmtDateLong(ds) + (ds === todayStr() ? " · Today" : "") }),
+    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds).replace(/\n/g, " · ") }) : null,
+    evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
+    isEditor() ? el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" }) : null);
+}
 // Preview (?try=dots): on phones a tapped day shows its events under that month instead of a pop-up
 let agendaDay = null;
 function showAgenda(ds, scroll = true) {
@@ -708,12 +720,7 @@ function showAgenda(ds, scroll = true) {
   const cell = document.querySelector(`.mscroll .bg:not(.out)[data-date="${ds}"]`);
   if (!cell) return;
   cell.classList.add("sel");
-  const evs = eventsOn(ds);
-  const box = el("section", { class: "agenda", "aria-live": "polite" },
-    el("h3", { text: fmtDateLong(ds) + (ds === todayStr() ? " · Today" : "") }),
-    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds).replace(/\n/g, " · ") }) : null,
-    evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
-    isEditor() ? el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" }) : null);
+  const box = agendaBox(ds);
   cell.closest(".mblock").append(box);
   // just make sure the start of the list peeks into view; keep the calendar on screen
   if (scroll) { const over = box.getBoundingClientRect().top - (innerHeight - 170); if (over > 0) scrollBy({ top: over, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
@@ -1709,14 +1716,17 @@ $("#mKeyBtn").onclick = openFromMore("#keyBtn", "#keyPanel");
 $("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render(); };
 // Month ⇄ List slides sideways: the old view slides out, the new one slides in (straight across, never diagonal)
 let switching = false;
+// draw a tab and put the page where that tab opens
+function showView(view) {
+  state.view = view; localStorageSet("view", view);
+  if (view === "plans") for (const k in plansScroll) delete plansScroll[k]; // open Plans at today again
+  if (view === "month") { scroller.first = null; render(); if (!SMOOTH) renderMonthScroll(firstOf(state.cursor)); } // render() already draws it
+  else if (view === "plans" || view === "home") { render(); scrollTo(0, 0); }
+  else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(true); }
+}
 function switchView(view, fromPx = 0) {
-  const swap = () => {
-    state.view = view; localStorageSet("view", view);
-    if (view === "plans") for (const k in plansScroll) delete plansScroll[k]; // open Plans at today again
-    if (view === "month") { scroller.first = null; render(); renderMonthScroll(firstOf(state.cursor)); }
-    else if (view === "plans" || view === "home") { render(); scrollTo(0, 0); }
-    else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(true); }
-  };
+  if (SMOOTH) return slideTo(view);
+  const swap = () => showView(view);
   const m = $("#main");
   if (switching || !m.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
   switching = true;
@@ -1730,11 +1740,143 @@ function switchView(view, fromPx = 0) {
     })
     .catch(() => {}).finally(() => { switching = false; });
 }
-document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (state.view !== b.dataset.view) switchView(b.dataset.view); });
+// ---------- preview "smooth": both pages move together, and the next one follows your finger ----------
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tabsShown = () => [...document.querySelectorAll(".views [data-view]")].filter(b => getComputedStyle(b).display !== "none").map(b => b.dataset.view);
+const viewOrder = v => ["home", "month", "list", "plans"].indexOf(v);
+const moveX = (x, y = 0) => `translate3d(${x}px, ${y}px, 0)`;
+let settle = null; // finishes the slide that's still running, so a new tap or swipe never has to wait
+const markTab = view => document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+// a second page, laid over the real one, just below the header
+function peekLayer() {
+  const inner = el("main", { class: "peek-inner" }), layer = el("div", { class: "peek", "aria-hidden": "true" }, inner);
+  layer.style.top = $(".sticky-head").offsetHeight + "px";
+  return { layer, inner };
+}
+function headHeight(view) { // the header is shorter on some tabs
+  const c = document.documentElement.classList, month = c.contains("view-month"), plans = c.contains("view-plans");
+  const set = (a, b) => { c.toggle("view-month", a); c.toggle("view-plans", b); };
+  set(view === "month", view === "plans" || view === "home");
+  const h = $(".sticky-head").offsetHeight;
+  set(month, plans);
+  return h;
+}
+// draw the neighbouring tab as it will look when it opens, without changing the page you're on
+function makePeek(view) {
+  const keep = { view: state.view, events: state.events, first: scroller.first, last: scroller.last };
+  const month = firstOf(state.cursor), p = peekLayer();
+  state.view = view;
+  if (view === "month") { scroller.first = month; scroller.last = addMonths(month, 1); }
+  if (view === "plans") for (const k in plansScroll) delete plansScroll[k];
+  rebuild();
+  const node = view === "home" ? homeView() : view === "plans" ? plansView() : view === "list" ? listView(state.cursor)
+    : el("div", { class: "mscroll" }, monthBlock(month), monthBlock(addMonths(month, 1)));
+  if (view === "month" && dotsOn()) {
+    const ds = agendaDay || todayStr(), cell = node.querySelector(`.bg:not(.out)[data-date="${ds}"]`);
+    if (cell) { cell.classList.add("sel"); cell.closest(".mblock").append(agendaBox(ds)); }
+  }
+  state.view = keep.view; state.events = keep.events; scroller.first = keep.first; scroller.last = keep.last;
+  p.inner.append(node);
+  $("#main").after(p.layer);
+  const head = headHeight(view);
+  let off = 0;
+  if (view === "month") { const b = p.inner.querySelector(".mblock"); if (b) off = b.offsetTop - 6; }
+  else if (view === "list" && sameMonth(state.cursor, new Date())) {
+    const t = p.inner.querySelector(".lday.today") || [...p.inner.querySelectorAll(".lday")].find(x => x.dataset.date > todayStr());
+    if (t) off = Math.min(t.offsetTop - 12, p.inner.offsetHeight - (innerHeight - head));
+  }
+  p.inner.style.marginTop = -Math.max(0, off) + "px";
+  return { view, layer: p.layer, rise: head - parseFloat(p.layer.style.top) };
+}
+// glide each [node, from, to], then run done() once
+function glide(moves, duration, done) {
+  const anims = moves.map(([n, a, b]) => n.animate([{ transform: a }, { transform: b }], { duration, easing: "cubic-bezier(.22,.8,.3,1)", fill: "forwards" }));
+  let over = false;
+  const end = () => {
+    if (over) return;
+    over = true; settle = null; switching = false;
+    anims.forEach(a => a.cancel()); moves.forEach(([n]) => { n.style.transform = ""; });
+    done();
+  };
+  settle = end; switching = true;
+  Promise.all(anims.map(a => a.finished)).then(end, () => {});
+  setTimeout(end, duration + 150);
+}
+// a tap: keep the page you're leaving as it is, draw the new one once underneath, slide both
+function slideTo(view) {
+  if (settle) settle();
+  if (view === state.view) return;
+  const main = $("#main");
+  if (!main.animate || reduceMotion()) return showView(view);
+  const dir = viewOrder(view) > viewOrder(state.view) ? 1 : -1, w = innerWidth;
+  const old = peekLayer(), y = main.getBoundingClientRect().top - parseFloat(old.layer.style.top);
+  const scrolls = [...main.querySelectorAll(".pscroll")].map(n => [n, n.scrollTop]);
+  old.inner.style.marginTop = y + "px";
+  old.inner.append(...main.childNodes);
+  main.after(old.layer);
+  scrolls.forEach(([n, t]) => { n.scrollTop = t; });
+  showView(view);
+  glide([[old.layer, moveX(0), moveX(-dir * w)], [main, moveX(dir * w), moveX(0)]], 260, () => old.layer.remove());
+}
+function smoothSwipe() {
+  const main = $("#main");
+  document.addEventListener("touchstart", e => {
+    const target = e.target, t = e.touches[0];
+    if (e.touches.length !== 1 || dlg.open || document.body.classList.contains("dragging")) return;
+    if (!main.contains(target) && !settle) return;
+    if (t.clientX < 24 || t.clientX > innerWidth - 24 || t.clientY < $(".sticky-head").offsetHeight || target.closest?.("input, textarea, select, .ddpanel, .fab, dialog")) return;
+    if (settle) settle();
+    let x0 = t.clientX, y0 = t.clientY, dx = 0, mode = null, peek = null, trail = [[e.timeStamp, t.clientX]];
+    const stop = () => { for (const [k, f] of handlers) target.removeEventListener(k, f); };
+    const drop = () => { peek?.layer.remove(); peek = null; main.style.transform = ""; };
+    const move = ev => {
+      if (ev.touches.length !== 1 || document.body.classList.contains("dragging")) { drop(); stop(); return; }
+      const p = ev.touches[0];
+      if (mode === null) {
+        const ax = Math.abs(p.clientX - x0), ay = Math.abs(p.clientY - y0);
+        if (ax < 8 && ay < 8) return;
+        if (ax <= ay * 1.2) { stop(); return; } // scrolling up or down
+        mode = "x"; x0 = p.clientX;            // start from here, so the page doesn't jump
+      }
+      trail.push([ev.timeStamp, p.clientX]); if (trail.length > 8) trail.shift();
+      const raw = p.clientX - x0, tabs = tabsShown(), next = tabs[tabs.indexOf(state.view) + (raw < 0 ? 1 : -1)];
+      dx = next ? raw : raw * 0.25; // resist at the first and last tab
+      if (reduceMotion()) return;
+      if (peek && peek.view !== next) { peek.layer.remove(); peek = null; }
+      if (next && raw && !peek) peek = makePeek(next);
+      main.style.transform = moveX(dx);
+      if (peek) peek.layer.style.transform = moveX(dx + (raw < 0 ? innerWidth : -innerWidth));
+    };
+    const end = ev => {
+      stop();
+      if (mode !== "x") return;
+      const now = ev.timeStamp, x = ev.changedTouches[0].clientX;
+      const from = trail.find(([at]) => now - at < 100) || trail[trail.length - 1];
+      const speed = now > from[0] ? (x - from[1]) / (now - from[0]) : 0; // px per ms, just before letting go
+      const w = innerWidth, tabs = tabsShown(), next = tabs[tabs.indexOf(state.view) + (dx < 0 ? 1 : -1)];
+      const flick = Math.abs(speed) > 0.3;
+      const go = ev.type === "touchend" && !!next && Math.abs(dx) > 24 && (flick ? Math.sign(speed) === Math.sign(dx) : Math.abs(dx) > w * 0.35);
+      if (reduceMotion()) { drop(); if (go) showView(next); return; }
+      if (!peek) { drop(); return; }
+      const P = peek, side = dx < 0 ? 1 : -1, here = moveX(dx), there = moveX(dx + side * w);
+      if (go && P.view === next) {
+        markTab(next);
+        const time = Math.min(280, Math.max(130, (w - Math.abs(dx)) / Math.max(1.4, Math.abs(speed))));
+        glide([[main, here, moveX(-side * w)], [P.layer, there, moveX(0, P.rise)]], time, () => { P.layer.remove(); showView(next); });
+      } else {
+        glide([[main, here, moveX(0)], [P.layer, there, moveX(side * w)]], 200, () => P.layer.remove());
+      }
+    };
+    const handlers = [["touchmove", move], ["touchend", end], ["touchcancel", end]];
+    for (const [k, f] of handlers) target.addEventListener(k, f, { passive: true });
+  }, { passive: true });
+}
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (SMOOTH || state.view !== b.dataset.view) switchView(b.dataset.view); });
 
 // Swipe left / right on the page to move between tabs (touch screens). The page follows your finger;
 // a short or mostly-vertical swipe snaps back. Edges are left alone so the phone's own back gesture still works.
 (() => {
+  if (SMOOTH) return smoothSwipe();
   const TABS = () => [...document.querySelectorAll(".views [data-view]")].filter(b => getComputedStyle(b).display !== "none").map(b => b.dataset.view);
   const m = $("#main");
   let sx = 0, sy = 0, st = 0, dx = 0, mode = null; // mode: null (deciding) | "x" (swiping) | "no"
@@ -1776,10 +1918,41 @@ addEventListener("resize", () => { if (mobile() !== lastMobile) { lastMobile = m
 // swipe between periods on phones
 let tx = null;
 $("#main").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
-$("#main").addEventListener("touchend", e => { if (tx == null || state.view !== "list") return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) shift(dx < 0 ? 1 : -1); tx = null; });
+$("#main").addEventListener("touchend", e => { if (SMOOTH || tx == null || state.view !== "list") return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) shift(dx < 0 ? 1 : -1); tx = null; });
+
+// preview "smooth": keep the last calendar on this device, so it shows at once while the live one loads
+const CACHE_KEY = "yacal.cache.v1";
+let cacheTimer = 0;
+function saveCache() {
+  if (!SMOOTH || DEMO) return;
+  clearTimeout(cacheTimer);
+  cacheTimer = setTimeout(() => {
+    if (!state.live) return; // only save once the live events have arrived
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ own: state.ownEvents, church: state.churchEvents, updated: state.churchUpdated, reading: readingPlan, cleaning: sundayCleaning, verses: memoryVerses })); } catch {}
+  }, 800);
+}
+function showCache() {
+  let c = null;
+  try { c = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch {}
+  if (!c || !Array.isArray(c.own) || !Array.isArray(c.church)) return false;
+  Object.assign(state, { ownEvents: c.own, churchEvents: c.church, churchUpdated: c.updated, loaded: true, stale: true });
+  readingPlan ||= c.reading; sundayCleaning ||= c.cleaning; memoryVerses ||= c.verses;
+  return true;
+}
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function loadChurch() {
+  fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return;
+    const unchanged = SMOOTH && state.churchUpdated === j.updated && same(state.churchEvents, j.events || []);
+    state.churchEvents = j.events || []; state.churchUpdated = j.updated; saveCache(); if (!unchanged) render();
+  }).catch(() => {});
+}
 
 (async function start() {
+  const cached = SMOOTH && !DEMO && showCache();
   render();
+  if (cached && state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(() => scrollToToday(true));
+  if (SMOOTH) loadChurch(); // don't wait for the sign-in code first
   try {
     store = instrument(DEMO ? demoStore() : await firebaseStore());
     if (DEMO) setStatus("Demo mode — sample events, nothing is saved.");
@@ -1790,21 +1963,23 @@ $("#main").addEventListener("touchend", e => { if (tx == null || state.view !== 
   let aiFor = null, aiUnsub = null;
   store.onAuth(u => {
     state.user = u;
-    const who = u && isEditor() ? u.email : null;
+    const who = u && isEditorRole() ? u.email : null;
     if (who !== aiFor) {
       aiFor = who; if (aiUnsub) { aiUnsub(); aiUnsub = null; } state.ai = null;
       if (who) aiUnsub = store.subscribeAi(d => { state.ai = d; });
     }
     render();
   });
-  const merge = () => {};
-  fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
-    if (!j) return;
-    state.churchEvents = j.events || []; state.churchUpdated = j.updated; merge(); render();
-  }).catch(() => {});
+  if (!SMOOTH) loadChurch();
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
-  let landed = false;
-  store.subscribe(evs => { state.ownEvents = evs; merge(); state.loaded = true; setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : ""); render();
+  let landed = cached; // the remembered copy is already in place, so don't move the page again
+  store.subscribe((evs, fromCache) => {
+    if (SMOOTH && fromCache && state.stale) return; // keep showing the remembered copy until the server answers
+    const unchanged = SMOOTH && state.loaded && same(state.ownEvents, evs), wasStale = state.stale;
+    state.ownEvents = evs; state.loaded = true; state.stale = false; if (!fromCache) state.live = true; saveCache();
+    setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : "");
+    if (unchanged && !(wasStale && isEditorRole())) return;
+    render();
     if (!landed) { landed = true; if (state.view === "plans" || state.view === "home") render(); if (state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(scrollToToday); } },
     e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
 })();

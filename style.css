@@ -1072,3 +1072,12 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .verse-row.near { background: rgba(11,61,107,.045); box-shadow: inset 0 0 0 1px rgba(11,61,107,.10); }
 html[data-theme="dark"] .verse-row.near { background: rgba(255,255,255,.045); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
 @media (max-width: 480px) { .prow.verse-row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ===== Preview "smooth" (?try=smooth): two pages slide side by side; phones draw the frost once instead of every frame ===== */
+.peek { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+html.try-smooth { overflow-anchor: none; } /* the month list keeps its own place when it adds earlier months */
+@media (max-width: 640px) {
+  html.try-smooth #frostpane, html.try-smooth dialog::backdrop { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  /* the same soft logo, blurred ahead of time (the picture has room around it, hence the 1.5) */
+  html.try-smooth #glowlogo { background-image: url("glow.webp"); transform: translate(-42%, -55.5%) scale(1.5); }
+}
