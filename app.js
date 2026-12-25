@@ -723,7 +723,16 @@ function showAgenda(ds, scroll = true) {
   const box = agendaBox(ds);
   cell.closest(".mblock").append(box);
   // just make sure the start of the list peeks into view; keep the calendar on screen
-  if (scroll) { const over = box.getBoundingClientRect().top - (innerHeight - 170); if (over > 0) scrollBy({ top: over, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  if (scroll) { const over = box.getBoundingClientRect().top - (innerHeight - 170); if (over > 0) quickScroll(over); }
+}
+// a short scroll (120ms), quicker than the browser's own smooth scroll
+function quickScroll(dy) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollBy(0, dy);
+  const from = scrollY, t0 = performance.now(); let stop = false;
+  const halt = () => { stop = true; };
+  addEventListener("touchstart", halt, { once: true, passive: true }); addEventListener("wheel", halt, { once: true, passive: true });
+  const step = now => { if (stop) return; const k = Math.min(1, Math.max(0, (now - t0) / 120)); scrollTo(0, from + dy * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); else { removeEventListener("touchstart", halt); removeEventListener("wheel", halt); } };
+  requestAnimationFrame(step);
 }
 function restoreAgenda() {
   if (!dotsOn() || state.view !== "month") return;

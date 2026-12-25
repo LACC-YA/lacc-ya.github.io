@@ -569,7 +569,7 @@ h2.mtitle { font-size: 26px; }
 
 /* Motion on house tokens; reduced motion keeps a quick fade instead of nothing */
 .btn, .ev, .lrow, .seg, .icon-btn, .theme-btn { transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast), filter var(--t-fast); }
-dialog[open] { animation: popin var(--t-normal) var(--ease-out); }
+dialog[open] { animation: popin 110ms var(--ease-out); }
 .ddpanel:not([hidden]) { animation: dropin var(--t-fast) var(--ease-out); }
 @keyframes fadein { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
@@ -721,14 +721,14 @@ button, input, select, textarea { font-family: inherit; }
 .btn.primary, html[data-theme="dark"] .btn.primary { border-color: transparent !important; }
 
 /* ===== Dec 2026: popups close by reversing the way they opened ===== */
-dialog[open]::backdrop { animation: fadein var(--t-normal) var(--ease-out); }
-dialog.closing[open] { animation: popout 180ms cubic-bezier(.4,0,1,1) forwards !important; pointer-events: none; }
-dialog.closing[open]::backdrop { animation: fadeout 180ms linear forwards !important; }
+dialog[open]::backdrop { animation: fadein 110ms var(--ease-out); }
+dialog.closing[open] { animation: popout 80ms ease-out forwards !important; pointer-events: none; }
+dialog.closing[open]::backdrop { animation: fadeout 80ms linear forwards !important; }
 @keyframes popout { to { opacity: 0; transform: translateY(6px) scale(.98); } }
 @keyframes fadeout { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  dialog.closing[open] { animation: fadeout 120ms linear forwards !important; }
-  dialog.closing[open]::backdrop { animation: fadeout 120ms linear forwards !important; }
+  dialog.closing[open] { animation: fadeout 80ms linear forwards !important; }
+  dialog.closing[open]::backdrop { animation: fadeout 80ms linear forwards !important; }
 }
 
 /* ===== Dec 2026: Type it in (Gemini fills the New event form) ===== */
