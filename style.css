@@ -1074,6 +1074,7 @@ html[data-theme="dark"] .verse-row.near { background: rgba(255,255,255,.045); bo
 @media (max-width: 480px) { .prow.verse-row { grid-template-columns: 1fr; gap: 2px; } }
 
 /* ===== Preview "smooth" (?try=smooth): two pages slide side by side; phones draw the frost once instead of every frame ===== */
+#stage { overflow-x: clip; } /* a page sliding out must never make the site wider: phones zoom out to fit it, and the two pages end up on top of each other */
 .peek { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden; pointer-events: none; }
 html.try-smooth { overflow-anchor: none; } /* the month list keeps its own place when it adds earlier months */
 @media (max-width: 640px) {

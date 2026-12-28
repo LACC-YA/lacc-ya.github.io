@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798436735";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798437103";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -1796,7 +1796,7 @@ const viewOrder = v => ["home", "month", "list", "plans"].indexOf(v);
 const moveX = x => `translate3d(${x}px, 0, 0)`; // pages only ever move sideways
 let settle = null; // finishes the slide that's still running, so a new tap or swipe never has to wait
 const markTab = view => document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === view));
-// a second page, laid over the real one, just below the header
+// a second page, laid over the real one, just below the header; the layer stays put and clips, only the page inside it moves
 function peekLayer() {
   const inner = el("main", { class: "peek-inner" }), layer = el("div", { class: "peek", "aria-hidden": "true" }, inner);
   layer.style.top = $(".sticky-head").offsetHeight + "px";
@@ -1836,7 +1836,7 @@ function makePeek(view) {
   }
   p.inner.style.marginTop = -Math.max(0, off) + "px";
   p.layer.style.top = head + "px"; // already at the height it lands on, so it only has to move across
-  return { view, layer: p.layer };
+  return { view, layer: p.layer, page: p.inner };
 }
 // glide each [node, from, to], then run done() once
 function glide(moves, duration, done) {
@@ -1866,7 +1866,7 @@ function slideTo(view) {
   main.after(old.layer);
   scrolls.forEach(([n, t]) => { n.scrollTop = t; });
   showView(view);
-  glide([[old.layer, moveX(0), moveX(-dir * w)], [main, moveX(dir * w), moveX(0)]], 260, () => old.layer.remove());
+  glide([[old.inner, moveX(0), moveX(-dir * w)], [main, moveX(dir * w), moveX(0)]], 260, () => old.layer.remove());
 }
 function smoothSwipe() {
   const main = $("#main");
@@ -1895,7 +1895,7 @@ function smoothSwipe() {
       if (peek && peek.view !== next) { peek.layer.remove(); peek = null; }
       if (next && raw && !peek) peek = makePeek(next);
       main.style.transform = moveX(dx);
-      if (peek) peek.layer.style.transform = moveX(dx + (raw < 0 ? innerWidth : -innerWidth));
+      if (peek) peek.page.style.transform = moveX(dx + (raw < 0 ? innerWidth : -innerWidth));
     };
     const end = ev => {
       stop();
@@ -1912,9 +1912,9 @@ function smoothSwipe() {
       if (go && P.view === next) {
         markTab(next);
         const time = Math.min(280, Math.max(130, (w - Math.abs(dx)) / Math.max(1.4, Math.abs(speed))));
-        glide([[main, here, moveX(-side * w)], [P.layer, there, moveX(0)]], time, () => { P.layer.remove(); showView(next); });
+        glide([[main, here, moveX(-side * w)], [P.page, there, moveX(0)]], time, () => { P.layer.remove(); showView(next); });
       } else {
-        glide([[main, here, moveX(0)], [P.layer, there, moveX(side * w)]], 200, () => P.layer.remove());
+        glide([[main, here, moveX(0)], [P.page, there, moveX(side * w)]], 200, () => P.layer.remove());
       }
     };
     const handlers = [["touchmove", move], ["touchend", end], ["touchcancel", end]];
@@ -1999,7 +1999,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798436735"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798437103"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   if (off) state.ownEvents = off.overlay(state.ownEvents);
