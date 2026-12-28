@@ -32,14 +32,14 @@ Add `--dry` to `add`, `edit` or `delete` to see what would be written without wr
 
 - `title` (required), `date` YYYY-MM-DD (required), `endDate` for multi-day events
 - `start`, `end`: 24-hour `HH:MM`. Leave out `start` for an all-day event
-- `category`: `Bible Seminar`, `Church`, `Young Adults`, `Details`, `STAFF`
-- `groups`: any of `YA`, `Faith`, `Love` (default `["YA"]`)
+- `category`: `Bible Seminar`, `Church`, `Young Adults`, `College Ministry`, `Details`, `STAFF`
+- `groups`: optional, mostly for duties: `Faith`, `Love` or both. Leave it out for no group
 - `kind`: `event` (default) or `duty` (someone's assignment, e.g. cleaning; category `Details`)
 - `who`, `location`, `notes`: text
 - `repeat`: `{"rule": "w1", "until": "2027-06-30"}`, or `"until": null` for never-ending.
   Rules: `d1` daily, `w1`–`w4` every 1–4 weeks, `m1` monthly (same date), `mw` monthly (same weekday, e.g. 2nd Saturday), `y1` yearly
 
-Example: `node yacal.mjs add '{"title":"YA Fellowship","date":"2027-01-09","start":"18:00","end":"20:00","category":"Young Adults","groups":["YA"],"location":"LA Central Church"}'`
+Example: `node yacal.mjs add '{"title":"YA Fellowship","date":"2027-01-09","start":"18:00","end":"20:00","category":"Young Adults","location":"LA Central Church"}'`
 
 ## Good to know
 

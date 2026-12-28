@@ -11,22 +11,23 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=202612190205";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798432831";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
 TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 // "review": the Dec 21 design-review fixes, live by default since Dec 21
 const REVIEW = TRY.has("review");
-const YA_NAME = REVIEW ? "Young Adults" : "All YA";
 // "smooth": faster opening, and a swipe between tabs where the next page follows your finger; live by default since Dec 24
 const SMOOTH = TRY.has("smooth");
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
-const GROUPS = ["YA", "Faith", "Love"];
+// optional, mostly for duties. No group = []; older events saved with "YA" (the removed Young Adults group) count as no group
+const GROUPS = ["Faith", "Love"];
 const CATEGORIES = [ // display order everywhere; d* = dark mode colors (white text passes contrast on all fills)
   { name: "Bible Seminar", bg: "#2e7d4f", fg: "#ffffff", accent: "#1f5c39", dbg: "#2e7d4f", dfg: "#ffffff", dac: "#5fbf86" },
   { name: "Church", bg: "#b03a48", fg: "#ffffff", accent: "#852a36", dbg: "#b03a48", dfg: "#ffffff", dac: "#e07a87" },
   { name: "Young Adults", bg: "#0f6fb3", fg: "#ffffff", accent: "#0a5185", dbg: "#0f6fb3", dfg: "#ffffff", dac: "#5aaee8" },
+  { name: "College Ministry", bg: "#b45309", fg: "#ffffff", accent: "#863d05", dbg: "#b45309", dfg: "#ffffff", dac: "#f0a35e" },
   { name: "Details", bg: "#ffffff", fg: "#1c2233", accent: "#9aa3b2", dbg: "#263148", dfg: "#e5e8f0", dac: "#6f7d96" },
   { name: "STAFF", bg: "#5b4bb7", fg: "#ffffff", accent: "#433690", dbg: "#5b4bb7", dfg: "#ffffff", dac: "#9a8cf0" }
 ];
@@ -37,7 +38,7 @@ const isDark = () => !forceLight && document.documentElement.dataset.theme === "
 const colorsOf = c => isDark() ? { bg: c.dbg, fg: c.dfg, ac: c.dac } : { bg: c.bg, fg: c.fg, ac: c.accent };
 const catVars = ev => { const c = colorsOf(catInfo(catOf(ev))); return `--bg:${c.bg};--fg:${c.fg};--ac:${c.ac}`; };
 const isMulti = ev => !!ev.endDate && ev.endDate > ev.date;
-// order: Bible Seminar, Church, Young Adults, Details, STAFF; within a category, events before duties
+// order: Bible Seminar, Church, Young Adults, College Ministry, Details, STAFF; within a category, events before duties
 const rank = ev => CATEGORIES.findIndex(c => c.name === catOf(ev)) * 2 + (ev.kind === "duty" ? 1 : 0);
 const sortEvs = (a, b) => rank(a) - rank(b) || (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || (a.start || "").localeCompare(b.start || "") || a.title.localeCompare(b.title);
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -118,7 +119,7 @@ function groupKey(ev) {
 }
 function groupLabel(ev) {
   const g = ev.groups || [];
-  if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return YA_NAME;
+  if (g.includes("YA") || !g.length) return null;
   return g.join(" · ");
 }
 function visible(ev) {
@@ -441,9 +442,9 @@ function render() {
   const c = state.cursor;
   document.documentElement.classList.toggle("view-month", state.view === "month");
   if (REVIEW) { // review fix 4: a one-line color key under the toolbar (phones, month view; shown by CSS)
-    const k = $("#mkey"), short = { "Bible Seminar": "Seminar", "STAFF": "Staff" };
+    const k = $("#mkey"), short = { "Bible Seminar": "Seminar", "STAFF": "Staff", "Young Adults": "YA", "College Ministry": "College" };
     k.hidden = false;
-    k.replaceChildren(...["Church", "Young Adults", "STAFF", "Bible Seminar", "Details"].map(n => { const c = colorsOf(catInfo(n));
+    k.replaceChildren(...["Church", "Young Adults", "College Ministry", "STAFF", "Bible Seminar", "Details"].map(n => { const c = colorsOf(catInfo(n));
       return el("span", {}, el("i", { class: "mkdot" + (n === "Details" ? " hollow" : ""), style: n === "Details" ? "" : `background:${c.bg}` }), short[n] || n); }));
   }
   document.documentElement.classList.toggle("view-plans", state.view === "plans" || state.view === "home");
@@ -510,7 +511,7 @@ function weekRow(days, o) {
     const style = `grid-column:${p.s + 1} / ${p.e + 2};grid-row:${p.lane + 2};${catVars(ev)}`;
     const cls = `ev span${ev.kind === "duty" ? " is-duty" : ""}${p.cl ? " cl" : ""}${p.cr ? " cr" : ""}`;
     row.append(o.print
-      ? el("div", { class: "pl " + cls, style }, el("b", { text: `[${{ ya: "YA", faith: "F", love: "L" }[groupKey(ev)]}] ` }), time, shownTitle(ev))
+      ? el("div", { class: "pl " + cls, style }, printTag(ev), time, shownTitle(ev))
       : draggable(ev, el("button", { class: cls, style, title: shownTitle(ev), onclick: e => { e.stopPropagation(); if (Date.now() < noClickUntil) return; openEvent(ev); } },
           p.cl ? el("span", { class: "arr", text: "◂ " }) : null, gdot(ev), time ? el("span", { class: "t", text: time }) : null,
           el("span", { class: "n", text: shownTitle(ev) }), p.cr ? el("span", { class: "arr r", text: " ▸" }) : null)));
@@ -606,11 +607,11 @@ addEventListener("scroll", () => {
   });
 }, { passive: true });
 
+const printTag = ev => { const t = { faith: "F", love: "L" }[groupKey(ev)]; return t ? el("b", { text: `[${t}] ` }) : null; };
 function printLine(ev) {
-  const tag = { ya: "YA", faith: "F", love: "L" }[groupKey(ev)];
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return el("div", { class: `pl ${ev.kind === "duty" ? "is-duty" : ""}` },
-    el("b", { text: `[${tag}] ` }), time, shownTitle(ev), ev.who && !isSunClean(ev) ? el("span", { class: "who", text: " — " + ev.who }) : null);
+    printTag(ev), time, shownTitle(ev), ev.who && !isSunClean(ev) ? el("span", { class: "who", text: " — " + ev.who }) : null);
 }
 
 
@@ -805,7 +806,7 @@ function openEvent(ev) {
   const rep = master && isRepeating(master)
     ? `Repeats: ${repeatLabel(master.repeat.rule, master.date)}${master.repeat.until ? ` until ${fmtDateLong(master.repeat.until)}` : " — no end date"}` : null;
   openDialog(
-    el("div", { class: `tagline ${groupKey(ev)}` }, REVIEW && groupLabel(ev) === catOf(ev) ? null : el("span", { class: "gtag", text: groupLabel(ev) }), ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
+    el("div", { class: `tagline ${groupKey(ev)}` }, groupLabel(ev) ? el("span", { class: "gtag", text: groupLabel(ev) }) : null, ev.kind === "duty" ? el("span", { class: "gtag duty", text: "Duty" }) : null,
       el("span", { class: "gtag cat", style: catVars(ev), text: catOf(ev) })),
     el("h2", { text: shownTitle(ev) }),
     el("p", { class: "when", text: whenText(ev) }),
@@ -924,11 +925,11 @@ function openForm(ev) {
   f.category.addEventListener("change", paintCat); paintCat();
   f.allDay.checked = ev.allDay ?? !ev.start;
   f.notes.value = ev.notes || "";
-  const g = new Set(ev.groups && ev.groups.length ? ev.groups : ["YA"]);
+  const g = new Set((ev.groups || []).includes("YA") ? [] : ev.groups || []);
   const gBoxes = GROUPS.map(name => {
     const b = el("input", { type: "checkbox", value: name });
     b.checked = g.has(name);
-    return el("label", { class: `gpick ${name.toLowerCase() === "ya" ? "ya" : name.toLowerCase()}` }, b, name === "YA" ? YA_NAME : name === "Faith" ? "🕊️ Faith" : "❤️ Love");
+    return el("label", { class: `gpick ${name.toLowerCase()}` }, b, name === "Faith" ? "🕊️ Faith" : "❤️ Love");
   });
   const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
   const allDayLbl = el("label", { class: "check" }, f.allDay, "All day");
@@ -975,7 +976,7 @@ function openForm(ev) {
       title: f.title.value.trim(), kind: f.kind.value, category: f.category.value, date: f.date.value,
       endDate: f.endDate.value && f.endDate.value > f.date.value ? f.endDate.value : null,
       allDay: f.allDay.checked, start: f.allDay.checked ? null : (f.start.value || null), end: f.allDay.checked ? null : (f.end.value || null),
-      groups: groups.length ? groups : ["YA"], who: f.who.value.trim() || null, location: f.location.value.trim() || null, notes: f.notes.value.trim() || null
+      groups, who: f.who.value.trim() || null, location: f.location.value.trim() || null, notes: f.notes.value.trim() || null
     };
     if (!data.title) return showErr("Add a title.");
     if (!data.allDay && !data.start) data.allDay = true;
@@ -1024,7 +1025,7 @@ function openForm(ev) {
     field("Title", f.title, "wide"),
     el("div", { class: "row" }, field("Type", f.kind), field("Category", f.category)),
     field("Who (for duties)", f.who, "wide"),
-    el("div", { class: "f wide" }, el("span", { text: "Group" }), el("div", { class: "gpicks" }, gBoxes)),
+    el("div", { class: "f wide" }, el("span", { text: "Group (optional, mostly for duties)" }), el("div", { class: "gpicks" }, gBoxes)),
     el("div", { class: "row" }, field("Date", f.date), field("End date (multi-day)", f.endDate)),
     allDayLbl,
     timeRow,
@@ -1075,7 +1076,7 @@ function typeItIn(apply, formDate) {
 // ?demo only: a stand-in for Gemini so the fill-in can be tried without a key (key "demo")
 async function demoGemini() {
   const d = ymd(addDays(new Date(), 3));
-  const reply = { title: "Saturday Fellowship", kind: "event", category: "Young Adults", groups: ["YA"], date: d, endDate: null, allDay: false,
+  const reply = { title: "Saturday Fellowship", kind: "event", category: "Young Adults", groups: [], date: d, endDate: null, allDay: false,
     start: "19:30", end: "21:00", who: null, location: "Church", notes: null, repeat: "none", repeatUntil: null, unsure: null };
   return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
 }
@@ -1133,10 +1134,10 @@ function parseBulk(text) {
     const p = line.split("|").map(s => s.trim());
     const date = parseLooseDate(p[0], yr);
     if (!date || !p[1]) { bad.push(idx + 1); return; }
-    const groups = (p[2] || "YA").split(/[,/&]| and /i).map(s => s.trim()).map(s => GROUPS.find(G => G.toLowerCase() === s.toLowerCase())).filter(Boolean);
+    const groups = (p[2] || "").split(/[,/&]| and /i).map(s => s.trim()).map(s => GROUPS.find(G => G.toLowerCase() === s.toLowerCase())).filter(Boolean);
     const who = p[3] || null;
     const tm = parseLooseTimes(p[4] || "");
-    rows.push({ title: p[1].slice(0, 200), date, endDate: null, groups: groups.length ? groups : ["YA"], who, kind: who ? "duty" : "event", category: who ? "Details" : "Young Adults",
+    rows.push({ title: p[1].slice(0, 200), date, endDate: null, groups, who, kind: who ? "duty" : "event", category: who ? "Details" : "Young Adults",
       allDay: !tm.start, start: tm.start, end: tm.end, location: null, notes: null });
   });
   return { rows, bad };
@@ -1161,7 +1162,7 @@ function parseLooseTimes(s) {
   return { start: parts[0] ? one(parts[0], endAp || null) : null, end: parts[1] ? one(parts[1], null) : null };
 }
 function openBulk() {
-  const ta = el("textarea", { rows: 9, class: "mono", placeholder: "12/5 | Cooking – Faith (B) | Faith | B.Noah, B.Daniel\n12/5 | Saturday Fellowship | YA | | 5pm-8pm\n12/12 | Cleaning – Love (S) | Love | S.Grace, S.Hannah" });
+  const ta = el("textarea", { rows: 9, class: "mono", placeholder: "12/5 | Cooking – Faith (B) | Faith | B.Noah, B.Daniel\n12/5 | Saturday Fellowship | | | 5pm-8pm\n12/12 | Cleaning – Love (S) | Love | S.Grace, S.Hannah" });
   const prev = el("p", { class: "muted" });
   const go = el("button", { class: "btn primary", text: "Add events", disabled: true });
   const update = () => {
@@ -1177,7 +1178,7 @@ function openBulk() {
   });
   openDialog(
     el("h2", { text: "Bulk add" }),
-    el("p", { class: "muted", text: "One per line:  date | title | group | who | time.  Group is YA, Faith or Love (or Faith, Love). Lines with a 'who' become duties. Leave time blank for all day." }),
+    el("p", { class: "muted", text: "One per line:  date | title | group | who | time.  Group is Faith or Love, or leave it blank. Lines with a 'who' become duties. Leave time blank for all day." }),
     ta, prev, el("div", { class: "actions" }, go, el("button", { class: "btn", onclick: () => closeDialog(), text: "Cancel" })));
 }
 
@@ -1428,7 +1429,7 @@ function histDiff(b, a) {
   if (!same(b.endDate || null, a.endDate || null)) out.push(`Ends: ${short(b.endDate)} → ${short(a.endDate)}`);
   if (t(b) !== t(a)) out.push(`Time: ${t(b)} → ${t(a)}`);
   if (!same(b.category || "Young Adults", a.category || "Young Adults")) out.push(`Category: ${b.category || "Young Adults"} → ${a.category || "Young Adults"}`);
-  if (!same((b.groups || ["YA"]).join(), (a.groups || ["YA"]).join())) out.push(`Group: ${(b.groups || ["YA"]).join(", ")} → ${(a.groups || ["YA"]).join(", ")}`);
+  if (!same(groupLabel(b) || "none", groupLabel(a) || "none")) out.push(`Group: ${groupLabel(b) || "none"} → ${groupLabel(a) || "none"}`);
   if (!same(b.kind || "event", a.kind || "event")) out.push(`Type: ${b.kind || "event"} → ${a.kind || "event"}`);
   for (const [k, n] of [["who", "Who"], ["location", "Where"], ["notes", "Notes"]])
     if (!same(b[k] || "", a[k] || "")) out.push(`${n}: ${b[k] ? "“" + b[k] + "”" : "none"} → ${a[k] ? "“" + a[k] + "”" : "none"}`);
@@ -1591,7 +1592,6 @@ function printKey() {
     el("span", { class: "pk-gap" }),
     el("span", {}, el("i", { class: "gdot faith" }), "Faith"),
     el("span", {}, el("i", { class: "gdot love" }), "Love"),
-    el("span", { class: "pk-muted", text: "No dot = " + YA_NAME }),
     el("span", {}, el("em", { text: "Italic" }), " = duty"));
 }
 function buildPrint() {
@@ -1602,7 +1602,7 @@ function buildPrint() {
   const grid = el("div", { class: "month pcolor" }, el("div", { class: "dowrow" }, DOW.map(d => el("div", { class: "dow", text: d }))));
   grid.style.setProperty("--ph", (6.4 / weeks).toFixed(2) + "in");
   for (let w = 0; w < weeks; w++) grid.append(weekRow(Array.from({ length: 7 }, (_, i) => addDays(start, w * 7 + i)), { month: c.getMonth(), limit: 0, still: true }));
-  const filters = [state.group !== "all" ? state.group + " + YA" : null, state.dutiesOnly ? "Duties only" : null,
+  const filters = [state.group !== "all" ? state.group : null, state.dutiesOnly ? "Duties only" : null,
     state.hiddenCats.size ? "Showing: " + CATEGORIES.filter(x => !state.hiddenCats.has(x.name)).map(x => x.name).join(", ") : null].filter(Boolean).join(" · ");
   $("#printArea").replaceChildren(
     el("header", { class: "topbar ptop" },

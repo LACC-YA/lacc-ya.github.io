@@ -29,8 +29,8 @@ const SCHEMA = {
   properties: {
     title: { type: "STRING", description: "Short event title, e.g. 'Saturday Fellowship' or 'Cooking – Faith (B)'" },
     kind: { type: "STRING", enum: ["event", "duty"] },
-    category: { type: "STRING", enum: ["Bible Seminar", "Church", "Young Adults", "Details", "STAFF"] },
-    groups: { type: "ARRAY", items: { type: "STRING", enum: ["YA", "Faith", "Love"] } },
+    category: { type: "STRING", enum: ["Bible Seminar", "Church", "Young Adults", "College Ministry", "Details", "STAFF"] },
+    groups: { type: "ARRAY", items: { type: "STRING", enum: ["Faith", "Love"] } },
     date: { type: "STRING", description: "YYYY-MM-DD" },
     endDate: { ...S, description: "YYYY-MM-DD, only for events that run over several days" },
     allDay: { type: "BOOLEAN" },
@@ -59,10 +59,10 @@ export function buildPrompt(text, { today = laToday(), formDate = null } = {}) {
     formDate ? `If no date is typed, use ${formDate} (the day the editor picked).` : "If no date is typed, use today and say so in 'unsure'.",
     "Times: 24-hour HH:MM. '7' or '7pm' for an evening event means 19:00; morning words (am, morning, breakfast) mean AM. If only a start time is given, leave end null. No time at all means allDay true with start and end null.",
     "Multi-day events (retreats, trips) set endDate to the last day and allDay true unless times are given.",
-    "Groups: YA means everyone; Faith and Love are the two smaller groups. Use the groups named (a group can be 'Faith and Love'); otherwise ['YA'].",
+    "Groups: Faith and Love are the two smaller groups, mostly used for duties. Use a group only if the text names it (it can be both); otherwise an empty list.",
     "Kinds: a duty is a job assigned to people (cooking, cleaning, setup, driving, praise team, MC, etc.); everything else is an event.",
     "Duty titles look like 'Cooking – Faith (B)': the job, the group, and (B) for brothers or (S) for sisters when the names start with B. or S. Put the names in 'who' exactly as typed, comma-separated.",
-    "Categories: 'Details' for duties and small notes; 'Church' for church-wide services and events (Sunday service, Wednesday service, church conference); 'Bible Seminar' for Bible seminars and their sessions; 'STAFF' for staff or leaders' meetings; 'Young Adults' for other YA events such as fellowship, outings, retreats and Bible study.",
+    "Categories: 'Details' for duties and small notes; 'Church' for church-wide services and events (Sunday service, Wednesday service, church conference); 'Bible Seminar' for Bible seminars and their sessions; 'STAFF' for staff or leaders' meetings; 'College Ministry' for college ministry or college group events (often written CM); 'Young Adults' for other YA events such as fellowship, outings, retreats and Bible study.",
     "Repeat codes: none, d1 every day, w1 every week, w2 every 2 weeks, w3 every 3 weeks, w4 every 4 weeks, m1 every month on the same date, mw every month on the same weekday (e.g. 'first Saturday of every month'), y1 every year. Default none.",
     "Location: the place as typed ('church', 'Griffith Park'). Notes: any other useful detail that has no field, else null.",
     "Title: short and in Title Case, without the date, time, place or group words that already have fields (except in duty titles).",
@@ -75,7 +75,7 @@ export function buildPrompt(text, { today = laToday(), formDate = null } = {}) {
   };
 }
 
-const CATS = ["Bible Seminar", "Church", "Young Adults", "Details", "STAFF"];
+const CATS = ["Bible Seminar", "Church", "Young Adults", "College Ministry", "Details", "STAFF"];
 const REPS = ["none", "d1", "w1", "w2", "w3", "w4", "m1", "mw", "y1"];
 const str = (v, max) => typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
 const time = v => { if (typeof v !== "string") return null; const m = v.trim().match(/^(\d{1,2}):(\d{2})/); if (!m) return null; const t = `${pad(+m[1])}:${m[2]}`; return TIME_RE.test(t) ? t : null; };
@@ -88,7 +88,7 @@ export function cleanFields(o) {
     title: str(o.title, 200),
     kind: o.kind === "duty" ? "duty" : "event",
     category: CATS.includes(o.category) ? o.category : null,
-    groups: Array.isArray(o.groups) ? [...new Set(o.groups.filter(g => ["YA", "Faith", "Love"].includes(g)))] : [],
+    groups: Array.isArray(o.groups) ? [...new Set(o.groups.filter(g => ["Faith", "Love"].includes(g)))] : [],
     date: date(o.date),
     endDate: date(o.endDate),
     start: time(o.start), end: time(o.end),
@@ -97,7 +97,6 @@ export function cleanFields(o) {
     repeatUntil: date(o.repeatUntil),
     unsure: str(o.unsure, 200)
   };
-  if (!out.groups.length) out.groups = ["YA"];
   out.allDay = o.allDay === true || !out.start;
   if (out.allDay) { out.start = null; out.end = null; }
   if (out.end && out.start && out.end <= out.start) out.end = null;

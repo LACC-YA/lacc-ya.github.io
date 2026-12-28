@@ -20,8 +20,8 @@ import { randomBytes } from "node:crypto";
 const PROJECT = "lacc-ya-calendar", API_KEY = "AIzaSyAXdWH9ZLdZOnlZHGbVn3HZ3syfKtUrtBc";
 const SITE = "https://lacc-ya.github.io";
 const DB = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
-const CATEGORIES = ["Bible Seminar", "Church", "Young Adults", "Details", "STAFF"];
-const GROUPS = ["YA", "Faith", "Love"];
+const CATEGORIES = ["Bible Seminar", "Church", "Young Adults", "College Ministry", "Details", "STAFF"];
+const GROUPS = ["Faith", "Love"]; // optional, mostly for duties; "YA" (the old everyone group) is still accepted and means no group
 const RULES = { d1: "every day", w1: "every week", w2: "every 2 weeks", w3: "every 3 weeks", w4: "every 4 weeks", m1: "every month (same date)", mw: "every month (same weekday, e.g. 2nd Sat)", y1: "every year" };
 const FIELDS = ["title", "date", "endDate", "allDay", "start", "end", "groups", "kind", "category", "who", "location", "notes", "repeat"];
 
@@ -127,8 +127,9 @@ function normalize(ev) {
   if (ev.end && !ev.start) fail("end time needs a start time");
   ev.allDay = !ev.start;
   if (ev.allDay) ev.end = null;
-  ev.groups = ev.groups == null ? ["YA"] : ev.groups;
-  if (!Array.isArray(ev.groups) || !ev.groups.length || ev.groups.some(g => !GROUPS.includes(g))) fail(`groups must be a list from ${GROUPS.join(", ")}`);
+  ev.groups = ev.groups ?? [];
+  if (Array.isArray(ev.groups) && ev.groups.includes("YA")) ev.groups = [];
+  if (!Array.isArray(ev.groups) || ev.groups.some(g => !GROUPS.includes(g))) fail(`groups must be a list from ${GROUPS.join(", ")}`);
   ev.kind = ev.kind ?? "event";
   if (!["event", "duty"].includes(ev.kind)) fail('kind must be "event" or "duty" (duty = a person\'s assignment, shown under events)');
   ev.category = ev.category ?? (ev.kind === "duty" ? "Details" : "Young Adults");
@@ -247,7 +248,7 @@ async function del() {
 function help() {
   console.log(readFileSync(new URL(import.meta.url), "utf8").split("\n").filter(l => l.startsWith("//")).slice(0, 16).map(l => l.slice(3)).join("\n"));
   console.log(`\nFields: title (required), date (YYYY-MM-DD, required), endDate (multi-day), start/end (24h HH:MM; leave out = all day),
-  category (${CATEGORIES.join(" | ")}), groups (list of ${GROUPS.join(", ")}; default ["YA"]),
+  category (${CATEGORIES.join(" | ")}), groups (list of ${GROUPS.join(", ")}; optional, mostly for duties),
   kind ("event" | "duty"), who, location, notes,
   repeat ({"rule": "${Object.keys(RULES).join('" | "')}", "until": "YYYY-MM-DD" or null for never})`);
 }
