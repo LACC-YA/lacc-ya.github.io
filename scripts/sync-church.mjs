@@ -12,6 +12,8 @@ const OUT = new URL("../church-events.json", import.meta.url);
 
 // Titles to leave out (not part of YA / Faith / Love).
 const SKIP = [];
+// The church calendar has no College Ministry category, so these go by title.
+const CM = /^(CM|College Ministry)\b/;
 
 const text = process.argv[2] ? readFileSync(process.argv[2], "utf8") : await (await fetch(FEED)).text();
 if (!text.includes("BEGIN:VCALENDAR")) throw new Error("Feed did not return a calendar");
@@ -84,7 +86,7 @@ for (const block of unfold.split("BEGIN:VEVENT").slice(1)) {
   events.push({
     id: "c_" + (f.UID || `${s.date}_${title}`).replace(/[^\w-]/g, ""),
     title, date: s.date, endDate, allDay, start: allDay ? null : start, end: allDay ? null : end,
-    groups, kind, who, location, category: f.CATEGORIES ? unescape(f.CATEGORIES) : null, source: "church"
+    groups, kind, who, location, category: CM.test(title) ? "College Ministry" : f.CATEGORIES ? unescape(f.CATEGORIES) : null, source: "church"
   });
 }
 events.sort((a, b) => a.date.localeCompare(b.date) || (a.start || "").localeCompare(b.start || ""));
