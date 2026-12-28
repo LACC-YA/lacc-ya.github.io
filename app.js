@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798432831";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798436735";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -20,6 +20,9 @@ TRY.forEach(t => document.documentElement.classList.add("try-" + t));
 const REVIEW = TRY.has("review");
 // "smooth": faster opening, and a swipe between tabs where the next page follows your finger; live by default since Dec 24
 const SMOOTH = TRY.has("smooth");
+// "offline": open and edit with no connection, used by the Android app (?try=offline); off for everyone else. See offline.js
+const OFFLINE = TRY.has("offline") && !DEMO;
+let off = null; // offline.js, once loaded
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 // optional, mostly for duties. No group = []; older events saved with "YA" (the removed Young Adults group) count as no group
 const GROUPS = ["Faith", "Love"];
@@ -109,7 +112,8 @@ function localStorageSet(k, v) { try { localStorage.setItem("yacal." + k, v); } 
 const isOwner = () => !!state.user && state.user.email?.toLowerCase() === OWNER;
 const isEditorRole = () => isOwner() || (!!state.user && state.editors.includes(state.user.email?.toLowerCase()));
 // no editing while the screen still shows the remembered copy ("smooth"), so old data is never saved back
-const isEditor = () => !state.stale && isEditorRole();
+// ("offline" checks every change against the server before sending it, so there it's safe)
+const isEditor = () => (!state.stale || !!off) && isEditorRole();
 
 // ---------- event logic ----------
 function groupKey(ev) {
@@ -139,7 +143,7 @@ function eventsOn(day) {
 function clean(o) { const r = {}; for (const [k, v] of Object.entries(o)) if (v !== undefined && k !== "id") r[k] = v; return r; }
 
 async function firebaseStore() {
-  const fb = await import("./vendor/firebase.js");
+  const fb = await import(OFFLINE ? "./vendor/firebase-offline.js" : "./vendor/firebase.js");
   const app = fb.initializeApp(firebaseConfig);
   const auth = fb.getAuth(app);
   const db = fb.getFirestore(app);
@@ -182,7 +186,7 @@ async function firebaseStore() {
       }
       return ids;
     },
-    subscribeAnnouncement: cb => fb.onSnapshot(fb.doc(db, "config", "announcement"), s => cb(s.exists() ? s.data() : null), () => cb(null)),
+    subscribeAnnouncement: cb => fb.onSnapshot(fb.doc(db, "config", "announcement"), s => cb(s.exists() ? s.data() : null, s.metadata.fromCache), () => cb(null)),
     setAnnouncement: data => fb.setDoc(fb.doc(db, "config", "announcement"), { ...data, updatedAt: fb.serverTimestamp(), updatedBy: auth.currentUser?.email || null }),
     logHistory: entry => fb.addDoc(fb.collection(db, "history"), { ...entry, at: fb.serverTimestamp(), by: auth.currentUser?.email || null }),
     async loadHistory() {
@@ -207,7 +211,17 @@ async function firebaseStore() {
     // Gemini key for type-it-in: editors can read it, only the owner can change it (see firestore.rules)
     subscribeAi: cb => fb.onSnapshot(fb.doc(db, "config", "ai"), s => cb(s.exists() ? s.data() : null), () => cb(null)),
     setAi: data => fb.setDoc(fb.doc(db, "config", "ai"), { ...data, updatedAt: fb.serverTimestamp(), updatedBy: auth.currentUser?.email || null }),
-    clearAi: () => fb.deleteDoc(fb.doc(db, "config", "ai"))
+    clearAi: () => fb.deleteDoc(fb.doc(db, "config", "ai")),
+    // "offline": look at each event on the server and only then write, all in one step. decide() says send, same, skip or clash
+    send: (list, decide) => fb.runTransaction(db, async t => {
+      const snaps = await Promise.all(list.map(x => t.get(fb.doc(evCol, x.id))));
+      return list.map((x, i) => {
+        const now = snaps[i].exists() ? snaps[i].data() : null, verdict = decide(x, now);
+        if (verdict === "send") { const ref = fb.doc(evCol, x.id); x.data ? t.set(ref, { ...clean(x.data), ...stamp() }) : t.delete(ref); }
+        return { x, now, verdict };
+      });
+    }),
+    sendHistory: (id, entry) => fb.setDoc(fb.doc(db, "history", id), { ...entry, at: fb.serverTimestamp(), by: auth.currentUser?.email || null })
   };
 }
 
@@ -1574,10 +1588,36 @@ let toastT;
 function toast(m, noUndo) {
   const b = noUndo ? (batch = null) : closeBatch(m);
   let t = $(".toast"); if (!t) { t = el("div", { class: "toast" }); document.body.append(t); }
-  t.replaceChildren(...[el("span", { text: m }), b ? el("button", { class: "undo", text: "Undo", onclick: () => { t.classList.remove("on"); undoBatch(b, m); } }) : null].filter(Boolean));
+  t.replaceChildren(...[el("span", { text: b && off && store.waiting() ? m + " on this phone, sends later" : m }), b ? el("button", { class: "undo", text: "Undo", onclick: () => { t.classList.remove("on"); undoBatch(b, m); } }) : null].filter(Boolean));
   t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), b ? 7000 : 2600);
 }
 function setStatus(m) { const s = $("#status"); s.textContent = m || ""; s.hidden = !m; }
+
+// ---------- "offline": what's waiting on this phone, and changes someone else made to the same event ----------
+function offlineStatus(o) {
+  const s = $("#status"), n = o.waiting, many = `${n} change${n === 1 ? "" : "s"}`;
+  const t = o.problem ? o.problem
+    : o.clashes.length ? `Someone else also changed ${o.clashes.length === 1 ? "an event" : o.clashes.length + " events"} you edited.`
+    : n && o.signedOut ? `${many} saved on this phone. Sign in to send ${n === 1 ? "it" : "them"}.`
+    : n && o.otherUser ? `${many} saved on this phone by another account. Sign in with it to send ${n === 1 ? "it" : "them"}.`
+    : o.offline ? (n ? `You're offline. ${many} saved on this phone, to send when you're back online.` : "You're offline. Changes you make are saved on this phone and sent later.")
+    : n ? `Sending ${many}…` : "";
+  setStatus(t);
+  if (!o.problem && o.clashes.length) s.append(" ", el("button", { class: "btn small", text: "Choose", onclick: () => openClash(o.clashes) }));
+}
+function openClash(list) {
+  const x = list[0], theirs = x.clash.theirs, base = x.base || {};
+  const lines = (to, gone) => el("ul", {}, (to ? histDiff(base, to) : [gone]).map(d => el("li", { text: d })));
+  const pick = mine => () => { closeDialog(); store.resolve(x.id, mine); };
+  openDialog(
+    el("h2", { text: "Which version should stay?" }),
+    el("p", { text: `${(x.data || theirs || base).title || "Event"} — ${fmtDateLong((x.data || theirs || base).date)}` }),
+    el("p", {}, el("b", { text: "You changed" })), lines(x.data, "You deleted it"),
+    el("p", {}, el("b", { text: "Someone else changed" })), lines(theirs, "They deleted it"),
+    el("div", { class: "actions" },
+      el("button", { class: "btn primary", onclick: pick(true), text: "Use mine" }),
+      el("button", { class: "btn", onclick: pick(false), text: "Keep theirs" })));
+}
 
 function printMonth() {
   forceLight = true;
@@ -1938,7 +1978,7 @@ function saveCache() {
   clearTimeout(cacheTimer);
   cacheTimer = setTimeout(() => {
     if (!state.live) return; // only save once the live events have arrived
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ own: state.ownEvents, church: state.churchEvents, updated: state.churchUpdated, reading: readingPlan, cleaning: sundayCleaning, verses: memoryVerses })); } catch {}
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ own: off ? store.serverEvents() : state.ownEvents, church: state.churchEvents, updated: state.churchUpdated, reading: readingPlan, cleaning: sundayCleaning, verses: memoryVerses })); } catch {}
   }, 800);
 }
 function showCache() {
@@ -1959,12 +1999,17 @@ function loadChurch() {
 }
 
 (async function start() {
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798436735"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
+  const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
+  if (off) state.ownEvents = off.overlay(state.ownEvents);
   render();
   if (cached && state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(() => scrollToToday(true));
   if (cached) loadChurch(); // with a remembered copy on screen, don't wait for the sign-in code first
   try {
-    store = instrument(DEMO ? demoStore() : await firebaseStore());
+    store = DEMO ? demoStore() : await firebaseStore();
+    if (off) store = off.offlineStore(store, { cached: lastServer, onChange: offlineStatus });
+    store = instrument(store);
     if (DEMO) setStatus("Demo mode — sample events, nothing is saved.");
   } catch (e) {
     setStatus("Couldn't connect to the calendar. Check your connection and reload.");
@@ -1984,10 +2029,10 @@ function loadChurch() {
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
   let landed = cached; // the remembered copy is already in place, so don't move the page again
   store.subscribe((evs, fromCache) => {
-    if (SMOOTH && fromCache && state.stale) return; // keep showing the remembered copy until the server answers
+    if (SMOOTH && fromCache && state.stale && !off) return; // keep showing the remembered copy until the server answers
     const unchanged = SMOOTH && state.loaded && same(state.ownEvents, evs), wasStale = state.stale;
-    state.ownEvents = evs; state.loaded = true; state.stale = false; if (!fromCache) state.live = true; saveCache();
-    setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : "");
+    state.ownEvents = evs; state.loaded = true; state.stale = !!off && fromCache; if (!fromCache) state.live = true; saveCache();
+    if (!off) setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : "");
     if (unchanged && !(wasStale && isEditorRole())) return;
     render();
     if (!landed) { landed = true; if (state.view === "plans" || state.view === "home") render(); if (state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(scrollToToday); } },
