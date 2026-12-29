@@ -405,9 +405,12 @@ function oneTabStop(box) {
 // memory-verses.json: { "verses": { "2026-12-20": { "ref": "John 3:16", "text": "..." }, ... } }  keyed by the week's Sunday
 let memoryVerses = null;
 fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.verses) { memoryVerses = j; saveCache(); if (state.view === "home" || state.view === "plans") render(); } }).catch(() => {});
+// on screen: today and the next six days. On paper: always the Monday to Sunday that today is in
+function homeDays(forPrint) { const t0 = new Date(), a = forPrint ? addDays(t0, -((t0.getDay() + 6) % 7)) : t0; return [...Array(7)].map((_, i) => ymd(addDays(a, i))); }
 function homeView(forPrint = false) {
-  const t0 = new Date(), today = todayStr(), days = [...Array(7)].map((_, i) => ymd(addDays(t0, i)));
-  const sunday = ymd(addDays(t0, -t0.getDay())), nextSun = ymd(addDays(t0, (7 - t0.getDay()) % 7));
+  const t0 = new Date(), today = todayStr(), days = homeDays(forPrint);
+  // verses run Sunday to Saturday; the printout's verse is the one for its Monday, so the page is the same whichever day it's printed
+  const sunday = ymd(forPrint ? addDays(parse(days[0]), -1) : addDays(t0, -t0.getDay())), nextSun = forPrint ? days[6] : ymd(addDays(t0, (7 - t0.getDay()) % 7));
   const go = v => el("button", { class: "linkbtn", onclick: () => switchView(v), text: { month: "Calendar", reading: "Reading" }[v] || "Info" });
   const card = (title, more, ...body) => el("section", { class: "pcard" }, el("div", { class: "pchead" }, el("h2", { text: title }), more), ...body);
   // memory verse
@@ -442,7 +445,7 @@ function homeView(forPrint = false) {
       el("span", { class: "pdate", text: forPrint ? fmtDateShort(d) : d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), forPrint ? el("span", { class: "pval", text: readingFor(d) }) : readTicks(d, "pval"))))
       : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
   // this Saturday's translator
-  const nextSat = ymd(addDays(t0, 6 - t0.getDay()));
+  const nextSat = forPrint ? days[5] : ymd(addDays(t0, 6 - t0.getDay()));
   const sat = card("Saturday translation", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now" },
     el("span", { class: "pdate", text: (nextSat === today && !forPrint ? "Today" : fmtDateShort(nextSat)) }), translatorName(nextSat))));
   sat.classList.add("sat-card");
@@ -1931,20 +1934,20 @@ function buildPrint() {
     printKey());
   printNow();
 }
-// print the Home tab: Bible reading, the coming week, memory verses, Saturday translation and Sunday duties
+// print the Home tab for this Monday to Sunday: Bible reading, events, memory verses, Saturday translation and Sunday duties
 function printWeek() {
   forceLight = true;
   let home;
   try { home = homeView(true); } finally { forceLight = false; }
   home.classList.add("phome");
-  const t0 = new Date(), a = fmtDateShort(ymd(t0)).split(", ")[1], b = fmtDateShort(ymd(addDays(t0, 6))).split(", ")[1];
+  const days = homeDays(true), a = fmtDateShort(days[0]).split(", ")[1], b = fmtDateShort(days[6]).split(", ")[1];
   document.body.classList.add("print-week");
   addEventListener("afterprint", () => document.body.classList.remove("print-week"), { once: true });
   $("#printArea").replaceChildren(
     el("header", { class: "topbar ptop" },
       el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.svg", alt: "" }),
         el("div", {}, el("h1", { text: "LA Central Young Adult" }), el("span", { class: "sub", text: "This week" }))),
-      el("div", { class: "pmonth", text: `${a} – ${b}, ${t0.getFullYear()}` })),
+      el("div", { class: "pmonth", text: `${a} – ${b}, ${parse(days[6]).getFullYear()}` })),
     home);
   printNow();
 }

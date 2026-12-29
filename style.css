@@ -1038,6 +1038,7 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .pduty .plab { color: var(--muted); font-size: 13px; }
 .pduty .pname { font-weight: 600; overflow-wrap: anywhere; } .pduty .pname.muted { font-weight: 500; color: var(--muted); }
 .prow.duty-row { align-items: start; }
+.duo .prow.duty-row { align-items: center; } .duo .duty-row .pdate { padding-top: 0; } /* Upcoming and its printout: in the middle of the box, like Saturday translation beside it */
 /* Plans: shorter cards that scroll through the whole year */
 .plans .prow { min-height: 38px; padding: 6px 10px; }
 .pscroll { position: relative; max-height: 420px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; margin-right: -4px;
