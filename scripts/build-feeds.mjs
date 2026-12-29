@@ -3,6 +3,7 @@
 //   backups/latest.json    - every event editors saved in Firestore, plus the announcement
 //   backups/YYYY-MM-DD.json - one dated copy per day (kept 90 days)
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { newNames } from "./names.mjs";
 
 const PROJECT = "lacc-ya-calendar", API_KEY = "AIzaSyAXdWH9ZLdZOnlZHGbVn3HZ3syfKtUrtBc";
 const ROOT = new URL("../", import.meta.url);
@@ -108,6 +109,7 @@ const all = [
 ].filter(e => !replaced.has(e.id)).concat(
   own.filter(e => !e.deleted).flatMap(ev => isRepeating(ev) ? occurrences(ev, FROM, TO) : [ev])
 ).filter(e => e.date && e.title && (e.endDate || e.date) >= FROM && e.date <= TO)
+ .map(newNames)
  .sort((a, b) => a.date.localeCompare(b.date) || (a.start || "").localeCompare(b.start || "") || a.id.localeCompare(b.id));
 
 const esc = s => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");

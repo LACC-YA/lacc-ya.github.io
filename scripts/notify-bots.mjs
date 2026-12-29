@@ -15,6 +15,7 @@
 // Usage: node scripts/notify-bots.mjs <state.json>   (env: STEPHEN_SECRET, BARUCH_SECRET, NEHEMIAH_SECRET;
 //        DRY_RUN=1 prints instead of sending; NOW=2027-01-05T20:30 fakes the Los Angeles time for tests)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { newNames } from "./names.mjs";
 import { createHmac } from "node:crypto";
 
 const STATE = process.argv[2] || "state.json";
@@ -112,7 +113,7 @@ const replaced = new Set(own.filter(e => e.replaces).map(e => e.replaces));
 const all = [
   ...church.filter(e => !replaced.has(e.id)),
   ...own.filter(e => !e.deleted).flatMap(ev => isRepeating(ev) ? occurrences(ev, WIN_FROM, WIN_TO) : [ev]),
-].filter(e => e.date && (e.endDate || e.date) >= WIN_FROM && e.date <= WIN_TO);
+].filter(e => e.date && (e.endDate || e.date) >= WIN_FROM && e.date <= WIN_TO).map(newNames);
 
 const slim = e => ({ date: e.date, endDate: e.endDate || null, title: (e.title || "").trim(), start: e.start || null, end: e.end || null,
   location: e.location || null, notes: e.notes ? String(e.notes).slice(0, 300) : null, groups: e.groups || [], kind: e.kind || "event", category: e.category || null });
@@ -122,6 +123,7 @@ const snapshot = Object.fromEntries(all.map(e => [e.id, slim(e)]));
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8") || "{}") : {};
 state.sent ||= {}; state.kicked ||= {};
 const firstRun = !state.snapshot;
+if (state.snapshot) for (const [id, e] of Object.entries(state.snapshot)) state.snapshot[id] = newNames(e); // a renamed group is not a change
 
 // ---------- sending ----------
 const outbox = [];

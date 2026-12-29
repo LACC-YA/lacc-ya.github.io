@@ -769,14 +769,14 @@
   },
   {
    "id": "c_KDIG2073480235",
-   "title": "Cooking - Love (B)",
+   "title": "Cooking - Light (B)",
    "date": "2026-02-07",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -786,14 +786,14 @@
   },
   {
    "id": "c_KDIG2073504842",
-   "title": "Cleaning - Love (S)",
+   "title": "Cleaning - Light (S)",
    "date": "2026-02-07",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -1483,14 +1483,14 @@
   },
   {
    "id": "c_KDIG2073489961",
-   "title": "Cooking - Love (S)",
+   "title": "Cooking - Light (S)",
    "date": "2026-03-14",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -1500,14 +1500,14 @@
   },
   {
    "id": "c_KDIG2073521392",
-   "title": "Cleaning - Love (B)",
+   "title": "Cleaning - Light (B)",
    "date": "2026-03-14",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -1687,14 +1687,14 @@
   },
   {
    "id": "c_KDIG2073480236",
-   "title": "Cooking - Love (B)",
+   "title": "Cooking - Light (B)",
    "date": "2026-03-21",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -1704,14 +1704,14 @@
   },
   {
    "id": "c_KDIG2073504843",
-   "title": "Cleaning - Love (S)",
+   "title": "Cleaning - Light (S)",
    "date": "2026-03-21",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -1789,14 +1789,14 @@
   },
   {
    "id": "c_KDIG2073496444",
-   "title": "Cooking - Faith (B)",
+   "title": "Cooking - Salt (B)",
    "date": "2026-03-28",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -1806,14 +1806,14 @@
   },
   {
    "id": "c_KDIG2073536310",
-   "title": "Cleaning - Faith (S)",
+   "title": "Cleaning - Salt (S)",
    "date": "2026-03-28",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -1898,7 +1898,7 @@
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "YA"
    ],
    "kind": "event",
    "who": null,
@@ -2129,14 +2129,14 @@
   },
   {
    "id": "c_KDIG2073481382",
-   "title": "Cooking - Faith (S)",
+   "title": "Cooking - Salt (S)",
    "date": "2026-04-11",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -2146,14 +2146,14 @@
   },
   {
    "id": "c_KDIG2073509635",
-   "title": "Cleaning - Faith (B)",
+   "title": "Cleaning - Salt (B)",
    "date": "2026-04-11",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -2299,14 +2299,14 @@
   },
   {
    "id": "c_KDIG2073489964",
-   "title": "Cooking - Love (S)",
+   "title": "Cooking - Light (S)",
    "date": "2026-04-18",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -2316,14 +2316,14 @@
   },
   {
    "id": "c_KDIG2073521393",
-   "title": "Cleaning - Love (B)",
+   "title": "Cleaning - Light (B)",
    "date": "2026-04-18",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -2622,14 +2622,14 @@
   },
   {
    "id": "c_KDIG2073480237",
-   "title": "Cooking - Love (B)",
+   "title": "Cooking - Light (B)",
    "date": "2026-05-02",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -2639,14 +2639,14 @@
   },
   {
    "id": "c_KDIG2073504844",
-   "title": "Cleaning - Love (S)",
+   "title": "Cleaning - Light (S)",
    "date": "2026-05-02",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -2826,14 +2826,14 @@
   },
   {
    "id": "c_KDIG2073496445",
-   "title": "Cooking - Faith (B)",
+   "title": "Cooking - Salt (B)",
    "date": "2026-05-09",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -2843,14 +2843,14 @@
   },
   {
    "id": "c_KDIG2073536311",
-   "title": "Cleaning - Faith (S)",
+   "title": "Cleaning - Salt (S)",
    "date": "2026-05-09",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -3200,14 +3200,14 @@
   },
   {
    "id": "c_KDIG2073481383",
-   "title": "Cooking - Faith (S)",
+   "title": "Cooking - Salt (S)",
    "date": "2026-05-30",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -3217,14 +3217,14 @@
   },
   {
    "id": "c_KDIG2073509636",
-   "title": "Cleaning - Faith (B)",
+   "title": "Cleaning - Salt (B)",
    "date": "2026-05-30",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -3353,14 +3353,14 @@
   },
   {
    "id": "c_KDIG2073489966",
-   "title": "Cooking - Love (S)",
+   "title": "Cooking - Light (S)",
    "date": "2026-06-06",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -3370,14 +3370,14 @@
   },
   {
    "id": "c_KDIG2073521394",
-   "title": "Cleaning - Love (B)",
+   "title": "Cleaning - Light (B)",
    "date": "2026-06-06",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -3540,14 +3540,14 @@
   },
   {
    "id": "c_KDIG2073480239",
-   "title": "Cooking - Love (B)",
+   "title": "Cooking - Light (B)",
    "date": "2026-06-13",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -3557,14 +3557,14 @@
   },
   {
    "id": "c_KDIG2073504846",
-   "title": "Cleaning - Love (S)",
+   "title": "Cleaning - Light (S)",
    "date": "2026-06-13",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -3710,14 +3710,14 @@
   },
   {
    "id": "c_KDIG2073496446",
-   "title": "Cooking - Faith (B)",
+   "title": "Cooking - Salt (B)",
    "date": "2026-06-20",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -3727,14 +3727,14 @@
   },
   {
    "id": "c_KDIG2073536312",
-   "title": "Cleaning - Faith (S)",
+   "title": "Cleaning - Salt (S)",
    "date": "2026-06-20",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -3982,14 +3982,14 @@
   },
   {
    "id": "c_KDIG2073489968",
-   "title": "Cooking - Faith (S)",
+   "title": "Cooking - Salt (S)",
    "date": "2026-07-04",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -3999,14 +3999,14 @@
   },
   {
    "id": "c_KDIG2073521395",
-   "title": "Cleaning - Faith (B)",
+   "title": "Cleaning - Salt (B)",
    "date": "2026-07-04",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -4135,14 +4135,14 @@
   },
   {
    "id": "c_KDIG2073481384",
-   "title": "Cooking - Love (S)",
+   "title": "Cooking - Light (S)",
    "date": "2026-07-11",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -4152,14 +4152,14 @@
   },
   {
    "id": "c_KDIG2073509637",
-   "title": "Cleaning - Love (B)",
+   "title": "Cleaning - Light (B)",
    "date": "2026-07-11",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -4407,14 +4407,14 @@
   },
   {
    "id": "c_KDIG2073480240",
-   "title": "Cooking - Love (B)",
+   "title": "Cooking - Light (B)",
    "date": "2026-07-25",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -4424,14 +4424,14 @@
   },
   {
    "id": "c_KDIG2073504847",
-   "title": "Cleaning - Love (S)",
+   "title": "Cleaning - Light (S)",
    "date": "2026-07-25",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -4560,14 +4560,14 @@
   },
   {
    "id": "c_KDIG2073496447",
-   "title": "Cooking - Faith (B)",
+   "title": "Cooking - Salt (B)",
    "date": "2026-08-01",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -4577,14 +4577,14 @@
   },
   {
    "id": "c_KDIG2073536313",
-   "title": "Cleaning - Faith (S)",
+   "title": "Cleaning - Salt (S)",
    "date": "2026-08-01",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -4730,14 +4730,14 @@
   },
   {
    "id": "c_KDIG2073489970",
-   "title": "Cooking - Faith (S)",
+   "title": "Cooking - Salt (S)",
    "date": "2026-08-08",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -4747,14 +4747,14 @@
   },
   {
    "id": "c_KDIG2073521396",
-   "title": "Cleaning - Faith (B)",
+   "title": "Cleaning - Salt (B)",
    "date": "2026-08-08",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -5376,14 +5376,14 @@
   },
   {
    "id": "c_KDIG2073481385",
-   "title": "Cooking - Love (S)",
+   "title": "Cooking - Light (S)",
    "date": "2026-09-12",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -5393,14 +5393,14 @@
   },
   {
    "id": "c_KDIG2073509638",
-   "title": "Cleaning - Love (B)",
+   "title": "Cleaning - Light (B)",
    "date": "2026-09-12",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -5512,14 +5512,14 @@
   },
   {
    "id": "c_KDIG2073480241",
-   "title": "Cooking - Love (B)",
+   "title": "Cooking - Light (B)",
    "date": "2026-09-19",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -5529,14 +5529,14 @@
   },
   {
    "id": "c_KDIG2073504848",
-   "title": "Cleaning - Love (S)",
+   "title": "Cleaning - Light (S)",
    "date": "2026-09-19",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -5631,14 +5631,14 @@
   },
   {
    "id": "c_KDIG2073496448",
-   "title": "Cooking - Faith (B)",
+   "title": "Cooking - Salt (B)",
    "date": "2026-09-26",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -5648,14 +5648,14 @@
   },
   {
    "id": "c_KDIG2073536314",
-   "title": "Cleaning - Faith (S)",
+   "title": "Cleaning - Salt (S)",
    "date": "2026-09-26",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -5818,14 +5818,14 @@
   },
   {
    "id": "c_KDIG2073489972",
-   "title": "Cooking - Faith (S)",
+   "title": "Cooking - Salt (S)",
    "date": "2026-10-03",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -5835,14 +5835,14 @@
   },
   {
    "id": "c_KDIG2073521397",
-   "title": "Cleaning - Faith (B)",
+   "title": "Cleaning - Salt (B)",
    "date": "2026-10-03",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -6005,14 +6005,14 @@
   },
   {
    "id": "c_KDIG2073481386",
-   "title": "Cooking - Love (S)",
+   "title": "Cooking - Light (S)",
    "date": "2026-10-10",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -6022,14 +6022,14 @@
   },
   {
    "id": "c_KDIG2073509639",
-   "title": "Cleaning - Love (B)",
+   "title": "Cleaning - Light (B)",
    "date": "2026-10-10",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -6821,14 +6821,14 @@
   },
   {
    "id": "c_KDIG2073480242",
-   "title": "Cooking - Love (B)",
+   "title": "Cooking - Light (B)",
    "date": "2026-11-14",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -6838,14 +6838,14 @@
   },
   {
    "id": "c_KDIG2073504849",
-   "title": "Cleaning - Love (S)",
+   "title": "Cleaning - Light (S)",
    "date": "2026-11-14",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -6991,14 +6991,14 @@
   },
   {
    "id": "c_KDIG2073496449",
-   "title": "Cooking - Faith (B)",
+   "title": "Cooking - Salt (B)",
    "date": "2026-11-21",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -7008,14 +7008,14 @@
   },
   {
    "id": "c_KDIG2073536315",
-   "title": "Cleaning - Faith (S)",
+   "title": "Cleaning - Salt (S)",
    "date": "2026-11-21",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -7246,14 +7246,14 @@
   },
   {
    "id": "c_KDIG2073489974",
-   "title": "Cooking - Faith (S)",
+   "title": "Cooking - Salt (S)",
    "date": "2026-12-05",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -7263,14 +7263,14 @@
   },
   {
    "id": "c_KDIG2073521398",
-   "title": "Cleaning - Faith (B)",
+   "title": "Cleaning - Salt (B)",
    "date": "2026-12-05",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Faith"
+    "Salt"
    ],
    "kind": "duty",
    "who": "Brothers",
@@ -7620,14 +7620,14 @@
   },
   {
    "id": "c_KDIG4621951275",
-   "title": "Cooking - Love (S)",
+   "title": "Cooking - Light (S)",
    "date": "2026-12-26",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Sisters",
@@ -7637,14 +7637,14 @@
   },
   {
    "id": "c_KDIG4621963554",
-   "title": "Cleaning - Love (B)",
+   "title": "Cleaning - Light (B)",
    "date": "2026-12-26",
    "endDate": null,
    "allDay": true,
    "start": null,
    "end": null,
    "groups": [
-    "Love"
+    "Light"
    ],
    "kind": "duty",
    "who": "Brothers",

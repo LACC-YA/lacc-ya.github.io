@@ -1,4 +1,4 @@
-// LACC YA Calendar — shared calendar for YA, Faith and Love.
+// LACC YA Calendar — shared calendar for YA, Salt and Light.
 // Everyone can view. Signed-in editors (owner + emails in config/editors) can change events.
 
 const OWNER = "noah72496@gmail.com";
@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798437103";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798527520";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -25,7 +25,17 @@ const OFFLINE = TRY.has("offline") && !DEMO;
 let off = null; // offline.js, once loaded
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 // optional, mostly for duties. No group = []; older events saved with "YA" (the removed Young Adults group) count as no group
-const GROUPS = ["Faith", "Love"];
+const GROUPS = ["Salt", "Light"];
+// The Faith and Love groups became Salt and Light (Dec 2026). Events saved with the old names are read with the new ones.
+// Keep this in step with the copies in app.js, scripts/names.mjs and bot/yacal.mjs.
+const NEW_NAME = { faith: "Salt", love: "Light" };
+const newGroupText = s => typeof s !== "string" ? s : s
+  .replace(/^((?:sun(?:day)?\s*)?(?:cook|clean)ing\s*[-–:]\s*(?:all\s+)?)(faith|love)\b/i, (m, a, g) => a + NEW_NAME[g.toLowerCase()])
+  .replace(/\b(faith|love)(?=\s+(?:group|brothers|sisters)\b|\s*\((?:b|s|all)\))/gi, m => NEW_NAME[m.toLowerCase()])
+  .replace(/^(\s*(?:all\s+)?)(faith|love)(\s*(?:all\s*)?)$/i, (m, a, g, z) => a + NEW_NAME[g.toLowerCase()] + z);
+const newNames = ev => !ev ? ev : { ...ev, title: newGroupText(ev.title),
+  ...(ev.who ? { who: newGroupText(ev.who) } : {}),
+  ...(Array.isArray(ev.groups) ? { groups: ev.groups.map(g => NEW_NAME[String(g).toLowerCase()] || g) } : {}) };
 const CATEGORIES = [ // display order everywhere; d* = dark mode colors (white text passes contrast on all fills)
   { name: "Bible Seminar", bg: "#2e7d4f", fg: "#ffffff", accent: "#1f5c39", dbg: "#2e7d4f", dfg: "#ffffff", dac: "#5fbf86" },
   { name: "Church", bg: "#b03a48", fg: "#ffffff", accent: "#852a36", dbg: "#b03a48", dfg: "#ffffff", dac: "#e07a87" },
@@ -94,7 +104,7 @@ const $ = s => document.querySelector(s);
 const state = {
   view: TRY.has("home") && !new URLSearchParams(location.search).has("view") ? "home" : ["list", "plans"].includes(localStorageGet("view")) ? localStorageGet("view") : "month",
   cursor: new Date(),
-  group: localStorageGet("group") || "all",
+  group: NEW_NAME[(localStorageGet("group") || "").toLowerCase()] || localStorageGet("group") || "all",
   dutiesOnly: false,
   hiddenCats: new Set(JSON.parse(localStorageGet("hiddenCats") || "[]")),
   events: [],
@@ -118,8 +128,8 @@ const isEditor = () => (!state.stale || !!off) && isEditorRole();
 // ---------- event logic ----------
 function groupKey(ev) {
   const g = ev.groups || [];
-  if (g.includes("YA") || (g.includes("Faith") && g.includes("Love")) || !g.length) return "ya";
-  return g.includes("Faith") ? "faith" : "love";
+  if (g.includes("YA") || (g.includes("Salt") && g.includes("Light")) || !g.length) return "ya";
+  return g.includes("Salt") ? "salt" : "light";
 }
 function groupLabel(ev) {
   const g = ev.groups || [];
@@ -261,12 +271,12 @@ function sampleEvents() {
       if (dow === 3) out.push({ title: "YA Bible Study", date: s, allDay: false, start: "19:30", end: "21:00", groups: ["YA"], kind: "event" });
       if (dow === 6) {
         out.push({ title: "Saturday Fellowship", date: s, allDay: false, start: "17:00", end: "20:00", groups: ["YA"], kind: "event", notes: "Dinner at 5, fellowship after." });
-        out.push({ title: satIdx % 2 ? "Cooking – Love (S)" : "Cooking – Faith (B)", date: s, allDay: true, groups: [satIdx % 2 ? "Love" : "Faith"], kind: "duty", who: satIdx % 2 ? "S.Grace, S.Hannah" : "B.Noah, B.Daniel" });
-        out.push({ title: satIdx % 2 ? "Cleaning – Faith (S)" : "Cleaning – Love (B)", date: s, allDay: true, groups: [satIdx % 2 ? "Faith" : "Love"], kind: "duty", who: satIdx % 2 ? "S.Christiana, S.Ruth" : "B.Samuel, B.Joel" });
+        out.push({ title: satIdx % 2 ? "Cooking – Light (S)" : "Cooking – Salt (B)", date: s, allDay: true, groups: [satIdx % 2 ? "Light" : "Salt"], kind: "duty", who: satIdx % 2 ? "S.Grace, S.Hannah" : "B.Noah, B.Daniel" });
+        out.push({ title: satIdx % 2 ? "Cleaning – Salt (S)" : "Cleaning – Light (B)", date: s, allDay: true, groups: [satIdx % 2 ? "Salt" : "Light"], kind: "duty", who: satIdx % 2 ? "S.Christiana, S.Ruth" : "B.Samuel, B.Joel" });
         satIdx++;
       }
-      if (dow === 5 && dd <= 7) out.push({ title: "Faith group prayer meeting", date: s, allDay: false, start: "20:00", end: "21:00", groups: ["Faith"], kind: "event" });
-      if (dow === 2 && dd > 7 && dd <= 14) out.push({ title: "Love group outing", date: s, allDay: false, start: "19:00", groups: ["Love"], kind: "event", location: "TBD" });
+      if (dow === 5 && dd <= 7) out.push({ title: "Salt group prayer meeting", date: s, allDay: false, start: "20:00", end: "21:00", groups: ["Salt"], kind: "event" });
+      if (dow === 2 && dd > 7 && dd <= 14) out.push({ title: "Light group outing", date: s, allDay: false, start: "19:00", groups: ["Light"], kind: "event", location: "TBD" });
     }
   }
   for (let k = 0; k < 6; k++) out.push({ title: "Leaders meeting", date: ymd(addDays(new Date(y, m, 3), 7 * k)), allDay: false, start: "21:00", groups: ["YA"], kind: "event", category: "STAFF", seriesId: "demoSeries" });
@@ -290,10 +300,10 @@ const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "
 let sundayCleaning = null;
 fetch("sunday-cleaning.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { sundayCleaning = j; saveCache(); if (state.view === "plans" || state.view === "home") render(); } }).catch(() => {});
 const isSunClean = ev => /^\s*sun(day)?\s*clean/i.test(ev.title || "");
-// group name only: "Faith (all)" or "All Faith" reads as "Faith"
+// group name only: "Salt (all)" or "All Salt" reads as "Salt"
 const sunCleanName = ev => (ev.who || ev.title.replace(/^\s*sun(day)?\s*cleaning\s*[:\-–]?\s*/i, ""))
   .replace(/\(\s*all\s*\)/gi, "").replace(/^\s*all\s+/i, "").replace(/\s+all\s*$/i, "").replace(/\s{2,}/g, " ").trim();
-// how an item's name shows on the calendar: Sunday cleaning reads "Cleaning: Faith"
+// how an item's name shows on the calendar: Sunday cleaning reads "Cleaning: Salt"
 const shownTitle = ev => isSunClean(ev) && sunCleanName(ev) ? "Cleaning: " + sunCleanName(ev) : (ev.title || "");
 // both Sunday duties for one date: { dish: { items, text }, clean: { items, text } }
 function sundayDuties(ds) {
@@ -478,7 +488,7 @@ function render() {
   }
 }
 
-function gdot(ev) { const g = groupKey(ev); return g === "ya" ? null : el("i", { class: "gdot " + g, title: g === "faith" ? "Faith" : "Love" }); }
+function gdot(ev) { const g = groupKey(ev); return g === "ya" ? null : el("i", { class: "gdot " + g, title: g === "salt" ? "Salt" : "Light" }); }
 
 function chip(ev, compact) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
@@ -621,7 +631,7 @@ addEventListener("scroll", () => {
   });
 }, { passive: true });
 
-const printTag = ev => { const t = { faith: "F", love: "L" }[groupKey(ev)]; return t ? el("b", { text: `[${t}] ` }) : null; };
+const printTag = ev => { const t = { salt: "Salt", light: "Light" }[groupKey(ev)]; return t ? el("b", { text: `[${t}] ` }) : null; };
 function printLine(ev) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return el("div", { class: `pl ${ev.kind === "duty" ? "is-duty" : ""}` },
@@ -943,7 +953,7 @@ function openForm(ev) {
   const gBoxes = GROUPS.map(name => {
     const b = el("input", { type: "checkbox", value: name });
     b.checked = g.has(name);
-    return el("label", { class: `gpick ${name.toLowerCase()}` }, b, name === "Faith" ? "🕊️ Faith" : "❤️ Love");
+    return el("label", { class: `gpick ${name.toLowerCase()}` }, b, name === "Salt" ? "🧂 Salt" : "💡 Light");
   });
   const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
   const allDayLbl = el("label", { class: "check" }, f.allDay, "All day");
@@ -1062,7 +1072,7 @@ function typeItIn(apply, formDate) {
   const key = state.ai?.key;
   if (!key && !isOwner()) return null; // not set up: other editors just see the normal form
   const input = el("input", { type: "text", maxlength: 400, autocomplete: "off", enterkeyhint: "go",
-    placeholder: "e.g. Faith cooking next Saturday, B.Noah and B.Daniel", "aria-label": "Describe the event in your own words" });
+    placeholder: "e.g. Salt cooking next Saturday, B.Noah and B.Daniel", "aria-label": "Describe the event in your own words" });
   const btn = el("button", { class: "btn", type: "button", text: "Fill in" });
   const msg = el("p", { class: "ai-msg", role: "status" });
   let busy = false;
@@ -1176,7 +1186,7 @@ function parseLooseTimes(s) {
   return { start: parts[0] ? one(parts[0], endAp || null) : null, end: parts[1] ? one(parts[1], null) : null };
 }
 function openBulk() {
-  const ta = el("textarea", { rows: 9, class: "mono", placeholder: "12/5 | Cooking – Faith (B) | Faith | B.Noah, B.Daniel\n12/5 | Saturday Fellowship | | | 5pm-8pm\n12/12 | Cleaning – Love (S) | Love | S.Grace, S.Hannah" });
+  const ta = el("textarea", { rows: 9, class: "mono", placeholder: "12/5 | Cooking – Salt (B) | Salt | B.Noah, B.Daniel\n12/5 | Saturday Fellowship | | | 5pm-8pm\n12/12 | Cleaning – Light (S) | Light | S.Grace, S.Hannah" });
   const prev = el("p", { class: "muted" });
   const go = el("button", { class: "btn primary", text: "Add events", disabled: true });
   const update = () => {
@@ -1192,7 +1202,7 @@ function openBulk() {
   });
   openDialog(
     el("h2", { text: "Bulk add" }),
-    el("p", { class: "muted", text: "One per line:  date | title | group | who | time.  Group is Faith or Love, or leave it blank. Lines with a 'who' become duties. Leave time blank for all day." }),
+    el("p", { class: "muted", text: "One per line:  date | title | group | who | time.  Group is Salt or Light, or leave it blank. Lines with a 'who' become duties. Leave time blank for all day." }),
     ta, prev, el("div", { class: "actions" }, go, el("button", { class: "btn", onclick: () => closeDialog(), text: "Cancel" })));
 }
 
@@ -1630,8 +1640,8 @@ function printKey() {
     el("b", { text: "Key" }),
     CATEGORIES.map(c => el("span", {}, sw(c), c.name)),
     el("span", { class: "pk-gap" }),
-    el("span", {}, el("i", { class: "gdot faith" }), "Faith"),
-    el("span", {}, el("i", { class: "gdot love" }), "Love"),
+    el("span", {}, el("i", { class: "gdot salt" }), "Salt"),
+    el("span", {}, el("i", { class: "gdot light" }), "Light"),
     el("span", {}, el("em", { text: "Italic" }), " = duty"));
 }
 function buildPrint() {
@@ -1647,7 +1657,7 @@ function buildPrint() {
   $("#printArea").replaceChildren(
     el("header", { class: "topbar ptop" },
       el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.svg", alt: "" }),
-        el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "Young Adult · Faith · Love" + (filters ? " · " + filters : "") }))),
+        el("div", {}, el("h1", { text: "LA Central Young Adult Calendar" }), el("span", { class: "sub", text: "Young Adult · Salt · Light" + (filters ? " · " + filters : "") }))),
       el("div", { class: "pmonth", text: `${MONTHS[c.getMonth()]} ${c.getFullYear()}` })),
     grid,
     printKey());
@@ -1985,7 +1995,7 @@ function showCache() {
   let c = null;
   try { c = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch {}
   if (!c || !Array.isArray(c.own) || !Array.isArray(c.church)) return false;
-  Object.assign(state, { ownEvents: c.own, churchEvents: c.church, churchUpdated: c.updated, loaded: true, stale: true });
+  Object.assign(state, { ownEvents: c.own, churchEvents: c.church.map(newNames), churchUpdated: c.updated, loaded: true, stale: true });
   readingPlan ||= c.reading; sundayCleaning ||= c.cleaning; memoryVerses ||= c.verses;
   return true;
 }
@@ -1993,6 +2003,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function loadChurch() {
   fetch("church-events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
+    j.events = (j.events || []).map(newNames);
     const unchanged = SMOOTH && state.churchUpdated === j.updated && same(state.churchEvents, j.events || []);
     state.churchEvents = j.events || []; state.churchUpdated = j.updated; saveCache(); if (!unchanged) render();
   }).catch(() => {});
@@ -2002,7 +2013,7 @@ function loadChurch() {
   if (OFFLINE) { try { off = await import("./offline.js?v=1798437103"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
-  if (off) state.ownEvents = off.overlay(state.ownEvents);
+  state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
   render();
   if (cached && state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(() => scrollToToday(true));
   if (cached) loadChurch(); // with a remembered copy on screen, don't wait for the sign-in code first
@@ -2029,6 +2040,7 @@ function loadChurch() {
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
   let landed = cached; // the remembered copy is already in place, so don't move the page again
   store.subscribe((evs, fromCache) => {
+    evs = evs.map(newNames);
     if (SMOOTH && fromCache && state.stale && !off) return; // keep showing the remembered copy until the server answers
     const unchanged = SMOOTH && state.loaded && same(state.ownEvents, evs), wasStale = state.stale;
     state.ownEvents = evs; state.loaded = true; state.stale = !!off && fromCache; if (!fromCache) state.live = true; saveCache();

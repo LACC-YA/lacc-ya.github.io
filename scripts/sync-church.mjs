@@ -2,6 +2,7 @@
 // Usage: node scripts/sync-church.mjs [path-to-local.ics]
 // With no argument it downloads the feed. Run daily by .github/workflows/sync-church.yml.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { newNames } from "./names.mjs";
 
 const FEED = "https://export.calendar.online/ics/0/99447ac1698422f982f3/entirecalendar.ics?past_months=13&future_months=13";
 
@@ -10,7 +11,7 @@ const FROM = "2026-01-01";
 const TO = "2026-12-31";
 const OUT = new URL("../church-events.json", import.meta.url);
 
-// Titles to leave out (not part of YA / Faith / Love).
+// Titles to leave out (not part of YA / Salt / Light).
 const SKIP = [];
 // The church calendar has no College Ministry category, so these go by title.
 const CM = /^(CM|College Ministry)\b/;
@@ -74,11 +75,11 @@ for (const block of unfold.split("BEGIN:VEVENT").slice(1)) {
   const loc = title.match(/\s@\s*([A-Za-z][\w .'-]*)$/);
   if (loc) { location = loc[1].trim(); title = title.slice(0, loc.index).trim(); }
 
-  const groups = /\bfaith\b/i.test(title) && !/\blove\b/i.test(title) ? ["Faith"]
-               : /\blove\b/i.test(title) && !/\bfaith\b/i.test(title) ? ["Love"] : ["YA"];
+  title = newNames({ title }).title; // the church calendar may still say Faith / Love
+  let groups = ["YA"];
   let kind = "event", who = null;
-  const duty = title.match(/^(cooking|cleaning)\s*[-–]\s*(faith|love)\s*\((b|s)\)/i);
-  if (duty) { kind = "duty"; who = duty[3].toUpperCase() === "B" ? "Brothers" : "Sisters"; }
+  const duty = title.match(/^(cooking|cleaning)\s*[-–]\s*(salt|light)\s*\((b|s)\)/i);
+  if (duty) { kind = "duty"; groups = [/salt/i.test(duty[2]) ? "Salt" : "Light"]; who = duty[3].toUpperCase() === "B" ? "Brothers" : "Sisters"; }
   const dish = title.match(/^dish:\s*(.+)$/i);
   if (dish) { kind = "duty"; who = dish[1].trim(); }
 

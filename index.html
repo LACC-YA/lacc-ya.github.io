@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1798437103">
+  <link rel="stylesheet" href="style.css?v=1798527520">
 <link rel="modulepreload" href="vendor/firebase.js"> <!-- fetch the sign-in and data code with the page, not after it -->
 </head>
 <body>
@@ -27,7 +27,7 @@
     <img class="logo" src="logo.svg" alt="JBCH logo" width="44" height="42">
     <div>
     <h1>LA Central Young Adult Calendar</h1>
-    <span class="sub">Young Adult · Faith · Love</span>
+    <span class="sub">Young Adult · Salt · Light</span>
     </div>
   </div>
   <div class="top-right"><button id="themeBtn" class="theme-btn" aria-label="Switch light or dark mode"></button><div class="auth" id="auth"></div></div>
@@ -69,8 +69,8 @@
         <div class="keyrow"><i class="sw" style="background:#5b4bb7"></i>STAFF</div>
         <div class="keyrow"><i class="sw sw-plain"></i>Details (plain text)</div>
         <div class="ddsec">Groups</div>
-        <div class="keyrow"><i class="gdot faith"></i>Faith</div>
-        <div class="keyrow"><i class="gdot love"></i>Love</div>
+        <div class="keyrow"><i class="gdot salt"></i>Salt</div>
+        <div class="keyrow"><i class="gdot light"></i>Light</div>
         <div class="keyrow"><i class="sw sw-none"></i><span><em>Italic</em> text = a duty</span></div>
       </div>
     </div>
@@ -80,8 +80,8 @@
         <div class="ddsec">Show</div>
         <div class="filters" role="group" aria-label="Group filter">
           <button data-group="all" class="chip on">All</button>
-          <button data-group="Faith" class="chip faith">🕊️ Faith</button>
-          <button data-group="Love" class="chip love">❤️ Love</button>
+          <button data-group="Salt" class="chip salt">🧂 Salt</button>
+          <button data-group="Light" class="chip light">💡 Light</button>
         </div>
         <label class="ddcheck"><input type="checkbox" id="dutyToggle"> Duties only</label>
         <div class="ddsec ddsec-row"><span>Categories</span><button type="button" id="showAllCats" class="linkbtn" hidden>Show all</button></div>
@@ -115,8 +115,8 @@
   <span><i class="sw" style="background:#b45309"></i>College Ministry</span>
   <span><i class="sw" style="background:#fff;border:1px solid #bbb"></i>Details</span>
   <span><i class="sw" style="background:#5b4bb7"></i>STAFF</span>
-  <span>🕊️ Faith</span>
-  <span>❤️ Love</span>
+  <span>🧂 Salt</span>
+  <span>💡 Light</span>
   <span><i>Italic</i> = duty</span>
 </div>
 
@@ -127,6 +127,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=1798437103"></script>
+<script type="module" src="app.js?v=1798527520"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ Add `--dry` to `add`, `edit` or `delete` to see what would be written without wr
 - `title` (required), `date` YYYY-MM-DD (required), `endDate` for multi-day events
 - `start`, `end`: 24-hour `HH:MM`. Leave out `start` for an all-day event
 - `category`: `Bible Seminar`, `Church`, `Young Adults`, `College Ministry`, `Details`, `STAFF`
-- `groups`: optional, mostly for duties: `Faith`, `Love` or both. Leave it out for no group
+- `groups`: optional, mostly for duties: `Salt`, `Light` or both (they used to be `Faith` and `Love`). Leave it out for no group
 - `kind`: `event` (default) or `duty` (someone's assignment, e.g. cleaning; category `Details`)
 - `who`, `location`, `notes`: text
 - `repeat`: `{"rule": "w1", "until": "2027-06-30"}`, or `"until": null` for never-ending.

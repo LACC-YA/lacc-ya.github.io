@@ -21,7 +21,7 @@ const PROJECT = "lacc-ya-calendar", API_KEY = "AIzaSyAXdWH9ZLdZOnlZHGbVn3HZ3syfK
 const SITE = "https://lacc-ya.github.io";
 const DB = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 const CATEGORIES = ["Bible Seminar", "Church", "Young Adults", "College Ministry", "Details", "STAFF"];
-const GROUPS = ["Faith", "Love"]; // optional, mostly for duties; "YA" (the old everyone group) is still accepted and means no group
+const GROUPS = ["Salt", "Light"]; // optional, mostly for duties; "YA" (the old everyone group) is still accepted and means no group
 const RULES = { d1: "every day", w1: "every week", w2: "every 2 weeks", w3: "every 3 weeks", w4: "every 4 weeks", m1: "every month (same date)", mw: "every month (same weekday, e.g. 2nd Sat)", y1: "every year" };
 const FIELDS = ["title", "date", "endDate", "allDay", "start", "end", "groups", "kind", "category", "who", "location", "notes", "repeat"];
 
@@ -88,22 +88,32 @@ async function api(path, opts = {}, auth = false) {
 const newId = () => { const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"; return [...randomBytes(20)].map(b => a[b % 62]).join(""); };
 
 // ---------- data ----------
+// The Faith and Love groups became Salt and Light (Dec 2026). Events saved with the old names are read with the new ones.
+// Keep this in step with the copies in app.js, scripts/names.mjs and bot/yacal.mjs.
+const NEW_NAME = { faith: "Salt", love: "Light" };
+const newGroupText = s => typeof s !== "string" ? s : s
+  .replace(/^((?:sun(?:day)?\s*)?(?:cook|clean)ing\s*[-–:]\s*(?:all\s+)?)(faith|love)\b/i, (m, a, g) => a + NEW_NAME[g.toLowerCase()])
+  .replace(/\b(faith|love)(?=\s+(?:group|brothers|sisters)\b|\s*\((?:b|s|all)\))/gi, m => NEW_NAME[m.toLowerCase()])
+  .replace(/^(\s*(?:all\s+)?)(faith|love)(\s*(?:all\s*)?)$/i, (m, a, g, z) => a + NEW_NAME[g.toLowerCase()] + z);
+const newNames = ev => !ev ? ev : { ...ev, title: newGroupText(ev.title),
+  ...(ev.who ? { who: newGroupText(ev.who) } : {}),
+  ...(Array.isArray(ev.groups) ? { groups: ev.groups.map(g => NEW_NAME[String(g).toLowerCase()] || g) } : {}) };
 async function ownEvents() {
   const list = []; let token = "";
   do {
     const j = await api(`/events?pageSize=300${token ? "&pageToken=" + encodeURIComponent(token) : ""}`);
-    (j.documents || []).forEach(d => list.push(docOf(d)));
+    (j.documents || []).forEach(d => list.push(newNames(docOf(d))));
     token = j.nextPageToken;
   } while (token);
   return list;
 }
 async function churchEvents() {
-  try { const r = await fetch(`${SITE}/church-events.json?t=${Date.now()}`); return r.ok ? (await r.json()).events || [] : []; }
+  try { const r = await fetch(`${SITE}/church-events.json?t=${Date.now()}`); return r.ok ? ((await r.json()).events || []).map(newNames) : []; }
   catch { return []; }
 }
 async function getOwn(id) {
   const r = await fetch(`${DB}/events/${encodeURIComponent(id)}`);
-  return r.ok ? docOf(await r.json()) : null;
+  return r.ok ? newNames(docOf(await r.json())) : null;
 }
 // What the site shows: own events (minus deleted markers) + church events that weren't replaced.
 async function visible() {
@@ -120,6 +130,7 @@ function normalize(ev) {
   if (unknown.length) fail(`unknown field(s): ${unknown.join(", ")}. Allowed: ${FIELDS.join(", ")}`);
   if (typeof ev.title !== "string" || !ev.title.trim() || ev.title.length > 200) fail("title is required (max 200 characters)");
   ev.title = ev.title.trim();
+  ev = newNames(ev); // "Faith" and "Love" are still accepted and saved as Salt and Light
   if (!isDate(ev.date)) fail("date must be YYYY-MM-DD");
   if (ev.endDate != null && ev.endDate !== "") { if (!isDate(ev.endDate)) fail("endDate must be YYYY-MM-DD"); if (ev.endDate < ev.date) fail("endDate is before date"); if (ev.endDate === ev.date) ev.endDate = null; }
   else ev.endDate = null;
