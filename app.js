@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798572862";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798572953";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -520,14 +520,9 @@ function rebuild() {
   state.events = [...state.churchEvents, ...state.masterEvents].filter(e => !replaced.has(e.id)).concat(own.flatMap(ev => isRepeating(ev) ? occurrences(ev, from, to) : [ev]));
 }
 // the title in the bar under the header on Home and Plans (Month and List show their month controls there)
-let titleDay = "";
 function showPageTitle() {
-  const d = new Date(), home = state.view === "home"; titleDay = todayStr();
-  $("#pageTitle").replaceChildren(home ? d.toLocaleDateString("en-US", { weekday: "long" }) : "Plans", " ",
-    el("span", { text: home ? `${MONTHS[d.getMonth()]} ${d.getDate()}` : "Reading, verses and duties" }));
+  $("#pageTitle").textContent = state.view === "home" ? "Upcoming This Week" : "Reading / Memorization / Duties";
 }
-// left open overnight: show the new day on Home when someone comes back to it
-document.addEventListener("visibilitychange", () => { if (!document.hidden && state.view === "home" && titleDay && titleDay !== todayStr()) render(); });
 function render() {
   rebuild();
   document.querySelectorAll("[data-view]").forEach(b => { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
@@ -2091,7 +2086,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798572862"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798572953"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);

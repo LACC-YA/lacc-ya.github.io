@@ -1132,7 +1132,6 @@ html.tabs-float.view-plans:not(.try-banner) .toolbar { display: none !important;
 /* Home and Plans: the same bar as Month and List, with a title in it (Dec 29). Same height, so nothing jumps between tabs. */
 .page-title { display: none; margin: 0; min-height: 40px; align-items: center; gap: .4em; white-space: nowrap;
   font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
-.page-title span { font-weight: 500; color: var(--muted); }
 html.try-banner.view-plans .page-title { display: flex; grid-column: 2; grid-row: 1; }
 html.try-banner.view-plans .toolbar > .nav-btns, html.try-banner.view-plans .toolbar > .tools { display: none !important; }
 @media (max-width: 900px) { html.try-banner.view-plans .page-title { grid-column: 1; } }
