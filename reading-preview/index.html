@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="try-dots try-onebar try-key try-home try-smooth try-banner tabs-float">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><base href="/">
+<script>
+(() => { const q = new URLSearchParams(location.search), mem = {}, D = Date;
+  const fake = { getItem: k => k in mem ? mem[k] : null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+  Object.defineProperty(window, "localStorage", { value: fake });
+  if (q.get("theme")) mem["yacal.theme"] = q.get("theme");
+  if (q.get("marks")) { const x = new XMLHttpRequest(); x.open("GET", "/reading-preview/marks.json", false); x.send(); mem["yacal.readDone"] = JSON.stringify(JSON.parse(x.responseText)[q.get("marks")]); }
+  if (q.get("at")) { const off = new D(q.get("at") + "T10:00").getTime() - D.now();
+    window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + off); } static now() { return D.now() + off; } }; }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LA Central Young Adult</title>
+<meta name="theme-color" content="#0b3d6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LACC YA">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="alternate icon" type="image/png" href="logo.png">
+<script>
+  (function () { try { var t = localStorage.getItem("yacal.theme"); } catch (e) {}
+    var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
+</script>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="reading-preview/style.css?v=p11">
+<link rel="modulepreload" href="vendor/firebase.js"> <!-- fetch the sign-in and data code with the page, not after it -->
+</head>
+<body>
+<div class="sticky-head">
+<header class="topbar">
+  <div class="brand">
+    <img class="logo" src="logo.svg" alt="JBCH logo" width="44" height="42">
+    <div>
+    <h1>LA Central Young Adult</h1>
+    <span class="sub">Young Adult · Salt · Light</span>
+    </div>
+  </div>
+  <div class="top-right"><button id="themeBtn" class="theme-btn" aria-label="Switch light or dark mode"></button>
+    <div class="dd moredd">
+      <button id="moreBtn" class="theme-btn" aria-haspopup="true" aria-label="More options">⋯</button>
+      <div id="morePanel" class="ddpanel narrow" hidden>
+        <button id="mFilterBtn" class="ddbtn phone-only">⚙︎ Filters</button>
+        <button id="mKeyBtn" class="ddbtn phone-only">🎨 Color key</button>
+        <button id="subBtn" class="ddbtn">📅 Add to my calendar</button>
+        <button id="printBtn" class="ddbtn">🖨 Print this month</button>
+      </div>
+    </div>
+    <div class="auth" id="auth"></div></div>
+</header>
+
+<nav class="toolbar">
+  <h2 id="pageTitle" class="page-title"></h2> <!-- Home and Plans: a title where Month and List have their month controls -->
+  <div class="nav-btns">
+    <button id="prev" class="icon-btn" aria-label="Previous">‹</button>
+    <button id="today" class="btn">Today</button>
+    <button id="next" class="icon-btn" aria-label="Next">›</button>
+    <div class="period" id="period">
+      <select id="pMonth" aria-label="Month" hidden></select>
+      <select id="pYear" aria-label="Year" hidden></select>
+      <div class="dd pdd">
+        <button id="pmBtn" class="pbtn" aria-haspopup="true" aria-label="Pick month"><span id="pmLabel">Month</span><i class="caret" aria-hidden="true"></i></button>
+        <div id="pmPanel" class="ddpanel pgrid" hidden></div>
+      </div>
+      <div class="dd pdd">
+        <button id="pyBtn" class="pbtn" aria-haspopup="true" aria-label="Pick year"><span id="pyLabel">Year</span><i class="caret" aria-hidden="true"></i></button>
+        <div id="pyPanel" class="ddpanel pyears" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="tools">
+    <div class="dd keydd">
+      <button id="keyBtn" class="btn" aria-haspopup="true" aria-label="Color key">Key</button>
+      <div id="keyPanel" class="ddpanel narrow" hidden>
+        <div class="ddsec">What the colors mean</div>
+        <div class="keyrow"><i class="sw" style="background:#2e7d4f"></i>Bible Seminar</div>
+        <div class="keyrow"><i class="sw" style="background:#b03a48"></i>Church</div>
+        <div class="keyrow"><i class="sw" style="background:#0f6fb3"></i>Young Adults</div>
+        <div class="keyrow"><i class="sw" style="background:#b45309"></i>College Ministry</div>
+        <div class="keyrow"><i class="sw" style="background:#5b4bb7"></i>STAFF</div>
+        <div class="keyrow"><i class="sw sw-plain"></i>Details (plain text)</div>
+        <div class="ddsec">Groups</div>
+        <div class="keyrow"><i class="gdot salt"></i>Salt</div>
+        <div class="keyrow"><i class="gdot light"></i>Light</div>
+        <div class="keyrow"><i class="sw sw-none"></i><span><em>Italic</em> text = a duty</span></div>
+      </div>
+    </div>
+    <div class="dd">
+      <button id="filterBtn" class="btn" aria-haspopup="true">Filters ▾</button>
+      <div id="filterPanel" class="ddpanel" hidden>
+        <div class="ddsec">Show</div>
+        <div class="filters" role="group" aria-label="Group filter">
+          <button data-group="all" class="chip on">All</button>
+          <button data-group="Salt" class="chip salt">🧂 Salt</button>
+          <button data-group="Light" class="chip light">💡 Light</button>
+        </div>
+        <label class="ddcheck"><input type="checkbox" id="dutyToggle"> Duties only</label>
+        <div class="ddsec ddsec-row"><span>Categories</span><button type="button" id="showAllCats" class="linkbtn" hidden>Show all</button></div>
+        <div id="catPanel" class="catpanel"></div>
+      </div>
+    </div>
+  </div>
+</nav>
+<div id="mkey" class="mkey" aria-label="What the dot colors mean" hidden></div>
+<div id="announce" class="announce" hidden></div>
+</div>
+
+<div id="status" class="status" hidden></div>
+<div id="glowlogo" aria-hidden="true"></div><div id="frostpane" aria-hidden="true"></div>
+<div id="watermark" aria-hidden="true"></div>
+<!-- the tabs: a floating bar at the bottom middle of the screen. In the code, Upcoming is "home" and Info is "plans" -->
+<nav class="views tabbar" aria-label="View">
+  <button data-view="home" class="seg seg-home">Upcoming</button>
+  <button data-view="reading" class="seg">Reading</button>
+  <button data-view="month" class="seg on">Month</button>
+  <button data-view="plans" class="seg">Info</button>
+</nav>
+<div id="stage"><main id="main"></main></div>
+
+<div class="legend">
+  <span><i class="sw" style="background:#2e7d4f"></i>Bible Seminar</span>
+  <span><i class="sw" style="background:#b03a48"></i>Church</span>
+  <span><i class="sw" style="background:#0f6fb3"></i>Young Adults</span>
+  <span><i class="sw" style="background:#b45309"></i>College Ministry</span>
+  <span><i class="sw" style="background:#fff;border:1px solid #bbb"></i>Details</span>
+  <span><i class="sw" style="background:#5b4bb7"></i>STAFF</span>
+  <span>🧂 Salt</span>
+  <span>💡 Light</span>
+  <span><i>Italic</i> = duty</span>
+</div>
+
+<button id="fab" class="fab" hidden aria-label="Add event">＋</button>
+
+<!-- print-only month -->
+<section id="printArea" class="print-area" aria-hidden="true"></section>
+
+<dialog id="dlg"></dialog>
+
+<script type="module" src="reading-preview/app.js?v=p11"></script>
+</body>
+</html>
