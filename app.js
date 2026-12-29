@@ -585,10 +585,10 @@ function readingView() {
   const left = el("span", { class: "rd-left" });
   const missed = S0.missedDays.map((d, i) => { const row = readRow(d.ds, fmtDateShort(d.ds)); row.hidden = i > 2; return row; });
   const more = missed.length < 4 ? null : el("button", { class: "linkbtn rd-more", onclick: () => {
-    const next = missed.filter(r => r.hidden).slice(0, 10);
+    const next = missed.filter(r => r.hidden).slice(0, 9);
     next.forEach(r => { r.hidden = false; }); moreText(); next[0].querySelector(".rtick").focus({ preventScroll: true });
   } });
-  const moreText = () => { const n = missed.filter(r => r.hidden).length; if (more) { more.hidden = !n; more.textContent = `Show ${Math.min(n, 10)} more ${n === 1 ? "day" : "days"}` + (n > 10 ? ` of ${n}` : ""); } };
+  const moreText = () => { const n = missed.filter(r => r.hidden).length; if (more) { more.hidden = !n; more.textContent = `Show ${Math.min(n, 9)} more ${n === 1 ? "day" : "days"}` + (n > 9 ? ` of ${n}` : ""); } };
   moreText();
   const catchUp = !missed.length ? null : card("rd-catch", "Catch up", left, oneTabStop(el("div", { class: "prows" }, missed)), more);
   // Progress
@@ -604,7 +604,7 @@ function readingView() {
   // Books
   const shelf = el("div", { class: "rd-shelf" });
   const books = card("rd-books", "Books", null, shelf);
-  const root = el("div", { class: "reading" }, el("div", { class: "rd-col" }, next, catchUp, books), el("div", { class: "rd-col" }, prog, year));
+  const root = el("div", { class: "reading" }, next, prog, catchUp, year, books); // the order on phones; wider screens place the cards in style.css
 
   root.refresh = () => {
     const S = readingStats(), set = (n, t) => { if (n.textContent !== t) n.textContent = t; };
