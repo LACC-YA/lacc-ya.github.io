@@ -866,6 +866,7 @@ html.try-home .views:has([data-view="plans"].on)::before { transform: translateX
 .duo { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } /* always the same size, whatever is in them */
 .duo .sat-card { order: 1; } /* right-hand column on the web view */
 .duo .pcard { display: flex; flex-direction: column; } .duo .prows, .duo .prow { flex: 1; } /* the blue rows inside match too */
+.home .sched-card { display: flex; flex-direction: column; } .home .sched-card .prows { margin-bottom: 10px; } .home .sched-card .subcta { margin-top: auto; } /* as tall as the verses beside it, with its button at the bottom */
 @media (max-width: 760px) { .home { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 2px 24px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 12px; } .duo .sat-card { order: 0; } }
 .pchead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .pchead h2 { margin: 0 !important; }
@@ -960,9 +961,8 @@ html.try-home .views::before { width: calc(25% - 1px); }
 @page weekly { size: letter portrait; margin: 0.4in; }
 @media print {
   body.print-week .print-area { page: weekly; }
-  .print-area .phome, .print-area .phome .duo { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; max-width: none; }
-  .print-area .phome .read-top .prows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 6px; }
-  .print-area .phome .read-top .prow { grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; }
+  .print-area .phome { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; max-width: none; }
+  .print-area .phome .read-top .prows { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; } /* the seven days in one row */
   .print-area .phome .pcard { background: #fff !important; border: 1px solid #dfe4ec !important; box-shadow: none !important; border-radius: 14px; padding: 12px; break-inside: avoid; }
   .print-area .phome .linkbtn { display: none !important; }
   .print-area .phome .pcard h2 { font-size: 14px; }
@@ -974,9 +974,14 @@ html.try-home .views::before { width: calc(25% - 1px); }
   .print-area .phome .hday { padding: 7px 2px; }
   .print-area .phome .hev { min-height: 0; padding: 4px 4px; font-size: 13px; }
   .print-area .phome .prow { min-height: 0; padding: 6px 8px; font-size: 13px; }
+  .print-area .phome .read-top .prow { grid-template-columns: minmax(0, 1fr); gap: 3px; align-content: start; padding: 6px; font-size: 11px; }
   .print-area .phome .prow.past { opacity: 1; }
   .print-area .phome .hdate, .print-area .phome .pdate, .print-area .phome .ht { font-size: 12px; padding-top: 0; }
-  .print-area .phome .duo .sat-card { order: 1; }
+  /* on paper: the week's events beside the two small cards, and the three verses side by side under them, so it all fits one page */
+  .print-area .phome .duo { grid-template-columns: minmax(0, 1fr); grid-column: auto; align-content: start; }
+  .print-area .phome .duo .sat-card { order: 0; }
+  .print-area .phome .verse-card { grid-column: 1 / -1; order: 1; }
+  .print-area .phome .mvgrid { grid-template-columns: 1fr 1.25fr 1fr; }
 }
 @media print { .print-area .phome .hev .hn { white-space: normal; overflow: visible; } }
 
@@ -1174,6 +1179,7 @@ html[data-theme="dark"] .reading { --on-fill: #071525; --track: rgba(255,255,255
 @media (max-width: 760px) { /* phones: next → so far → catch up → day by day → books */
   .reading { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 2px 24px; } .rd-col { display: contents; }
   .rd-next { order: 1; } .rd-prog { order: 2; } .rd-catch { order: 3; } .rd-year { order: 4; } .rd-books { order: 5; }
+  .rd-after .prow + .prow { display: none; } /* tomorrow is enough here, so the progress shows on the first screen */
 }
 .reading p { margin: 0; }
 .rd-say { font-size: 17px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
@@ -1186,7 +1192,8 @@ html[data-theme="dark"] .rd-today { background: rgba(58,166,230,.14); box-shadow
 .reading .read-row .rlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 1001px) { .reading .prow.read-row { grid-template-columns: 6.5em 1fr; } }
 .rd-left { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
-.rd-catch .pscroll { max-height: 300px; }
+.reading [hidden] { display: none; }
+.rd-more { display: block; min-height: 44px; margin: 4px 0 -8px; padding: 0 12px; }
 
 .rd-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
 .rd-big b { font-size: 44px; line-height: 1.05; font-weight: 750; letter-spacing: -.03em; }

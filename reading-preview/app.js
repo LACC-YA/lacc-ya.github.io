@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "../ai.js?v=1798573999";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "../ai.js?v=1798573538";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -388,7 +388,7 @@ function oneTabStop(box) {
   box.addEventListener("focusin", e => { if (ticks.includes(e.target)) { stop.tabIndex = -1; stop = e.target; stop.tabIndex = 0; } });
   box.addEventListener("keydown", e => {
     const i = ticks.indexOf(e.target), to = i < 0 ? null : e.key === "ArrowDown" ? ticks[i + 1] : e.key === "ArrowUp" ? ticks[i - 1] : null;
-    if (!to) return;
+    if (!to?.offsetParent) return; // the end of the list, or days still folded away
     e.preventDefault(); to.focus();
   });
   return box;
@@ -584,7 +584,14 @@ function readingView() {
   // Catch up: plan days before today with readings still open, oldest first. A day stays in the list until the tab is opened again,
   // so a checkmark by mistake can be taken back
   const left = el("span", { class: "rd-left" });
-  const catchUp = !S0.missedDays.length ? null : card("rd-catch", "Catch up", left, oneTabStop(scrollBox("catch", S0.missedDays.map(d => readRow(d.ds, fmtDateShort(d.ds))))));
+  const missed = S0.missedDays.map((d, i) => { const row = readRow(d.ds, fmtDateShort(d.ds)); row.hidden = i > 2; return row; });
+  const more = missed.length < 4 ? null : el("button", { class: "linkbtn rd-more", onclick: () => {
+    const next = missed.filter(r => r.hidden).slice(0, 10);
+    next.forEach(r => { r.hidden = false; }); moreText(); next[0].querySelector(".rtick").focus({ preventScroll: true });
+  } });
+  const moreText = () => { const n = missed.filter(r => r.hidden).length; if (more) { more.hidden = !n; more.textContent = `Show ${Math.min(n, 10)} more ${n === 1 ? "day" : "days"}` + (n > 10 ? ` of ${n}` : ""); } };
+  moreText();
+  const catchUp = !missed.length ? null : card("rd-catch", "Catch up", left, oneTabStop(el("div", { class: "prows" }, missed)), more);
   // Progress
   const pct = el("b", {}), of = el("span", {}), fill = el("i", { class: "rd-fill" }), mark = el("i", { class: "rd-mark" }), pace = el("p", { class: "rd-pace" });
   const meter = el("div", { class: "rd-meter", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": S0.total, "aria-label": "Readings done in the " + S0.year + " plan" }, fill, mark);
@@ -642,7 +649,7 @@ function readingView() {
     shelf.replaceChildren(...["Old Testament", "New Testament"].flatMap((t, i) => { const list = S.books[i], fin = list.filter(b => b.done === b.total);
       return list.length ? [el("div", { class: "rd-thead" }, el("b", { text: t }), el("span", { text: `${fin.length} of ${list.length}` })),
         el("div", { class: "rd-row", role: "img", "aria-label": `${t}: ${fin.length} of ${list.length} books finished` + (fin.length ? ". " + fin.map(b => b.name).join(", ") : "") },
-          list.map(b => el("span", { class: "rd-book" + (b.done === b.total ? " all" : ""), style: `--p:${b.done / b.total * 100}%`, title: `${b.name}: ${b.done} of ${b.total} chapters`, text: b.abbr })))] : []; }),
+          list.map(b => el("span", { class: "rd-book" + (b.done === b.total ? " all" : ""), style: `--p:${b.done / b.total * 100}%`, title: `${b.name}: ${b.done} of ${count(b.total, "chapter")}`, text: b.abbr })))] : []; }),
       now.length ? el("p", { class: "rd-now" }, el("span", { class: "plab", text: "Under way: " }), now.slice(0, 8).map(b => `${b.name} ${b.done}/${b.total}`).join(", ") + (now.length > 8 ? ` and ${now.length - 8} more` : "")) : "");
   };
   root.current = () => readingPlan === plan && todayStr() === today;
@@ -2195,7 +2202,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("../offline.js?v=1798573999"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("../offline.js?v=1798573538"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
