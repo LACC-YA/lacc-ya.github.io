@@ -878,6 +878,7 @@ html.try-home .views:has([data-view="plans"].on)::before { transform: translateX
 .home .read-top, .home .duo, .home:not(:has(.verse-card)) .sched-card { grid-column: 1 / -1; }
 .duo { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } /* always the same size, whatever is in them */
 .duo .sat-card { order: 1; } /* right-hand column on the web view */
+.duo .pcard { display: flex; flex-direction: column; } .duo .prows, .duo .prow { flex: 1; } /* the blue rows inside match too */
 @media (max-width: 760px) { .home { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 2px 24px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 12px; } .duo .sat-card { order: 0; } }
 .pchead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .pchead h2 { margin: 0 !important; }
