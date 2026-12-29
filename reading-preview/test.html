@@ -6,7 +6,7 @@ const q=new URLSearchParams(location.search),h=+(q.get("h")||900),log=t=>{docume
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // ?f=width|at|marks|theme|scrollY|view, repeated
 (async()=>{for(const f of q.getAll("f")){const [w,at,marks,theme,y,view="reading"]=f.split("|"),i=document.createElement("iframe");i.width=w;i.height=h;
- i.src=`/reading-preview/?demo&at=${at}&marks=${marks||""}&theme=${theme||"light"}`;document.getElementById("row").append(i);
+ i.src=`/reading-preview/?demo&c=${q.get("v")}&at=${at}&marks=${marks||""}&theme=${theme||"light"}`;document.getElementById("row").append(i);
  await new Promise(r=>i.onload=r);await wait(900);const W=i.contentWindow,d=i.contentDocument;if(w<700)d.head.append(Object.assign(d.createElement("style"),{textContent:"html{scrollbar-width:none}"}));
  if(q.has("t"))await tests(W,d);else{d.querySelector(`[data-view=${view}]`).click();await wait(500);const s=y==="end"?1e6:+y||0;W.scrollTo(0,s);}
  await wait(100);const over=[...d.querySelectorAll("#main *")].filter(n=>{const r=n.getBoundingClientRect();return r.width&&(r.right>W.innerWidth+1||r.left<-1)}).length;

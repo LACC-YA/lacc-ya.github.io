@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "../ai.js?v=1798573538";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "../ai.js?v=1798573603";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -2202,7 +2202,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("../offline.js?v=1798573538"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("../offline.js?v=1798573603"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);

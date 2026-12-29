@@ -988,7 +988,7 @@ html.try-home .views::before { width: calc(25% - 1px); }
 /* ---------- Design-review fixes, Dec 21 (preview: ?try=review) ---------- */
 /* 1. Coming up: full event names (2 lines), time above on phones */
 html.try-review .hev .hn { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; text-overflow: clip; }
-@media (max-width: 640px) {
+@media (max-width: 640px), (min-width: 761px) and (max-width: 1000px) { /* phones, and tablets with two columns */
   html.try-review .hev { grid-template-columns: 10px 1fr; grid-template-rows: auto auto; align-items: start; row-gap: 1px; column-gap: 10px; }
   html.try-review .hev .hsw { grid-row: 1 / span 2; margin-top: 5px; }
   html.try-review .hev .ht { grid-column: 2; font-size: 12px; line-height: 1.3; }
