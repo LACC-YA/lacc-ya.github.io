@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// yacal — command-line access to the LA Central Young Adult Calendar (https://lacc-ya.github.io)
+// yacal — command-line access to the LA Central Young Adult calendar (https://lacc-ya.github.io)
 // for a bot account (Stephen). Needs Node 18+; no packages to install.
 //
 // Sign-in: set YACAL_EMAIL and YACAL_PASSWORD, or put {"email": "...", "password": "..."}

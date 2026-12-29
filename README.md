@@ -1,4 +1,4 @@
-# LA Central Young Adult Calendar
+# LA Central Young Adult
 
 Shared calendar for LA Central Church YA, Salt and Light. Anyone with the link can view it. Editors sign in with Google to add and change events.
 

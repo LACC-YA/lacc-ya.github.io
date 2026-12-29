@@ -1,6 +1,6 @@
 # YA Calendar access for Stephen
 
-`yacal.mjs` lets a bot read and change the LA Central Young Adult Calendar (https://lacc-ya.github.io)
+`yacal.mjs` lets a bot read and change the LA Central Young Adult calendar (https://lacc-ya.github.io)
 from a Linux server. It needs Node 18 or newer and nothing else.
 
 ## Setup on the server

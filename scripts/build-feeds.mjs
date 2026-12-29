@@ -118,7 +118,7 @@ const dt = (d, t) => d.replace(/-/g, "") + (t ? "T" + t.replace(":", "") + "00" 
 const plusHours = (d, t, h) => { const [H, M] = t.split(":").map(Number); const x = new Date(Date.UTC(...d.split("-").map((v, i) => i === 1 ? v - 1 : +v), H + h, M)); return [x.toISOString().slice(0, 10), x.toISOString().slice(11, 16)]; };
 const lines = [
   "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LA Central YA//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-  "X-WR-CALNAME:LA Central Young Adult Calendar", "X-WR-TIMEZONE:America/Los_Angeles", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H",
+  "X-WR-CALNAME:LA Central Young Adult", "X-WR-TIMEZONE:America/Los_Angeles", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H",
   "BEGIN:VTIMEZONE", "TZID:America/Los_Angeles",
   "BEGIN:DAYLIGHT", "TZOFFSETFROM:-0800", "TZOFFSETTO:-0700", "TZNAME:PDT", "DTSTART:19700308T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU", "END:DAYLIGHT",
   "BEGIN:STANDARD", "TZOFFSETFROM:-0700", "TZOFFSETTO:-0800", "TZNAME:PST", "DTSTART:19701101T020000", "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU", "END:STANDARD",
