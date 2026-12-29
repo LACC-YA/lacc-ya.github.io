@@ -872,10 +872,13 @@ html.try-home .views:has([data-view="home"].on)::before { transform: translateX(
 html.try-home .views:has([data-view="list"].on)::before { transform: translateX(200%); }
 html.try-home .views:has([data-view="plans"].on)::before { transform: translateX(300%); }
 @media (max-width: 640px) { html.try-home .views .seg { min-width: 0; padding-inline: 10px; } }
-.home { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; align-items: start; }
-.home .verse-card { grid-column: 1 / -1; }
-.hcol { display: flex; flex-direction: column; gap: 16px; }
-@media (max-width: 760px) { .home { grid-template-columns: 1fr; gap: 12px; padding: 12px 2px 24px; } .hcol { gap: 12px; } }
+/* Home: Bible reading across the top, then the coming week beside the memory verse, then Sunday duties beside Saturday translation.
+   Phones, one under the other: reading → coming up → memory verse → Saturday translation → Sunday duties */
+.home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; }
+.home .read-top, .home .duo, .home:not(:has(.verse-card)) .sched-card { grid-column: 1 / -1; }
+.duo { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } /* always the same size, whatever is in them */
+.duo .sat-card { order: 1; } /* right-hand column on the web view */
+@media (max-width: 760px) { .home { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 2px 24px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 12px; } .duo .sat-card { order: 0; } }
 .pchead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .pchead h2 { margin: 0 !important; }
 .mverse { margin: 4px 0 0; padding: 0; }
@@ -901,8 +904,6 @@ html.try-home .views .seg { align-items: center; }
 .prow .pval, .dayread { white-space: pre-line; line-height: 1.45; }
 .prow:has(.pval) { align-items: start; }
 .prow .pdate { padding-top: 1px; }
-/* phones: keep the order verse → coming up → reading → Saturday translation → Sunday duties */
-@media (max-width: 760px) { .home { display: flex; flex-direction: column; align-items: stretch; } .hcol { display: contents; } .home .sat-card { order: 9; } .home .dish-card { order: 10; } }
 
 /* ---------- Toolbar layout: tabs on the left, calendar controls in the middle, tools on the right.
    The tabs stay in the same place on every tab. ---------- */
@@ -928,8 +929,7 @@ html.view-plans .toolbar > .nav-btns { visibility: hidden; }
 }
 html.view-plans .phone-only { display: none !important; }
 /* memory verse: last / this / next week as mini cards */
-.mvgrid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 10px; align-items: stretch; }
-@media (max-width: 760px) { .mvgrid { grid-template-columns: 1fr; } }
+.mvgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .mvmini { border-radius: 14px; padding: 12px 14px; background: rgba(11,61,107,.04); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 html[data-theme="dark"] .mvmini { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.07); }
 .mvmini:not(.now) { opacity: .8; }
@@ -972,13 +972,12 @@ html.try-home .views::before { width: calc(25% - 1px); }
 @page weekly { size: letter portrait; margin: 0.4in; }
 @media print {
   body.print-week .print-area { page: weekly; }
-  .print-area .phome { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0; max-width: none; }
-  .print-area .phome .verse-card { grid-column: 1 / -1; }
-  .print-area .phome .hcol { display: flex !important; flex-direction: column; gap: 10px; }
+  .print-area .phome, .print-area .phome .duo { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; max-width: none; }
+  .print-area .phome .read-top .prows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 6px; }
+  .print-area .phome .read-top .prow { grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; }
   .print-area .phome .pcard { background: #fff !important; border: 1px solid #dfe4ec !important; box-shadow: none !important; border-radius: 14px; padding: 12px; break-inside: avoid; }
   .print-area .phome .linkbtn { display: none !important; }
   .print-area .phome .pcard h2 { font-size: 14px; }
-  .print-area .phome .mvgrid { grid-template-columns: 1fr 1.25fr 1fr !important; }
   .print-area .phome .mvmini { opacity: 1 !important; }
   .print-area .phome .pcard h2 { font-size: 17px !important; }
   .print-area .phome .mverse p { font-size: 13px !important; }
@@ -989,7 +988,7 @@ html.try-home .views::before { width: calc(25% - 1px); }
   .print-area .phome .prow { min-height: 0; padding: 6px 8px; font-size: 13px; }
   .print-area .phome .prow.past { opacity: 1; }
   .print-area .phome .hdate, .print-area .phome .pdate, .print-area .phome .ht { font-size: 12px; padding-top: 0; }
-  .print-area .phome .sat-card, .print-area .phome .dish-card { order: 0 !important; }
+  .print-area .phome .duo .sat-card { order: 1; }
 }
 @media print { .print-area .phome .hev .hn { white-space: normal; overflow: visible; } }
 
@@ -1170,5 +1169,11 @@ html[data-theme="dark"] .rtick[aria-checked="true"]::before { background-image: 
 @media (min-width: 761px) and (max-width: 1000px) {
   .prow.read-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .read-row .pdate { padding: 2px 5px 0; }
+}
+/* Home on wider screens: the days side by side, each with its readings under the date */
+@media (min-width: 761px) {
+  .home .read-top .prows { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+  .home .read-top .prow.read-row { grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; }
+  .home .read-top .read-row .pdate { padding: 2px 5px 0; }
 }
 @media (prefers-reduced-motion: reduce) { .rtick::before { transition: none; } }

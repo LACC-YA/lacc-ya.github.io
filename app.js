@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798573096";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798573313";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -428,7 +428,9 @@ function homeView(forPrint = false) {
     el("span", { class: "pdate", text: (nextSun === today && !forPrint ? "Today" : fmtDateShort(nextSun)) }),
     dutyLines(nextSun, forPrint))));
   dish.classList.add("dish-card");
-  return el("div", { class: "home" }, showVerse ? verse : null, el("div", { class: "hcol" }, sched, dish), el("div", { class: "hcol" }, read, sat));
+  sched.classList.add("sched-card"); read.classList.add("read-top");
+  // Bible reading across the top, then the week's events and the memory verse, then two cards of the same size
+  return el("div", { class: "home" }, read, sched, showVerse ? verse : null, el("div", { class: "duo" }, sat, dish));
 }
 function plansView() {
   const today = todayStr(), wrap = el("div", { class: "plans" });
@@ -1739,7 +1741,7 @@ function buildPrint() {
     printKey());
   printNow();
 }
-// print the Home tab: memory verses, the coming week, Bible reading, Saturday translation and Sunday duties
+// print the Home tab: Bible reading, the coming week, memory verses, Saturday translation and Sunday duties
 function printWeek() {
   forceLight = true;
   let home;
@@ -2086,7 +2088,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798573096"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798573313"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
