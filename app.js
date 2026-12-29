@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798574034";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798574187";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -655,8 +655,21 @@ function readingView() {
   root.refresh();
   return root;
 }
-// a phone left on this tab overnight: show the new day when it's opened again
-document.addEventListener("visibilitychange", () => { if (!document.hidden && state.view === "reading" && !document.querySelector("#main > .reading")?.current()) render(); });
+// Every tab is drawn for one day. When the date changes, draw the open tab again by itself: at midnight if the page stays
+// open, or as soon as a phone left on it overnight comes back. The scroll position and an open dialog stay as they are.
+let drawnDay = todayStr();
+function followDay() {
+  if (document.hidden || todayStr() === drawnDay) return;
+  if (switching || document.querySelector(".peek") || document.body.classList.contains("dragging")) return; // a tab is sliding or an event is being moved: the next check gets it
+  if (todayStr().slice(0, 4) !== drawnDay.slice(0, 4)) for (const k in plansScroll) delete plansScroll[k]; // a new year is a new list on Info
+  const y = scrollY;
+  render();
+  if (state.view !== "month") scrollTo(0, y); // Month keeps its own place
+}
+setInterval(followDay, 20000);
+document.addEventListener("visibilitychange", followDay);
+addEventListener("pageshow", followDay);
+addEventListener("focus", followDay);
 
 // ---------- rendering ----------
 const mobile = () => matchMedia("(max-width: 640px)").matches;
@@ -679,6 +692,7 @@ function showPageTitle() {
   $("#pageTitle").textContent = { home: "Upcoming This Week", reading: "Bible Reading" }[state.view] || "Reading / Memorization / Duties";
 }
 function render() {
+  drawnDay = todayStr();
   rebuild();
   document.querySelectorAll("[data-view]").forEach(b => { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("on", b.dataset.group === state.group));
@@ -2201,7 +2215,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798574034"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798574187"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
