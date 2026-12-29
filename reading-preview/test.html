@@ -15,9 +15,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const clip=[...d.querySelectorAll(".rd-book,.rtick,.rd-mhead,.rd-tiles div")].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.textContent);
  const R=n=>{const r=n.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+W.scrollY),Math.round(r.width),Math.round(r.height)].join(",")};
  const free=n=>{const c=[...n.children].pop().getBoundingClientRect(),r=n.getBoundingClientRect();return Math.round(r.bottom-c.bottom)};
- log("   "+[...d.querySelectorAll(".reading > .pcard")].map(n=>n.className.replace("pcard rd-","")+" "+R(n)+" under:"+free(n)).join(" | ")+" | tile "+d.querySelector(".rd-tiles div")?.offsetHeight+" chip "+[...d.querySelectorAll(".rd-row")].map(r=>r.firstChild.offsetHeight)+" days "+[...d.querySelectorAll(".rd-after .prow")].map(R).map(x=>x.split(",")[3])+" now "+(d.querySelector(".rd-now")?.offsetHeight||0));
+ d.querySelectorAll(".rd-cell,.rd-book").forEach(n=>n.removeAttribute("title"));
+ log("   "+[...d.querySelectorAll(".reading > .pcard")].map(n=>n.className.replace("pcard rd-","")+" "+R(n)+" under:"+free(n)).join(" | ")+" | tile "+d.querySelector(".rd-tiles div")?.offsetHeight+" chip "+[...d.querySelectorAll(".rd-row")].map(r=>r.firstChild.offsetHeight)+" days "+[...d.querySelectorAll(".rd-after .prow")].map(R).map(x=>x.split(",")[3])+" now "+(d.querySelector(".rd-now")?.offsetHeight||0)+" today ticks "+[...d.querySelectorAll(".rd-today .rtick")].map(n=>n.offsetHeight));
  log(`${f}: page ${d.documentElement.scrollWidth}/${W.innerWidth}, height ${d.documentElement.scrollHeight}, outside ${over}, small ${small}, clipped ${clip}`);}
-log("ALL-FINISHED")})();
+if(q.has("clean"))document.getElementById("row").replaceChildren();log("ALL-FINISHED")})();
 async function tests(W,d){const $=s=>d.querySelector(s),view=()=>W.__t.state.view,on=()=>$(".tabbar .on").textContent;
  const swipe=async(dir)=>{const m=$("#main"),t=(x,type)=>{const T=new W.Touch({identifier:1,target:m,clientX:x,clientY:400});m.dispatchEvent(new W.TouchEvent(type,{bubbles:true,cancelable:true,touches:type==="touchend"?[]:[T],changedTouches:[T]}))};
   let x=dir<0?300:80;t(x,"touchstart");for(let k=0;k<9;k++){x+=dir*24;t(x,"touchmove");await wait(16)}const peek=!!$(".peek");t(x,"touchend");await wait(500);return `${view()}/${on()}/peek ${peek}/layers left ${d.querySelectorAll(".peek").length}/title ${getComputedStyle($("#pageTitle")).display!=="none"?$("#pageTitle").textContent:"-"}`};
