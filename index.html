@@ -6,7 +6,7 @@
 <title>LA Central Young Adult</title>
 <meta name="theme-color" content="#0b3d6b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="YA Calendar">
+<meta name="apple-mobile-web-app-title" content="LACC YA">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
 <link rel="manifest" href="manifest.webmanifest?v=5">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1798573999">
+  <link rel="stylesheet" href="style.css?v=1798574034">
 <link rel="modulepreload" href="vendor/firebase.js"> <!-- fetch the sign-in and data code with the page, not after it -->
 </head>
 <body>
@@ -102,12 +102,12 @@
 <div id="status" class="status" hidden></div>
 <div id="glowlogo" aria-hidden="true"></div><div id="frostpane" aria-hidden="true"></div>
 <div id="watermark" aria-hidden="true"></div>
-<!-- the tabs: a floating bar at the bottom middle of the screen -->
+<!-- the tabs: a floating bar at the bottom middle of the screen. In the code, Upcoming is "home" and Info is "plans" -->
 <nav class="views tabbar" aria-label="View">
-  <button data-view="home" class="seg seg-home">Home</button>
+  <button data-view="home" class="seg seg-home">Upcoming</button>
   <button data-view="month" class="seg on">Month</button>
   <button data-view="reading" class="seg">Reading</button>
-  <button data-view="plans" class="seg">Plans</button>
+  <button data-view="plans" class="seg">Info</button>
 </nav>
 <div id="stage"><main id="main"></main></div>
 
@@ -130,6 +130,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=1798573999"></script>
+<script type="module" src="app.js?v=1798574034"></script>
 </body>
 </html>

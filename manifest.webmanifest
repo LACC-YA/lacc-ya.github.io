@@ -1,6 +1,6 @@
 {
   "name": "LA Central Young Adult",
-  "short_name": "YA Calendar",
+  "short_name": "LACC YA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

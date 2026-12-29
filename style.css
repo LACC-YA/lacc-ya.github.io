@@ -1092,7 +1092,7 @@ html.try-smooth { overflow-anchor: none; } /* the month list keeps its own place
    so Home and Plans need no toolbar row. "tabs-float" is set in index.html. ---------- */
 html.tabs-float { --tab-gap: max(14px, env(safe-area-inset-bottom)); --tab-room: calc(56px + var(--tab-gap)); }
 html.tabs-float .tabbar { position: fixed; z-index: 5; left: 50%; bottom: var(--tab-gap); transform: translateX(-50%);
-  width: min(344px, calc(100vw - 32px)); height: 56px; padding: 5px !important; overflow: visible;
+  width: min(392px, calc(100vw - 24px)); height: 56px; padding: 5px !important; overflow: visible;
   background: rgba(255,255,255,.76) !important; border: 1px solid rgba(255,255,255,.9) !important; border-radius: 999px !important;
   backdrop-filter: blur(22px) saturate(1.7); -webkit-backdrop-filter: blur(22px) saturate(1.7);
   box-shadow: 0 0 0 1px rgba(11,61,107,.10), 0 10px 28px rgba(10,30,60,.22) !important; transition: opacity var(--t-fast); }
@@ -1100,6 +1100,8 @@ html[data-theme="dark"].tabs-float .tabbar { background: rgba(28,38,64,.76) !imp
   box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.5) !important; }
 html.tabs-float .tabbar::before { top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); }
 html.tabs-float .tabbar .seg { min-height: 44px; padding: 0 4px; font-size: 15px; font-weight: 600; line-height: 1; }
+@media (max-width: 400px) { html.tabs-float .tabbar .seg { font-size: 14px; padding: 0; } } /* so "Upcoming" fits its quarter of the bar */
+@media (max-width: 340px) { html.tabs-float .tabbar .seg { font-size: 12.5px; } }
 html.tabs-float .tabbar .seg:focus-visible { outline-offset: -4px; border-radius: 999px; }
 html.tabs-float .tabbar .seg.on:focus-visible { outline-color: #fff; }
 body.dragging .tabbar { opacity: 0; pointer-events: none; } /* moving an event: the days under the bar are free */
