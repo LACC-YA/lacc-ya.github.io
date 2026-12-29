@@ -75,11 +75,11 @@ for (const block of unfold.split("BEGIN:VEVENT").slice(1)) {
   const loc = title.match(/\s@\s*([A-Za-z][\w .'-]*)$/);
   if (loc) { location = loc[1].trim(); title = title.slice(0, loc.index).trim(); }
 
-  title = newNames({ title }).title; // the church calendar may still say Faith / Love
+  title = newNames({ title, date: s.date }).title; // Faith / Love before 1/3/2027, Salt / Light after
   let groups = ["YA"];
   let kind = "event", who = null;
-  const duty = title.match(/^(cooking|cleaning)\s*[-–]\s*(salt|light)\s*\((b|s)\)/i);
-  if (duty) { kind = "duty"; groups = [/salt/i.test(duty[2]) ? "Salt" : "Light"]; who = duty[3].toUpperCase() === "B" ? "Brothers" : "Sisters"; }
+  const duty = title.match(/^(cooking|cleaning)\s*[-–]\s*(salt|light|faith|love)\s*\((b|s)\)/i);
+  if (duty) { kind = "duty"; groups = [/salt|faith/i.test(duty[2]) ? "Salt" : "Light"]; who = duty[3].toUpperCase() === "B" ? "Brothers" : "Sisters"; }
   const dish = title.match(/^dish:\s*(.+)$/i);
   if (dish) { kind = "duty"; who = dish[1].trim(); }
 

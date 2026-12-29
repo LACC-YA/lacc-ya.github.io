@@ -26,15 +26,23 @@ let off = null; // offline.js, once loaded
 const dotsOn = () => TRY.has("dots") && matchMedia("(max-width: 640px)").matches;
 // optional, mostly for duties. No group = []; older events saved with "YA" (the removed Young Adults group) count as no group
 const GROUPS = ["Salt", "Light"];
-// The Faith and Love groups became Salt and Light (Dec 2026). Events saved with the old names are read with the new ones.
 // Keep this in step with the copies in app.js, scripts/names.mjs and bot/yacal.mjs.
+// Salt / Light start on Sunday 1/3/2027. All of 2026 and Saturday 1/2/2027 stay Faith / Love.
+// Group tags are always Salt / Light inside (colors, filters); the names people read follow the date.
+const NEW_NAMES_FROM = "2027-01-03";
 const NEW_NAME = { faith: "Salt", love: "Light" };
-const newGroupText = s => typeof s !== "string" ? s : s
-  .replace(/^((?:sun(?:day)?\s*)?(?:cook|clean)ing\s*[-–:]\s*(?:all\s+)?)(faith|love)\b/i, (m, a, g) => a + NEW_NAME[g.toLowerCase()])
-  .replace(/\b(faith|love)(?=\s+(?:group|brothers|sisters)\b|\s*\((?:b|s|all)\))/gi, m => NEW_NAME[m.toLowerCase()])
-  .replace(/^(\s*(?:all\s+)?)(faith|love)(\s*(?:all\s*)?)$/i, (m, a, g, z) => a + NEW_NAME[g.toLowerCase()] + z);
-const newNames = ev => !ev ? ev : { ...ev, title: newGroupText(ev.title),
-  ...(ev.who ? { who: newGroupText(ev.who) } : {}),
+const OLD_NAME = { salt: "Faith", light: "Love" };
+const namesOn = date => date && date < NEW_NAMES_FROM ? OLD_NAME : NEW_NAME;
+const groupText = (s, names) => {
+  if (typeof s !== "string") return s;
+  const any = Object.keys(names).join("|"), swap = g => names[g.toLowerCase()];
+  return s
+    .replace(new RegExp(`^((?:sun(?:day)?\\s*)?(?:cook|clean)ing\\s*[-–:]\\s*(?:all\\s+)?)(${any})\\b`, "i"), (m, a, g) => a + swap(g))
+    .replace(new RegExp(`\\b(${any})(?=\\s+(?:group|brothers|sisters)\\b|\\s*\\((?:b|s|all)\\))`, "gi"), m => swap(m))
+    .replace(new RegExp(`^(\\s*(?:all\\s+)?)(${any})(\\s*(?:all\\s*)?)$`, "i"), (m, a, g, z) => a + swap(g) + z);
+};
+const newNames = ev => !ev ? ev : { ...ev, title: groupText(ev.title, namesOn(ev.date)),
+  ...(ev.who ? { who: groupText(ev.who, namesOn(ev.date)) } : {}),
   ...(Array.isArray(ev.groups) ? { groups: ev.groups.map(g => NEW_NAME[String(g).toLowerCase()] || g) } : {}) };
 const CATEGORIES = [ // display order everywhere; d* = dark mode colors (white text passes contrast on all fills)
   { name: "Bible Seminar", bg: "#2e7d4f", fg: "#ffffff", accent: "#1f5c39", dbg: "#2e7d4f", dfg: "#ffffff", dac: "#5fbf86" },
@@ -134,8 +142,9 @@ function groupKey(ev) {
 function groupLabel(ev) {
   const g = ev.groups || [];
   if (g.includes("YA") || !g.length) return null;
-  return g.join(" · ");
+  return g.map(n => namesOn(ev.date)[n.toLowerCase()] || n).join(" · ");
 }
+function nameOn(group, date) { return namesOn(date)[group.toLowerCase()] || group; }
 function visible(ev) {
   if (state.dutiesOnly && ev.kind !== "duty") return false;
   if (state.hiddenCats.has(catOf(ev))) return false;
@@ -728,6 +737,7 @@ function render() {
   document.querySelectorAll("[data-view]").forEach(b => { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("on", b.dataset.group === state.group));
   $("#dutyToggle").checked = state.dutiesOnly;
+  document.querySelectorAll("[data-gname]").forEach(n => { n.textContent = monthName(n.dataset.gname); });
   const nf = (state.group !== "all") + state.dutiesOnly + (state.hiddenCats.size > 0);
   $("#filterBtn").textContent = nf ? `Filters (${nf}) ▾` : "Filters ▾";
   $("#filterBtn").classList.toggle("on", nf > 0);
@@ -763,7 +773,7 @@ function render() {
   }
 }
 
-function gdot(ev) { const g = groupKey(ev); return g === "ya" ? null : el("i", { class: "gdot " + g, title: g === "salt" ? "Salt" : "Light" }); }
+function gdot(ev) { const g = groupKey(ev); return g === "ya" ? null : el("i", { class: "gdot " + g, title: nameOn(g === "salt" ? "Salt" : "Light", ev.date) }); }
 
 function chip(ev, compact) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
@@ -906,7 +916,7 @@ addEventListener("scroll", () => {
   });
 }, { passive: true });
 
-const printTag = ev => { const t = { salt: "Salt", light: "Light" }[groupKey(ev)]; return t ? el("b", { text: `[${t}] ` }) : null; };
+const printTag = ev => { const t = { salt: "Salt", light: "Light" }[groupKey(ev)]; return t ? el("b", { text: `[${nameOn(t, ev.date)}] ` }) : null; };
 function printLine(ev) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return el("div", { class: `pl ${ev.kind === "duty" ? "is-duty" : ""}` },
@@ -1205,7 +1215,7 @@ function openForm(ev) {
   const gBoxes = GROUPS.map(name => {
     const b = el("input", { type: "checkbox", value: name });
     b.checked = g.has(name);
-    return el("label", { class: `gpick ${name.toLowerCase()}` }, b, name === "Salt" ? "🧂 Salt" : "💡 Light");
+    return el("label", { class: `gpick ${name.toLowerCase()}` }, b, (name === "Salt" ? "🧂 " : "💡 ") + nameOn(name, ev.date));
   });
   const timeRow = el("div", { class: "row" }, field("Start", f.start), field("End", f.end));
   const allDayLbl = el("label", { class: "check" }, f.allDay, "All day");
@@ -1885,6 +1895,8 @@ function printMonth() {
   forceLight = true;
   try { buildPrint(); } finally { forceLight = false; }
 }
+// a month wholly before the change (December 2026 and earlier) is keyed with the old names
+function monthName(group) { return nameOn(group, ymd(new Date(state.cursor.getFullYear(), state.cursor.getMonth() + 1, 0))); }
 // the key under the printed month: what each color, dot and italic line means
 function printKey() {
   const sw = c => el("i", { class: "pk-sw", style: `background:${colorsOf(c).bg};${colorsOf(c).bg.toLowerCase() === "#ffffff" ? "border:1px solid #c9ced9" : ""}` });
@@ -1892,8 +1904,8 @@ function printKey() {
     el("b", { text: "Key" }),
     CATEGORIES.map(c => el("span", {}, sw(c), c.name)),
     el("span", { class: "pk-gap" }),
-    el("span", {}, el("i", { class: "gdot salt" }), "Salt"),
-    el("span", {}, el("i", { class: "gdot light" }), "Light"),
+    el("span", {}, el("i", { class: "gdot salt" }), monthName("Salt")),
+    el("span", {}, el("i", { class: "gdot light" }), monthName("Light")),
     el("span", {}, el("em", { text: "Italic" }), " = duty"));
 }
 function buildPrint() {
@@ -1904,7 +1916,7 @@ function buildPrint() {
   const grid = el("div", { class: "month pcolor" }, el("div", { class: "dowrow" }, DOW.map(d => el("div", { class: "dow", text: d }))));
   grid.style.setProperty("--ph", (6.4 / weeks).toFixed(2) + "in");
   for (let w = 0; w < weeks; w++) grid.append(weekRow(Array.from({ length: 7 }, (_, i) => addDays(start, w * 7 + i)), { month: c.getMonth(), limit: 0, still: true }));
-  const filters = [state.group !== "all" ? state.group : null, state.dutiesOnly ? "Duties only" : null,
+  const filters = [state.group !== "all" ? monthName(state.group) : null, state.dutiesOnly ? "Duties only" : null,
     state.hiddenCats.size ? "Showing: " + CATEGORIES.filter(x => !state.hiddenCats.has(x.name)).map(x => x.name).join(", ") : null].filter(Boolean).join(" · ");
   $("#printArea").replaceChildren(
     el("header", { class: "topbar ptop" },
