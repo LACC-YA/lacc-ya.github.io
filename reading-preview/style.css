@@ -1186,6 +1186,9 @@ html[data-theme="dark"] .reading { --on-fill: #071525; --track: rgba(255,255,255
 @media (min-width: 761px) {
   .rd-next, .rd-prog, .rd-books, .rd-shelf { display: flex; flex-direction: column; }
   .rd-after { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  /* the plan's last days: today's box takes the room of the days that no longer follow */
+  .rd-next:not(:has(.rd-after > :nth-child(3))) .rd-today { flex: 1; display: flex; flex-direction: column; } .rd-next:not(:has(.rd-after > :nth-child(3))) .rd-today .rlist { flex: 1; align-content: space-evenly; }
+  .rd-next:not(:has(.rd-after > :nth-child(3))) .rd-after { flex: none; } .rd-next > .rd-say:last-child { margin: auto; padding-bottom: 24px; text-align: center; }
   .rd-tiles { flex: 1; grid-auto-rows: 1fr; } .rd-tiles div { display: flex; flex-direction: column; justify-content: center; }
   .rd-shelf { flex: 1; } .rd-row { flex: 4 0 auto; grid-auto-rows: 1fr; } .rd-row ~ .rd-row { flex-grow: 3; } .rd-book { display: grid; align-content: center; }
   .rd-shelf > :last-child { margin-bottom: 0; }
@@ -1202,8 +1205,8 @@ html[data-theme="dark"] .reading { --on-fill: #071525; --track: rgba(255,255,255
 }
 @media (min-width: 761px) and (max-width: 1000px) { /* tablets: two by two, with Day by day as the fourth card of that size */
   .reading { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; }
-  .rd-books { grid-area: 2 / 1; } .rd-year { grid-area: 2 / 2; } .rd-catch { grid-area: 3 / 1 / auto / -1; }
-  .rd-catch .prows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rd-books { grid-area: 2 / 1; } .rd-year { grid-area: 2 / 2; display: flex; flex-direction: column; } .rd-months { flex: 1; align-content: space-between; }
+  .rd-catch { grid-area: 3 / 1 / auto / -1; } .reading .rd-catch .prow.read-row { grid-template-columns: 6.5em minmax(0, 1fr); } .reading .rd-catch .rlist { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .reading p { margin: 0; }
 .rd-say { font-size: 17px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
