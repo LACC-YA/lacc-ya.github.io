@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1798571424">
+  <link rel="stylesheet" href="style.css?v=1798572425">
 <link rel="modulepreload" href="vendor/firebase.js"> <!-- fetch the sign-in and data code with the page, not after it -->
 </head>
 <body>
@@ -44,6 +44,7 @@
 </header>
 
 <nav class="toolbar">
+  <h2 id="pageTitle" class="page-title"></h2> <!-- Home and Plans: a title where Month and List have their month controls -->
   <div class="nav-btns">
     <button id="prev" class="icon-btn" aria-label="Previous">‹</button>
     <button id="today" class="btn">Today</button>
@@ -129,6 +130,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=1798571424"></script>
+<script type="module" src="app.js?v=1798572425"></script>
 </body>
 </html>

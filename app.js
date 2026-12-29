@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798571424";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798572425";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -438,9 +438,10 @@ function plansView() {
       dutyLines(ds)));
   }
   dcard.append(scrollBox("duty", rows));
-  // Memory verses: every week in memory-verses.json, opening at this week's
+  // Memory verses: opening at this week's, through the end of 2027 (Noah, Dec 29); from 2028 on, through the end of the current year.
+  // memory-verses.json goes further, and Home reads from it directly
   const vcard = el("section", { class: "pcard verses-card" }, el("h2", { text: "Memory verses" }));
-  const vdays = Object.keys(memoryVerses?.verses || {}).sort();
+  const vEnd = (today.slice(0, 4) > "2027" ? today.slice(0, 4) : "2027") + "-12-31", vdays = Object.keys(memoryVerses?.verses || {}).filter(ds => ds <= vEnd).sort();
   if (!vdays.length) vcard.append(el("p", { class: "empty", text: "The memory verses will show here once they're added." }));
   else {
     const sun = off => ymd(addDays(new Date(), off * 7 - new Date().getDay())), thisSun = sun(0), thisYear = today.slice(0, 4);
@@ -474,6 +475,15 @@ function rebuild() {
   const own = state.ownEvents.filter(e => !e.deleted);
   state.events = [...state.churchEvents, ...state.masterEvents].filter(e => !replaced.has(e.id)).concat(own.flatMap(ev => isRepeating(ev) ? occurrences(ev, from, to) : [ev]));
 }
+// the title in the bar under the header on Home and Plans (Month and List show their month controls there)
+let titleDay = "";
+function showPageTitle() {
+  const d = new Date(), home = state.view === "home"; titleDay = todayStr();
+  $("#pageTitle").replaceChildren(home ? d.toLocaleDateString("en-US", { weekday: "long" }) : "Plans", " ",
+    el("span", { text: home ? `${MONTHS[d.getMonth()]} ${d.getDate()}` : "Reading, verses and duties" }));
+}
+// left open overnight: show the new day on Home when someone comes back to it
+document.addEventListener("visibilitychange", () => { if (!document.hidden && state.view === "home" && titleDay && titleDay !== todayStr()) render(); });
 function render() {
   rebuild();
   document.querySelectorAll("[data-view]").forEach(b => { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
@@ -498,6 +508,7 @@ function render() {
       return el("span", {}, el("i", { class: "mkdot" + (n === "Details" ? " hollow" : ""), style: n === "Details" ? "" : `background:${c.bg}` }), short[n] || n); }));
   }
   document.documentElement.classList.toggle("view-plans", state.view === "plans" || state.view === "home");
+  if (state.view === "plans" || state.view === "home") showPageTitle();
   if (state.view === "month") {
     renderMonthScroll();
   } else if (state.view === "home") {
@@ -2036,7 +2047,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798571424"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798572425"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
