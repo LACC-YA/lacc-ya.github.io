@@ -1143,3 +1143,33 @@ html.try-banner.view-plans .toolbar > .nav-btns, html.try-banner.view-plans .too
 @media (max-width: 640px) { html.tabs-float .toolbar { grid-template-columns: 1fr; } html.tabs-float .toolbar > .tools { grid-column: 1; grid-row: 1; align-self: end; } }
 @media (max-width: 380px) { html.tabs-float .top-right { gap: 6px; } html.tabs-float .topbar { gap: 8px; } html.tabs-float .brand { gap: 8px; } html.tabs-float .brand h1 { font-size: 14px !important; } }
 @media print { html.tabs-float .tabbar { display: none !important; } }
+
+/* Bible reading checkmarks: a round tick in front of each reading; the whole line can be tapped */
+.rlist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 8px; }
+.rtick { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-height: 30px; margin: 0; padding: 4px 5px; border: 0; border-radius: 9px;
+  background: transparent; color: inherit; font: inherit; line-height: 22px; text-align: left; overflow-wrap: break-word; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rtick::before { content: ""; flex: none; box-sizing: border-box; width: 20px; height: 20px; margin-top: 1px; border: 1.5px solid var(--muted); border-radius: 50%; background: transparent center / 12px 12px no-repeat; transition: background-color .15s, border-color .15s; }
+.rtick[aria-checked="true"]::before { border-color: var(--accent); background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 6.4 4.9 9 9.8 3.4'/%3E%3C/svg%3E"); }
+html[data-theme="dark"] .rtick[aria-checked="true"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23071525' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 6.4 4.9 9 9.8 3.4'/%3E%3C/svg%3E"); }
+.rtick:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (hover: hover) { .rtick:hover { background: rgba(11,61,107,.06); } html[data-theme="dark"] .rtick:hover { background: rgba(255,255,255,.07); } }
+.read-row .pdate { padding-top: 5px; }
+.dayread { display: flex; align-items: flex-start; gap: 4px; }
+.dayread > span { line-height: 30px; }
+.dayread .rlist { flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* fingers need more room than a mouse */
+@media (pointer: coarse) { .rtick { min-height: 40px; padding: 9px 5px; } .read-row .pdate { padding-top: 10px; } .dayread > span { line-height: 40px; } }
+/* phones: the date on its own line, the day's readings two by two under it */
+@media (max-width: 480px) {
+  .prow.read-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 6px; padding-right: 6px; }
+  .read-row .pdate { padding: 2px 5px 0; }
+  .read-row .rlist { gap: 0 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 340px) { .read-row .rlist, .dayread .rlist { grid-template-columns: minmax(0, 1fr); } }
+/* narrow two-column pages (tablets held upright): the date above, so long names don't break */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .prow.read-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .read-row .pdate { padding: 2px 5px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rtick::before { transition: none; } }

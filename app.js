@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798572807";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798572862";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -293,6 +293,39 @@ let store;
 let readingPlan = null;
 fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {});
 const readingFor = ds => readingPlan?.days?.[ds] || null;
+// Checkmarks: which readings this person has marked as read. Kept only on this device (localStorage "yacal.readDone"),
+// as { "2027-01-05": ["genesis 5", ...] }. A mark belongs to a date and its passage, so when the plan file is corrected
+// or replaced, a different passage starts out unmarked.
+const readKey = t => t.toLowerCase().replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ").trim();
+function loadMarks() {
+  try { const j = JSON.parse(localStorageGet("readDone") || "{}"); return j && typeof j === "object" && !Array.isArray(j) ? j : {}; } catch { return {}; }
+}
+let readMarks = loadMarks();
+const isRead = (ds, text) => Array.isArray(readMarks[ds]) && readMarks[ds].includes(readKey(text));
+// one round tick per reading of the day; the whole line is the button
+function readTicks(ds, cls = "") {
+  return el("div", { class: "rlist " + cls, role: "group", "aria-label": "Bible reading, " + fmtDateShort(ds) },
+    readingFor(ds).split("\n").filter(t => t.trim()).map(t => el("button", { class: "rtick", type: "button", role: "checkbox", "aria-checked": String(isRead(ds, t)), "data-read": ds, text: t.trim() })));
+}
+// the same reading can be on the page more than once, so update every copy in place (keeps the scroll position and the focus)
+function showMarks() {
+  document.querySelectorAll(".rtick").forEach(b => { const v = String(isRead(b.dataset.read, b.textContent)); if (b.getAttribute("aria-checked") !== v) b.setAttribute("aria-checked", v); });
+}
+function toggleRead(ds, text) {
+  const was = isRead(ds, text), k = readKey(text);
+  const all = loadMarks(), day = (Array.isArray(all[ds]) ? all[ds] : []).filter(x => x !== k); // read again first: another tab may have added marks
+  if (!was) day.push(k);
+  if (day.length) all[ds] = day; else delete all[ds];
+  try { localStorage.setItem("yacal.readDone", JSON.stringify(all)); } catch { toast("Couldn't save the checkmark on this device", true); return; }
+  readMarks = all;
+  showMarks();
+  // ask the browser not to clear it when space runs low (Firefox would show a question, so not there)
+  if (!was && !/firefox/i.test(navigator.userAgent)) try { navigator.storage?.persist?.().catch(() => {}); } catch {}
+}
+document.addEventListener("click", e => { const b = e.target.closest?.(".rtick"); if (b) toggleRead(b.dataset.read, b.textContent); });
+const rereadMarks = () => { readMarks = loadMarks(); showMarks(); };
+addEventListener("storage", e => { if (e.key === "yacal.readDone" || e.key === null) rereadMarks(); });
+addEventListener("pageshow", e => { if (e.persisted) rereadMarks(); });
 const isDish = ev => /^\s*dish\b/i.test(ev.title || "");
 const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "")).trim();
 // Sunday cleaning: sunday-cleaning.json (from the 2027 YA Master's Schedule tab, "Sun Cleaning" column), keyed by Sunday.
@@ -382,8 +415,8 @@ function homeView(forPrint = false) {
   // reading: yesterday, today and the next 2 days (or today and the next 3 when there's no yesterday)
   const readDays = () => { if (forPrint) return days.filter(readingFor); const y = ymd(addDays(t0, -1)); const base = readingFor(y) ? [-1, 0, 1, 2] : [0, 1, 2, 3]; return base.map(i => ymd(addDays(t0, i))).filter(readingFor); };
   const read = card("Bible reading", go("plans"),
-    readingPlan ? el("div", { class: "prows" }, readDays().map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
-      el("span", { class: "pdate", text: forPrint ? fmtDateShort(d) : d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), el("span", { class: "pval", text: readingFor(d) }))))
+    readingPlan ? el("div", { class: "prows" }, readDays().map(d => el("div", { class: "prow" + (forPrint ? "" : " read-row") + (d === today ? " now" : "") + (d < today ? " past" : "") },
+      el("span", { class: "pdate", text: forPrint ? fmtDateShort(d) : d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), forPrint ? el("span", { class: "pval", text: readingFor(d) }) : readTicks(d, "pval"))))
       : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
   // this Saturday's translator
   const nextSat = ymd(addDays(t0, 6 - t0.getDay()));
@@ -404,8 +437,19 @@ function plansView() {
   if (!readingPlan) rcard.append(el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
   else {
     const days = Object.keys(readingPlan.days).sort();
-    rcard.append(scrollBox("read", days.map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
-      el("span", { class: "pdate", text: fmtDateShort(d) + (d === today ? " · Today" : "") }), el("span", { class: "pval", text: readingPlan.days[d] })))));
+    const box = scrollBox("read", days.map(d => el("div", { class: "prow read-row" + (d === today ? " now" : "") + (d < today ? " past" : "") },
+      el("span", { class: "pdate", text: fmtDateShort(d) + (d === today ? " · Today" : "") }), readTicks(d, "pval"))));
+    // keyboard: the year is one Tab stop (today's first reading); Up and Down move through the readings
+    const ticks = [...box.querySelectorAll(".rtick")];
+    let stop = box.querySelector(".now .rtick") || ticks[0];
+    ticks.forEach(b => { b.tabIndex = b === stop ? 0 : -1; });
+    box.addEventListener("focusin", e => { if (ticks.includes(e.target)) { stop.tabIndex = -1; stop = e.target; stop.tabIndex = 0; } });
+    box.addEventListener("keydown", e => {
+      const i = ticks.indexOf(e.target), to = i < 0 ? null : e.key === "ArrowDown" ? ticks[i + 1] : e.key === "ArrowUp" ? ticks[i - 1] : null;
+      if (!to) return;
+      e.preventDefault(); to.focus();
+    });
+    rcard.append(box);
   }
   rcard.classList.add("read-card");
   // Saturday translation: the usual order, then every Saturday, opening at the next one
@@ -769,7 +813,7 @@ function agendaBox(ds) {
   const evs = eventsOn(ds);
   return el("section", { class: "agenda", "aria-live": "polite" },
     el("h3", { text: fmtDateLong(ds) + (ds === todayStr() ? " · Today" : "") }),
-    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds).replace(/\n/g, " · ") }) : null,
+    readingFor(ds) ? el("div", { class: "dayread" }, el("span", { "aria-hidden": "true", text: "📖" }), readTicks(ds)) : null,
     evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
     isEditor() ? el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" }) : null);
 }
@@ -806,7 +850,7 @@ function openDay(ds) {
   const evs = eventsOn(ds);
   openDialog(
     el("h2", { text: fmtDateLong(ds) }),
-    readingFor(ds) ? el("p", { class: "dayread", text: "📖 " + readingFor(ds).replace(/\n/g, " · ") }) : null,
+    readingFor(ds) ? el("div", { class: "dayread" }, el("span", { "aria-hidden": "true", text: "📖" }), readTicks(ds)) : null,
     evs.length ? dayRows(evs) : el("p", { class: "empty", text: "Nothing scheduled." }),
     isEditor() ? el("div", { class: "actions" }, el("button", { class: "btn primary", onclick: () => openForm({ date: ds }), text: "＋ Add on this day" })) : null
   );
@@ -2047,7 +2091,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798572807"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798572862"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
