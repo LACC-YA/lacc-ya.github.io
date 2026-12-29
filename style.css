@@ -902,7 +902,7 @@ html.try-home .views .seg { align-items: center; }
 .prow:has(.pval) { align-items: start; }
 .prow .pdate { padding-top: 1px; }
 /* phones: keep the order verse → coming up → reading → Saturday translation → Sunday duties */
-@media (max-width: 760px) { .home { display: flex; flex-direction: column; align-items: stretch; } .hcol { display: contents; } .home .sat-card, .home .dish-card { order: 9; } }
+@media (max-width: 760px) { .home { display: flex; flex-direction: column; align-items: stretch; } .hcol { display: contents; } .home .sat-card { order: 9; } .home .dish-card { order: 10; } }
 
 /* ---------- Toolbar layout: tabs on the left, calendar controls in the middle, tools on the right.
    The tabs stay in the same place on every tab. ---------- */
