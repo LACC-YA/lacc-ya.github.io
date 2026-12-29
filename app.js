@@ -324,7 +324,7 @@ function toggleRead(ds, text) {
   if (!was && !/firefox/i.test(navigator.userAgent)) try { navigator.storage?.persist?.().catch(() => {}); } catch {}
 }
 document.addEventListener("click", e => { const b = e.target.closest?.(".rtick"); if (b) toggleRead(b.dataset.read, b.textContent); });
-const rereadMarks = () => { readMarks = loadMarks(); showMarks(); if (state.view === "reading") $("#main").replaceChildren(readingView()); };
+const rereadMarks = () => { readMarks = loadMarks(); showMarks(); if (state.view === "reading") drawReading(); };
 addEventListener("storage", e => { if (e.key === "yacal.readDone" || e.key === null) rereadMarks(); });
 addEventListener("pageshow", e => { if (e.persisted) rereadMarks(); });
 const isDish = ev => /^\s*dish\b/i.test(ev.title || "");
@@ -381,12 +381,12 @@ function scrollBox(key, ...rows) {
 }
 // keyboard: a long list of readings is one Tab stop (today's first reading); Up and Down move through the readings
 function oneTabStop(box) {
-  const ticks = [...box.querySelectorAll(".rtick")];
-  let stop = box.querySelector(".now .rtick") || ticks[0];
-  ticks.forEach(b => { b.tabIndex = b === stop ? 0 : -1; });
-  box.addEventListener("focusin", e => { if (ticks.includes(e.target)) { stop.tabIndex = -1; stop = e.target; stop.tabIndex = 0; } });
+  const ticks = () => [...box.querySelectorAll(".rtick")];
+  box.stops = () => { const all = ticks(), stop = all.find(b => b.tabIndex === 0 && b.hasAttribute("tabindex")) || box.querySelector(".now .rtick") || all[0]; all.forEach(b => { b.tabIndex = b === stop ? 0 : -1; }); }; // again after adding days
+  box.stops();
+  box.addEventListener("focusin", e => { if (!e.target.matches(".rtick")) return; box.querySelectorAll('.rtick[tabindex="0"]').forEach(b => { b.tabIndex = -1; }); e.target.tabIndex = 0; });
   box.addEventListener("keydown", e => {
-    const i = ticks.indexOf(e.target), to = i < 0 ? null : e.key === "ArrowDown" ? ticks[i + 1] : e.key === "ArrowUp" ? ticks[i - 1] : null;
+    const all = ticks(), i = all.indexOf(e.target), to = i < 0 ? null : e.key === "ArrowDown" ? all[i + 1] : e.key === "ArrowUp" ? all[i - 1] : null;
     if (!to?.offsetParent) return; // the end of the list, or days still folded away
     e.preventDefault(); to.focus();
   });
@@ -569,28 +569,49 @@ function readingView() {
     const wait = el("div", { class: "reading" }, card("rd-next", "Up next", null, el("p", { class: "empty", text: "The reading plan will show here once it's added." })));
     return Object.assign(wait, { refresh() {}, current: () => !readingPlan });
   }
-  const S0 = readingStats(), tomorrow = ymd(addDays(parse(today), 1));
-  const name = ds => ds === today ? "Today" : ds === tomorrow ? "Tomorrow" : fmtDateShort(ds);
+  const S0 = readingStats(), dayAt = n => ymd(addDays(parse(today), n)), tomorrow = dayAt(1);
+  const name = ds => ds === today ? "Today" : ds === tomorrow ? "Tomorrow" : ds === dayAt(-1) ? "Yesterday" : fmtDateShort(ds);
   const readRow = (ds, label, cls = "") => el("div", { class: "prow read-row" + cls }, el("span", { class: "pdate", text: label }), readTicks(ds, "pval"));
-  // Up next: today's readings, then the next three days
-  const ahead = Object.keys(plan.days).filter(ds => ds >= today && readingFor(ds)).sort();
+  // Up next: a list that scrolls inside its card, from five days back to a week ahead. It opens on today
+  const planned = Object.keys(plan.days).filter(ds => readingFor(ds)).sort(), ahead = planned.filter(ds => ds >= today);
   const say = el("p", { class: "rd-say", role: "status" });
   const next = card("rd-next", "Up next", el("button", { class: "linkbtn", onclick: () => switchView("plans"), text: "Whole plan" }), say);
-  if (ahead.length) {
-    const first = el("div", { class: "rd-today" }, el("div", { class: "rd-day" }, el("b", { text: name(ahead[0]) }), ahead[0] <= tomorrow ? " · " + fmtDateShort(ahead[0]) : null), readTicks(ahead[0]));
-    next.append(first, el("div", { class: "prows rd-after" }, ahead.slice(1, 4).map(ds => readRow(ds, name(ds)))));
+  const near = planned.filter(ds => ds === ahead[0] || (ds >= dayAt(-5) && ds <= dayAt(7)));
+  const list = near.length ? el("div", { class: "rd-list pscroll", role: "group", "aria-label": "Readings from five days back to a week ahead" }, near.map(ds => Object.assign(ds === ahead[0]
+    ? el("div", { class: "rd-today now" }, el("div", { class: "rd-day" }, el("b", { text: name(ds) }), ds <= tomorrow ? " · " + fmtDateShort(ds) : null), readTicks(ds))
+    : readRow(ds, name(ds)), { ds }))) : null;
+  let moved = 0; // when someone last scrolled away from today
+  if (list) {
+    const edges = () => { list.classList.toggle("at-top", list.scrollTop < 4); list.classList.toggle("at-end", list.scrollTop > list.scrollHeight - list.clientHeight - 4); };
+    const home = () => { // where today is on top, with a little of yesterday showing, so it's clear there's more above
+      const box = list.querySelector(".now"), end = list.scrollHeight - list.clientHeight;
+      return Math.max(0, Math.min(end, box ? box.offsetTop - (!box.previousElementSibling ? 0 : list.clientHeight > 340 ? 44 : 26) : end));
+    };
+    list.addEventListener("scroll", () => { moved = Math.abs(list.scrollTop - home()) > 4 ? Date.now() : 0; edges(); }, { passive: true });
+    // runs as soon as the list has a size (before it's first painted), and again when that size changes
+    new ResizeObserver(() => { if (!list.clientHeight) return; if (!moved) list.scrollTop = home(); edges(); }).observe(list);
+    next.append(oneTabStop(list));
   }
   // Catch up: plan days before today with readings still open, oldest first. A day stays in the list until the tab is opened again,
-  // so a checkmark by mistake can be taken back
-  const left = el("span", { class: "rd-left" });
-  const missed = S0.missedDays.map((d, i) => { const row = readRow(d.ds, fmtDateShort(d.ds)); row.hidden = i > 2; return row; });
-  const more = missed.length < 4 ? null : el("button", { class: "linkbtn rd-more", onclick: () => {
-    const next = missed.filter(r => r.hidden).slice(0, 9);
+  // so a checkmark by mistake can be taken back. A day unchecked in Up next joins the list
+  const left = el("span", { class: "rd-left" }), rows = oneTabStop(el("div", { class: "prows" }));
+  const folded = () => [...rows.children].filter(r => r.hidden);
+  const more = el("button", { class: "linkbtn rd-more", onclick: () => {
+    const next = folded().slice(0, 9);
     next.forEach(r => { r.hidden = false; }); moreText(); next[0].querySelector(".rtick").focus({ preventScroll: true });
   } });
-  const moreText = () => { const n = missed.filter(r => r.hidden).length; if (more) { more.hidden = !n; more.textContent = `Show ${Math.min(n, 9)} more ${n === 1 ? "day" : "days"}` + (n > 9 ? ` of ${n}` : ""); } };
-  moreText();
-  const catchUp = !missed.length ? null : card("rd-catch", "Catch up", left, oneTabStop(el("div", { class: "prows" }, missed)), more);
+  const moreText = () => { const n = folded().length; more.hidden = !n; more.textContent = `Show ${Math.min(n, 9)} more ${n === 1 ? "day" : "days"}` + (n > 9 ? ` of ${n}` : ""); };
+  const catchUp = card("rd-catch", "Catch up", left, rows, more);
+  const addMissed = days => {
+    const have = new Set([...rows.children].map(r => r.ds)), add = days.filter(d => !have.has(d.ds));
+    if (!add.length) return;
+    for (const { ds } of add) {
+      const row = Object.assign(readRow(ds, fmtDateShort(ds)), { ds }), after = [...rows.children].find(r => r.ds > ds) || null;
+      row.hidden = after ? after.hidden : rows.children.length > 2 && (!have.size || rows.lastChild.hidden);
+      rows.insertBefore(row, after);
+    }
+    moreText(); rows.stops();
+  };
   // Progress
   const pct = el("b", {}), of = el("span", {}), fill = el("i", { class: "rd-fill" }), mark = el("i", { class: "rd-mark" }), pace = el("p", { class: "rd-pace" });
   const meter = el("div", { class: "rd-meter", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": S0.total, "aria-label": "Readings done in the " + S0.year + " plan" }, fill, mark);
@@ -604,7 +625,7 @@ function readingView() {
   // Books
   const shelf = el("div", { class: "rd-shelf" });
   const books = card("rd-books", "Books", null, shelf);
-  const root = el("div", { class: "reading" }, next, prog, catchUp, year, books); // the order on phones; wider screens place the cards in style.css
+  const root = el("div", { class: "reading" }, next, prog, catchUp, books, year); // the order on phones; wider screens place the cards in style.css
 
   root.refresh = () => {
     const S = readingStats(), set = (n, t) => { if (n.textContent !== t) n.textContent = t; };
@@ -616,6 +637,7 @@ function readingView() {
       const n = open(today).length, nx = n ? null : ahead.find(ds => ds > today && open(ds).length);
       set(say, n ? (n === readingFor(today).split("\n").filter(t => t.trim()).length ? count(n, "reading") + " today" : n + " left today") : "Today is done." + (nx ? ` Next is ${open(nx)[0].trim()}, ${name(nx) === "Tomorrow" ? "tomorrow" : fmtDateShort(nx)}.` : ""));
     }
+    addMissed(S.missedDays); catchUp.hidden = !rows.children.length;
     set(left, S.missed ? `${count(S.missedDays.length, "day")} · ${count(S.missed, "reading")}` : "All caught up");
     // progress: never 100% before the last reading, never 0% after the first
     const p = S.done / S.total * 100;
@@ -652,8 +674,17 @@ function readingView() {
       now.length ? el("p", { class: "rd-now" }, el("span", { class: "plab", text: "Under way: " }), now.slice(0, 8).map(b => `${b.name} ${b.done}/${b.total}`).join(", ") + (now.length > 8 ? ` and ${now.length - 8} more` : "")) : "");
   };
   root.current = () => readingPlan === plan && todayStr() === today;
+  // someone looking at another day in Up next stays on it when the tab is drawn again. On a new day the list goes to the new today,
+  // unless they were scrolling it just now
+  root.place = () => { const rows = !list || !moved || (todayStr() !== today && Date.now() - moved > 120000) ? [] : [...list.children], top = rows.find(r => r.offsetTop + r.offsetHeight > list.scrollTop + 26);
+    return top && { ds: top.ds, off: list.scrollTop - top.offsetTop }; };
+  root.restore = at => { const row = at && list && [...list.children].find(r => r.ds === at.ds); if (row) { moved = Date.now(); list.scrollTop = row.offsetTop + at.off; } };
   root.refresh();
   return root;
+}
+function drawReading() {
+  const main = $("#main"), at = main.querySelector(":scope > .reading")?.place?.(), view = readingView();
+  main.replaceChildren(view); view.restore?.(at);
 }
 // Every tab is drawn for one day. When the date changes, draw the open tab again by itself: at midnight if the page stays
 // open, or as soon as a phone left on it overnight comes back. The scroll position and an open dialog stay as they are.
@@ -725,7 +756,7 @@ function render() {
     scroller.first = scroller.last = null;
     // already on screen for today: only bring the numbers up to date, so nothing moves while someone is checking off readings
     const shown = main.querySelector(":scope > .reading");
-    if (shown?.current()) shown.refresh(); else main.replaceChildren(readingView());
+    if (shown?.current()) shown.refresh(); else drawReading();
   } else {
     scroller.first = scroller.last = null;
     main.replaceChildren(plansView());

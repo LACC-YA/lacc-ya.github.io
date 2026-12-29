@@ -1177,18 +1177,16 @@ html[data-theme="dark"] .rtick[aria-checked="true"]::before { background-image: 
 .reading { --fill: var(--accent); --on-fill: #fff; --track: rgba(11,61,107,.10); --edge: rgba(83,91,112,.75);
   display: grid; gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; }
 html[data-theme="dark"] .reading { --on-fill: #071525; --track: rgba(255,255,255,.11); --edge: rgba(154,165,187,.8); }
-@media (max-width: 760px) { /* phones, one under the other: next → so far → catch up → day by day → books */
+@media (max-width: 760px) { /* phones, one under the other: next → so far → catch up → books → day by day */
   .reading { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 2px 24px; }
-  .rd-after .prow + .prow { display: none; } /* tomorrow is enough here, so the progress shows on the first screen */
+  .reading .rd-list { max-height: 316px; } /* today, tomorrow and the start of the day after; short enough that the progress shows on the first screen */
 }
 /* Wider screens: Up next, 2027 so far and Books are always the same size. The tallest one sets the height, and the other two
    spread their content to fill it. Catch up and Day by day take the full width, in the same columns as the cards above. */
 @media (min-width: 761px) {
   .rd-next, .rd-prog, .rd-books, .rd-shelf { display: flex; flex-direction: column; }
-  .rd-after { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  /* the plan's last days: today's box takes the room of the days that no longer follow */
-  .rd-next:not(:has(.rd-after > :nth-child(3))) .rd-today { flex: 1; display: flex; flex-direction: column; } .rd-next:not(:has(.rd-after > :nth-child(3))) .rd-today .rlist { flex: 1; align-content: space-evenly; }
-  .rd-next:not(:has(.rd-after > :nth-child(3))) .rd-after { flex: none; } .rd-next > .rd-say:last-child { margin: auto; padding-bottom: 24px; text-align: center; }
+  .rd-list { flex: 1 1 0; min-height: 300px; max-height: none; } /* takes the height the cards beside it need, and scrolls the rest */
+  .rd-next > .rd-say:last-child { margin: auto; padding-bottom: 24px; text-align: center; }
   .rd-tiles { flex: 1; grid-auto-rows: 1fr; } .rd-tiles div { display: flex; flex-direction: column; justify-content: center; }
   .rd-shelf { flex: 1; } .rd-row { flex: 4 0 auto; grid-auto-rows: 1fr; } .rd-row ~ .rd-row { flex-grow: 3; } .rd-book { display: grid; align-content: center; }
   .rd-shelf > :last-child { margin-bottom: 0; }
@@ -1210,7 +1208,11 @@ html[data-theme="dark"] .reading { --on-fill: #071525; --track: rgba(255,255,255
 }
 .reading p { margin: 0; }
 .rd-say { font-size: 17px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
-.rd-today { margin: 12px 0 8px; padding: 12px; border-radius: 14px; background: rgba(11,120,194,.10); box-shadow: inset 0 0 0 1px rgba(11,120,194,.25); }
+/* Up next scrolls through the days inside its card. At the ends of the list the page itself scrolls on */
+.rd-list { margin-top: 8px; overscroll-behavior: auto; scroll-padding-block: 28px 32px; --up: 26px; --down: 32px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--up), #000 calc(100% - var(--down)), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--up), #000 calc(100% - var(--down)), transparent 100%); }
+.rd-list.at-top { --up: 0px; } .rd-list.at-end { --down: 0px; }
+.rd-today { margin: 4px 0 8px; padding: 12px; border-radius: 14px; background: rgba(11,120,194,.10); box-shadow: inset 0 0 0 1px rgba(11,120,194,.25); }
 html[data-theme="dark"] .rd-today { background: rgba(58,166,230,.14); box-shadow: inset 0 0 0 1px rgba(140,205,250,.25); }
 .rd-day { padding: 0 5px 4px; font-size: 14px; color: var(--muted); } .rd-day b { color: var(--ink); }
 .rd-today .rlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
