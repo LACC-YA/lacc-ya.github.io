@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798574187";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798574429";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -2002,7 +2002,7 @@ function switchView(view, fromPx = 0) {
   const m = $("#main");
   if (switching || !m.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
   switching = true;
-  const order = { home: -1, month: 0, reading: 1, plans: 2 }, dx = order[view] > order[state.view] ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
+  const order = { home: 0, reading: 1, month: 2, plans: 3 }, dx = order[view] > order[state.view] ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
   m.animate([{ transform: `translateX(${fromPx}px)`, opacity: fromPx ? Math.max(.35, 1 - Math.abs(fromPx) / innerWidth) : 1 }, { transform: `translateX(${-dx * 12}%)`, opacity: 0 }], { duration: fromPx ? 120 : 150, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
     .finished.then(() => {
       swap();
@@ -2015,7 +2015,7 @@ function switchView(view, fromPx = 0) {
 // ---------- "smooth": both pages move together, and the next one follows your finger ----------
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tabsShown = () => [...document.querySelectorAll(".views [data-view]")].filter(b => getComputedStyle(b).display !== "none").map(b => b.dataset.view);
-const viewOrder = v => ["home", "month", "reading", "plans"].indexOf(v);
+const viewOrder = v => ["home", "reading", "month", "plans"].indexOf(v);
 const moveX = x => `translate3d(${x}px, 0, 0)`; // pages only ever move sideways
 let settle = null; // finishes the slide that's still running, so a new tap or swipe never has to wait
 const markTab = view => document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === view));
@@ -2215,7 +2215,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798574187"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798574429"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);

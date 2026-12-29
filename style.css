@@ -768,7 +768,6 @@ html { overflow-x: clip; }
 .views::before { content: ""; position: absolute; z-index: -1; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 999px;
   background: var(--brand); transition: transform 300ms var(--ease-out); }
 html[data-theme="dark"] .views::before { background: rgba(58,166,230,.45); }
-.views:has([data-view="reading"].on)::before { transform: translateX(100%); }
 .views .seg { flex: 1 1 0; min-width: 64px; justify-content: center; transition: color 200ms; }
 .views .seg.on, html[data-theme="dark"] .views .seg.on { background: transparent !important; }
 @media (prefers-reduced-motion: reduce) { .views::before { transition: none; } }
@@ -829,7 +828,7 @@ html[data-theme="dark"] .mscroll .bg.today:not(.out)::before { background: radia
 
 /* ---------- Plans tab ---------- */
 .views::before { width: calc(33.333% - 1.4px); }
-.views:has([data-view="reading"].on)::before { transform: translateX(100%); }
+.views:has([data-view="month"].on)::before { transform: translateX(100%); }
 .views:has([data-view="plans"].on)::before { transform: translateX(200%); }
 html.view-plans #period, html.view-plans .nav-btns > .btn, html.view-plans .nav-btns > .icon-btn, html.view-plans .keydd, html.view-plans #filterBtn, html.view-plans .legend { display: none !important; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; align-items: start; }
@@ -854,9 +853,10 @@ html[data-theme="dark"] .prow.now .pdate { color: #8fc9f0; }
 /* ---------- Home tab (preview: ?try=home) ---------- */
 .seg-home { display: none !important; }
 html.try-home .seg-home { display: inline-flex !important; }
-html.try-home .views::before { width: calc(25% - 1px); transform: translateX(100%); }
+html.try-home .views::before { width: calc(25% - 1px); }
 html.try-home .views:has([data-view="home"].on)::before { transform: translateX(0); }
-html.try-home .views:has([data-view="reading"].on)::before { transform: translateX(200%); }
+html.try-home .views:has([data-view="reading"].on)::before { transform: translateX(100%); }
+html.try-home .views:has([data-view="month"].on)::before { transform: translateX(200%); }
 html.try-home .views:has([data-view="plans"].on)::before { transform: translateX(300%); }
 @media (max-width: 640px) { html.try-home .views .seg { min-width: 0; padding-inline: 10px; } }
 /* Home: Bible reading across the top, then the coming week beside the memory verse, then Sunday duties beside Saturday translation.
