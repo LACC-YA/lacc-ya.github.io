@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798573603";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798573999";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -102,7 +102,7 @@ const $ = s => document.querySelector(s);
 
 // ---------- state ----------
 const state = {
-  view: TRY.has("home") && !new URLSearchParams(location.search).has("view") ? "home" : ["list", "plans"].includes(localStorageGet("view")) ? localStorageGet("view") : "month",
+  view: TRY.has("home") && !new URLSearchParams(location.search).has("view") ? "home" : ["reading", "plans"].includes(localStorageGet("view")) ? localStorageGet("view") : "month",
   cursor: new Date(),
   group: NEW_NAME[(localStorageGet("group") || "").toLowerCase()] || localStorageGet("group") || "all",
   dutiesOnly: false,
@@ -291,7 +291,7 @@ let store;
 // ---------- Plans tab: Bible reading plan + Saturday translation + Sunday duties (dishes and cleaning) ----------
 // reading-plan.json: { "title": "...", "days": { "2027-01-01": "Genesis 1–3", ... } }  (added once the list is ready)
 let readingPlan = null;
-fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {});
+fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || state.view === "reading" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {});
 const readingFor = ds => readingPlan?.days?.[ds] || null;
 // Checkmarks: which readings this person has marked as read. Kept only on this device (localStorage "yacal.readDone"),
 // as { "2027-01-05": ["genesis 5", ...] }. A mark belongs to a date and its passage, so when the plan file is corrected
@@ -310,6 +310,7 @@ function readTicks(ds, cls = "") {
 // the same reading can be on the page more than once, so update every copy in place (keeps the scroll position and the focus)
 function showMarks() {
   document.querySelectorAll(".rtick").forEach(b => { const v = String(isRead(b.dataset.read, b.textContent)); if (b.getAttribute("aria-checked") !== v) b.setAttribute("aria-checked", v); });
+  document.querySelectorAll(".reading").forEach(n => n.refresh?.()); // the Reading tab's stats
 }
 function toggleRead(ds, text) {
   const was = isRead(ds, text), k = readKey(text);
@@ -323,7 +324,7 @@ function toggleRead(ds, text) {
   if (!was && !/firefox/i.test(navigator.userAgent)) try { navigator.storage?.persist?.().catch(() => {}); } catch {}
 }
 document.addEventListener("click", e => { const b = e.target.closest?.(".rtick"); if (b) toggleRead(b.dataset.read, b.textContent); });
-const rereadMarks = () => { readMarks = loadMarks(); showMarks(); };
+const rereadMarks = () => { readMarks = loadMarks(); showMarks(); if (state.view === "reading") $("#main").replaceChildren(readingView()); };
 addEventListener("storage", e => { if (e.key === "yacal.readDone" || e.key === null) rereadMarks(); });
 addEventListener("pageshow", e => { if (e.persisted) rereadMarks(); });
 const isDish = ev => /^\s*dish\b/i.test(ev.title || "");
@@ -378,6 +379,19 @@ function scrollBox(key, ...rows) {
   });
   return box;
 }
+// keyboard: a long list of readings is one Tab stop (today's first reading); Up and Down move through the readings
+function oneTabStop(box) {
+  const ticks = [...box.querySelectorAll(".rtick")];
+  let stop = box.querySelector(".now .rtick") || ticks[0];
+  ticks.forEach(b => { b.tabIndex = b === stop ? 0 : -1; });
+  box.addEventListener("focusin", e => { if (ticks.includes(e.target)) { stop.tabIndex = -1; stop = e.target; stop.tabIndex = 0; } });
+  box.addEventListener("keydown", e => {
+    const i = ticks.indexOf(e.target), to = i < 0 ? null : e.key === "ArrowDown" ? ticks[i + 1] : e.key === "ArrowUp" ? ticks[i - 1] : null;
+    if (!to?.offsetParent) return; // the end of the list, or days still folded away
+    e.preventDefault(); to.focus();
+  });
+  return box;
+}
 // ---------- Home tab: the coming week at a glance ----------
 // memory-verses.json: { "verses": { "2026-12-20": { "ref": "John 3:16", "text": "..." }, ... } }  keyed by the week's Sunday
 let memoryVerses = null;
@@ -385,7 +399,7 @@ fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).th
 function homeView(forPrint = false) {
   const t0 = new Date(), today = todayStr(), days = [...Array(7)].map((_, i) => ymd(addDays(t0, i)));
   const sunday = ymd(addDays(t0, -t0.getDay())), nextSun = ymd(addDays(t0, (7 - t0.getDay()) % 7));
-  const go = v => el("button", { class: "linkbtn", onclick: () => switchView(v), text: v === "month" ? "Calendar" : "Plans" });
+  const go = v => el("button", { class: "linkbtn", onclick: () => switchView(v), text: { month: "Calendar", reading: "Reading" }[v] || "Plans" });
   const card = (title, more, ...body) => el("section", { class: "pcard" }, el("div", { class: "pchead" }, el("h2", { text: title }), more), ...body);
   // memory verse
   // last week, this week and next week, as three mini cards
@@ -414,7 +428,7 @@ function homeView(forPrint = false) {
   if (REVIEW && !forPrint) sched.append(el("div", { class: "subcta" }, el("button", { class: "btn", onclick: () => openSubscribe(), text: "📅 Add to my calendar" }))); // review fix 3
   // reading: yesterday, today and the next 2 days (or today and the next 3 when there's no yesterday)
   const readDays = () => { if (forPrint) return days.filter(readingFor); const y = ymd(addDays(t0, -1)); const base = readingFor(y) ? [-1, 0, 1, 2] : [0, 1, 2, 3]; return base.map(i => ymd(addDays(t0, i))).filter(readingFor); };
-  const read = card("Bible reading", go("plans"),
+  const read = card("Bible reading", go("reading"),
     readingPlan ? el("div", { class: "prows" }, readDays().map(d => el("div", { class: "prow" + (forPrint ? "" : " read-row") + (d === today ? " now" : "") + (d < today ? " past" : "") },
       el("span", { class: "pdate", text: forPrint ? fmtDateShort(d) : d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), forPrint ? el("span", { class: "pval", text: readingFor(d) }) : readTicks(d, "pval"))))
       : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
@@ -441,17 +455,7 @@ function plansView() {
     const days = Object.keys(readingPlan.days).sort();
     const box = scrollBox("read", days.map(d => el("div", { class: "prow read-row" + (d === today ? " now" : "") + (d < today ? " past" : "") },
       el("span", { class: "pdate", text: fmtDateShort(d) + (d === today ? " · Today" : "") }), readTicks(d, "pval"))));
-    // keyboard: the year is one Tab stop (today's first reading); Up and Down move through the readings
-    const ticks = [...box.querySelectorAll(".rtick")];
-    let stop = box.querySelector(".now .rtick") || ticks[0];
-    ticks.forEach(b => { b.tabIndex = b === stop ? 0 : -1; });
-    box.addEventListener("focusin", e => { if (ticks.includes(e.target)) { stop.tabIndex = -1; stop = e.target; stop.tabIndex = 0; } });
-    box.addEventListener("keydown", e => {
-      const i = ticks.indexOf(e.target), to = i < 0 ? null : e.key === "ArrowDown" ? ticks[i + 1] : e.key === "ArrowUp" ? ticks[i - 1] : null;
-      if (!to) return;
-      e.preventDefault(); to.focus();
-    });
-    rcard.append(box);
+    rcard.append(oneTabStop(box));
   }
   rcard.classList.add("read-card");
   // Saturday translation: the usual order, then every Saturday, opening at the next one
@@ -505,6 +509,155 @@ function plansView() {
   return wrap;
 }
 
+// ---------- Reading tab: what's next in the Bible reading plan, and stats from the checkmarks on this device ----------
+// A checkmark belongs to a plan day and doesn't say when it was made, so every number here is about plan days, never about
+// the day someone read. The stats cover one plan year (2027); the few December 2026 days before it only show under "Up next".
+const BIBLE = [["Genesis Gen", "Exodus Ex", "Leviticus Lev", "Numbers Num", "Deuteronomy Deut", "Joshua Josh", "Judges Judg", "Ruth Ruth", "1_Samuel 1_Sam", "2_Samuel 2_Sam",
+  "1_Kings 1_Kgs", "2_Kings 2_Kgs", "1_Chronicles 1_Chr", "2_Chronicles 2_Chr", "Ezra Ezra", "Nehemiah Neh", "Esther Esth", "Job Job", "Psalms Ps", "Proverbs Prov", "Ecclesiastes Eccl",
+  "Song_of_Songs Song", "Isaiah Isa", "Jeremiah Jer", "Lamentations Lam", "Ezekiel Ezek", "Daniel Dan", "Hosea Hos", "Joel Joel", "Amos Amos", "Obadiah Obad", "Jonah Jon", "Micah Mic",
+  "Nahum Nah", "Habakkuk Hab", "Zephaniah Zeph", "Haggai Hag", "Zechariah Zech", "Malachi Mal"],
+["Matthew Matt", "Mark Mark", "Luke Luke", "John John", "Acts Acts", "Romans Rom", "1_Corinthians 1_Cor", "2_Corinthians 2_Cor", "Galatians Gal", "Ephesians Eph", "Philippians Phil",
+  "Colossians Col", "1_Thessalonians 1_Th", "2_Thessalonians 2_Th", "1_Timothy 1_Tim", "2_Timothy 2_Tim", "Titus Titus", "Philemon Phlm", "Hebrews Heb", "James Jas", "1_Peter 1_Pet",
+  "2_Peter 2_Pet", "1_John 1_Jn", "2_John 2_Jn", "3_John 3_Jn", "Jude Jude", "Revelation Rev"]]
+  .map(t => t.map(b => { const [name, abbr] = b.split(" ").map(x => x.replace(/_/g, " ")); return { name, abbr }; }));
+const commas = n => n.toLocaleString("en-US"), count = (n, one, many = one + "s") => `${commas(n)} ${n === 1 ? one : many}`;
+let planCache = null;
+// the plan year's days and readings, and which readings cover each chapter of each book (some psalms and long chapters are split up)
+function planYear() {
+  const now = todayStr().slice(0, 4);
+  if (planCache?.plan === readingPlan && planCache.now === now) return planCache;
+  const per = {};
+  for (const ds of Object.keys(readingPlan.days)) per[ds.slice(0, 4)] = (per[ds.slice(0, 4)] || 0) + 1;
+  const all = Object.keys(per).sort(), full = all.filter(y => per[y] >= 100), years = full.length ? full : all;
+  const year = years.find(y => y >= now) || years[years.length - 1];
+  const books = new Map(BIBLE.flat().map(b => [b.name.toLowerCase(), new Map()]));
+  const days = Object.keys(readingPlan.days).filter(ds => ds.startsWith(year)).sort().map(ds => ({ ds, items: readingFor(ds).split("\n").filter(t => t.trim()).map(t => {
+    const item = { ds, key: readKey(t) }, m = item.key.match(/^(.*?[a-z])\s+(\d.*)$/);
+    const chapters = m && books.get(m[1] === "psalm" ? "psalms" : m[1] === "song of solomon" ? "song of songs" : m[1]);
+    if (chapters) for (const part of m[2].split(/\s*,\s*/)) {
+      const [ch, verses] = part.split(":"), [a, b = a] = ch.split("-").map(Number);
+      for (let c = a; c <= b; c++) {
+        if (!chapters.has(c)) chapters.set(c, { whole: [], parts: new Map() });
+        const at = chapters.get(c);
+        if (!verses) at.whole.push(item); else at.parts.set(verses, [...(at.parts.get(verses) || []), item]);
+      }
+    }
+    return item;
+  }) })).filter(d => d.items.length);
+  return planCache = { plan: readingPlan, now, year, days, books, total: days.reduce((n, d) => n + d.items.length, 0) };
+}
+function readingStats() {
+  const P = planYear(), today = todayStr(), hit = i => Array.isArray(readMarks[i.ds]) && readMarks[i.ds].includes(i.key);
+  const days = P.days.map(d => ({ ds: d.ds, total: d.items.length, done: d.items.filter(hit).length }));
+  const sum = (list, f) => list.reduce((n, d) => n + f(d), 0), past = days.filter(d => d.ds < today), upTo = days.filter(d => d.ds <= today);
+  const full = d => d.done === d.total;
+  // full days in a row, counted back from today (or from yesterday while today isn't finished yet)
+  let i = upTo.length - 1, run = 0;
+  const throughToday = i >= 0 && upTo[i].ds === today && full(upTo[i]);
+  if (i >= 0 && upTo[i].ds === today && !throughToday) i--;
+  while (i >= 0 && full(upTo[i])) { run++; i--; }
+  const chapterDone = c => c.whole.some(hit) || (c.parts.size > 0 && [...c.parts.values()].every(p => p.some(hit)));
+  const books = BIBLE.map(t => t.map(b => { const ch = [...P.books.get(b.name.toLowerCase()).values()]; return { ...b, total: ch.length, done: ch.filter(chapterDone).length }; }).filter(b => b.total));
+  return { year: P.year, today, days, total: P.total, done: sum(days, d => d.done), due: sum(upTo, d => d.total),
+    missed: sum(past, d => d.total - d.done), missedDays: past.filter(d => !full(d)), ahead: sum(days.filter(d => d.ds > today), d => d.done),
+    fullDays: days.filter(full).length, run, throughToday, books };
+}
+function readingView() {
+  const today = todayStr(), plan = readingPlan;
+  const card = (cls, title, more, ...body) => el("section", { class: "pcard " + cls }, el("div", { class: "pchead" }, el("h2", { text: title }), more), ...body);
+  if (!plan) {
+    const wait = el("div", { class: "reading" }, card("rd-next", "Up next", null, el("p", { class: "empty", text: "The reading plan will show here once it's added." })));
+    return Object.assign(wait, { refresh() {}, current: () => !readingPlan });
+  }
+  const S0 = readingStats(), tomorrow = ymd(addDays(parse(today), 1));
+  const name = ds => ds === today ? "Today" : ds === tomorrow ? "Tomorrow" : fmtDateShort(ds);
+  const readRow = (ds, label, cls = "") => el("div", { class: "prow read-row" + cls }, el("span", { class: "pdate", text: label }), readTicks(ds, "pval"));
+  // Up next: today's readings, then the next three days
+  const ahead = Object.keys(plan.days).filter(ds => ds >= today && readingFor(ds)).sort();
+  const say = el("p", { class: "rd-say", role: "status" });
+  const next = card("rd-next", "Up next", el("button", { class: "linkbtn", onclick: () => switchView("plans"), text: "Whole plan" }), say);
+  if (ahead.length) {
+    const first = el("div", { class: "rd-today" }, el("div", { class: "rd-day" }, el("b", { text: name(ahead[0]) }), ahead[0] <= tomorrow ? " · " + fmtDateShort(ahead[0]) : null), readTicks(ahead[0]));
+    next.append(first, el("div", { class: "prows rd-after" }, ahead.slice(1, 4).map(ds => readRow(ds, name(ds)))));
+  }
+  // Catch up: plan days before today with readings still open, oldest first. A day stays in the list until the tab is opened again,
+  // so a checkmark by mistake can be taken back
+  const left = el("span", { class: "rd-left" });
+  const missed = S0.missedDays.map((d, i) => { const row = readRow(d.ds, fmtDateShort(d.ds)); row.hidden = i > 2; return row; });
+  const more = missed.length < 4 ? null : el("button", { class: "linkbtn rd-more", onclick: () => {
+    const next = missed.filter(r => r.hidden).slice(0, 10);
+    next.forEach(r => { r.hidden = false; }); moreText(); next[0].querySelector(".rtick").focus({ preventScroll: true });
+  } });
+  const moreText = () => { const n = missed.filter(r => r.hidden).length; if (more) { more.hidden = !n; more.textContent = `Show ${Math.min(n, 10)} more ${n === 1 ? "day" : "days"}` + (n > 10 ? ` of ${n}` : ""); } };
+  moreText();
+  const catchUp = !missed.length ? null : card("rd-catch", "Catch up", left, oneTabStop(el("div", { class: "prows" }, missed)), more);
+  // Progress
+  const pct = el("b", {}), of = el("span", {}), fill = el("i", { class: "rd-fill" }), mark = el("i", { class: "rd-mark" }), pace = el("p", { class: "rd-pace" });
+  const meter = el("div", { class: "rd-meter", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": S0.total, "aria-label": "Readings done in the " + S0.year + " plan" }, fill, mark);
+  const tiles = el("dl", { class: "rd-tiles" });
+  const prog = card("rd-prog", S0.year + " so far", null, el("div", { class: "rd-big" }, pct, of), meter, pace, tiles,
+    el("p", { class: "rd-note", text: `Counted from the checkmarks on this device, for the ${S0.year} plan.` }));
+  // Day by day: a small calendar for each month
+  const months = el("div", { class: "rd-months" });
+  const key = (cls, text) => el("span", {}, el("i", { class: "rd-cell " + cls }), text);
+  const year = card("rd-year", "Day by day", null, months, el("div", { class: "rd-key" }, key("all", "All read"), key("some", "Some read"), key("open", "Not read"), key("", "Still ahead")));
+  // Books
+  const shelf = el("div", { class: "rd-shelf" });
+  const books = card("rd-books", "Books", null, shelf);
+  const root = el("div", { class: "reading" }, el("div", { class: "rd-col" }, next, catchUp, books), el("div", { class: "rd-col" }, prog, year));
+
+  root.refresh = () => {
+    const S = readingStats(), set = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+    // the line on top of Up next
+    const open = ds => readingFor(ds).split("\n").filter(t => t.trim() && !isRead(ds, t));
+    if (!ahead.length) set(say, S.done === S.total ? `You've read the whole ${S.year} plan.` : `The ${S.year} plan has ended.`);
+    else if (ahead[0] !== today) set(say, "Nothing in the plan for today.");
+    else {
+      const n = open(today).length, nx = n ? null : ahead.find(ds => ds > today && open(ds).length);
+      set(say, n ? (n === readingFor(today).split("\n").filter(t => t.trim()).length ? count(n, "reading") + " today" : n + " left today") : "Today is done." + (nx ? ` Next is ${open(nx)[0].trim()}, ${name(nx) === "Tomorrow" ? "tomorrow" : fmtDateShort(nx)}.` : ""));
+    }
+    set(left, S.missed ? `${count(S.missedDays.length, "day")} · ${count(S.missed, "reading")}` : "All caught up");
+    // progress: never 100% before the last reading, never 0% after the first
+    const p = S.done / S.total * 100;
+    set(pct, S.done && p < 1 ? "<1%" : Math.floor(p) + "%");
+    set(of, `${commas(S.done)} of ${commas(S.total)} readings`);
+    fill.style.width = p + "%"; fill.hidden = !S.done;
+    mark.style.left = S.due / S.total * 100 + "%"; mark.hidden = !S.due || S.due === S.total;
+    meter.setAttribute("aria-valuenow", S.done);
+    meter.setAttribute("aria-valuetext", `${S.done} of ${S.total} readings`);
+    const start = S.days[0].ds, parts = [S.missed ? count(S.missed, "reading") + " to catch up" : null, S.ahead ? count(S.ahead, "reading") + " ahead" : null].filter(Boolean);
+    pace.replaceChildren(el("b", { text: S.done === S.total ? "Finished" : today < start ? "Starts " + fmtDateShort(start) + (S.ahead ? " · " + parts.join(" · ") : "") : !S.done ? "Check off a reading to begin" : parts.join(" · ") || "On schedule" }),
+      mark.hidden ? "" : el("span", {}, el("i", { class: "rd-mark" }), `Plan through today: ${commas(S.due)}`));
+    const all = S.books.flat(), finished = all.filter(b => b.done === b.total).length;
+    const tile = (label, value, sub) => el("div", {}, el("dt", { text: label }), el("dd", {}, el("b", { text: commas(value) }), " " + sub));
+    tiles.replaceChildren(tile("Full days", S.fullDays, "of " + S.days.length),
+      tile("Days in a row", S.run, S.run ? (S.throughToday ? "through today" : "through " + fmtDateShort(S.days.filter(d => d.ds < today).pop().ds)) : "full days"),
+      tile("Books finished", finished, "of " + all.length),
+      tile("Chapters read", all.reduce((n, b) => n + b.done, 0), "of " + commas(all.reduce((n, b) => n + b.total, 0))));
+    // the month calendars
+    const by = {}; S.days.forEach(d => (by[d.ds.slice(0, 7)] ||= []).push(d));
+    months.replaceChildren(...Object.entries(by).map(([m, ds]) => {
+      const done = ds.reduce((n, d) => n + d.done, 0), total = ds.reduce((n, d) => n + d.total, 0), mon = parse(ds[0].ds).toLocaleDateString("en-US", { month: "short" });
+      return el("div", { class: "rd-month", role: "img", "aria-label": `${mon}: ${done} of ${total} readings, ${ds.filter(d => d.done === d.total).length} of ${ds.length} days full` },
+        el("div", { class: "rd-mhead" }, el("b", { text: mon }), done ? el("span", { text: Math.max(1, Math.floor(done / total * 100)) + "%" }) : null),
+        el("div", { class: "rd-grid" }, ds.map((d, i) => el("i", { class: "rd-cell" + (d.done === d.total ? " all" : d.done ? " some" : d.ds < today ? " open" : "") + (d.ds === today ? " today" : ""),
+          style: i ? "" : `grid-column-start:${parse(d.ds).getDay() + 1}`, title: `${fmtDateShort(d.ds)}: ${d.done} of ${d.total} read` }))));
+    }));
+    // the shelf of books, then the ones under way with their chapters
+    const now = all.filter(b => b.done && b.done < b.total).sort((a, b) => b.done / b.total - a.done / a.total);
+    shelf.replaceChildren(...["Old Testament", "New Testament"].flatMap((t, i) => { const list = S.books[i], fin = list.filter(b => b.done === b.total);
+      return list.length ? [el("div", { class: "rd-thead" }, el("b", { text: t }), el("span", { text: `${fin.length} of ${list.length}` })),
+        el("div", { class: "rd-row", role: "img", "aria-label": `${t}: ${fin.length} of ${list.length} books finished` + (fin.length ? ". " + fin.map(b => b.name).join(", ") : "") },
+          list.map(b => el("span", { class: "rd-book" + (b.done === b.total ? " all" : ""), style: `--p:${b.done / b.total * 100}%`, title: `${b.name}: ${b.done} of ${count(b.total, "chapter")}`, text: b.abbr })))] : []; }),
+      now.length ? el("p", { class: "rd-now" }, el("span", { class: "plab", text: "Under way: " }), now.slice(0, 8).map(b => `${b.name} ${b.done}/${b.total}`).join(", ") + (now.length > 8 ? ` and ${now.length - 8} more` : "")) : "");
+  };
+  root.current = () => readingPlan === plan && todayStr() === today;
+  root.refresh();
+  return root;
+}
+// a phone left on this tab overnight: show the new day when it's opened again
+document.addEventListener("visibilitychange", () => { if (!document.hidden && state.view === "reading" && !document.querySelector("#main > .reading")?.current()) render(); });
+
 // ---------- rendering ----------
 const mobile = () => matchMedia("(max-width: 640px)").matches;
 
@@ -513,17 +666,17 @@ const scroller = { first: null, last: null }; // months rendered in the scrollin
 function rebuild() {
   const c = state.cursor;
   const now = new Date();
-  const a0 = state.view === "plans" || state.view === "home" ? new Date(now.getFullYear(), now.getMonth() - 1, 1) : state.view === "month" && scroller.first ? scroller.first : new Date(c.getFullYear(), c.getMonth() - 1, 1);
-  const a1 = state.view === "plans" || state.view === "home" ? new Date(now.getFullYear(), now.getMonth() + 13, 1) : state.view === "month" && scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
+  const a0 = state.view !== "month" ? new Date(now.getFullYear(), now.getMonth() - 1, 1) : scroller.first ? scroller.first : new Date(c.getFullYear(), c.getMonth() - 1, 1);
+  const a1 = state.view !== "month" ? new Date(now.getFullYear(), now.getMonth() + 13, 1) : scroller.last ? scroller.last : new Date(c.getFullYear(), c.getMonth() + 1, 1);
   const from = ymd(addDays(a0, -7)), to = ymd(addDays(new Date(a1.getFullYear(), a1.getMonth() + 1, 0), 7));
   // church events that editors changed/moved/deleted are replaced by a saved copy (replaces: <church id>)
   const replaced = new Set(state.ownEvents.filter(e => e.replaces).map(e => e.replaces));
   const own = state.ownEvents.filter(e => !e.deleted);
   state.events = [...state.churchEvents, ...state.masterEvents].filter(e => !replaced.has(e.id)).concat(own.flatMap(ev => isRepeating(ev) ? occurrences(ev, from, to) : [ev]));
 }
-// the title in the bar under the header on Home and Plans (Month and List show their month controls there)
+// the title in the bar under the header on Home, Reading and Plans (Month shows its month controls there)
 function showPageTitle() {
-  $("#pageTitle").textContent = state.view === "home" ? "Upcoming This Week" : "Reading / Memorization / Duties";
+  $("#pageTitle").textContent = { home: "Upcoming This Week", reading: "Bible Reading" }[state.view] || "Reading / Memorization / Duties";
 }
 function render() {
   rebuild();
@@ -540,7 +693,6 @@ function render() {
   renderCatPanel();
   renderAuth();
   const main = $("#main");
-  const c = state.cursor;
   document.documentElement.classList.toggle("view-month", state.view === "month");
   if (REVIEW) { // review fix 4: a one-line color key under the toolbar (phones, month view; shown by CSS)
     const k = $("#mkey"), short = { "Bible Seminar": "Seminar", "STAFF": "Staff", "Young Adults": "YA", "College Ministry": "College" };
@@ -548,21 +700,21 @@ function render() {
     k.replaceChildren(...["Church", "Young Adults", "College Ministry", "STAFF", "Bible Seminar", "Details"].map(n => { const c = colorsOf(catInfo(n));
       return el("span", {}, el("i", { class: "mkdot" + (n === "Details" ? " hollow" : ""), style: n === "Details" ? "" : `background:${c.bg}` }), short[n] || n); }));
   }
-  document.documentElement.classList.toggle("view-plans", state.view === "plans" || state.view === "home");
-  if (state.view === "plans" || state.view === "home") showPageTitle();
+  document.documentElement.classList.toggle("view-plans", state.view !== "month");
+  if (state.view !== "month") showPageTitle();
   if (state.view === "month") {
     renderMonthScroll();
   } else if (state.view === "home") {
     scroller.first = scroller.last = null;
     main.replaceChildren(homeView());
-  } else if (state.view === "plans") {
+  } else if (state.view === "reading") {
     scroller.first = scroller.last = null;
-    main.replaceChildren(plansView());
+    // already on screen for today: only bring the numbers up to date, so nothing moves while someone is checking off readings
+    const shown = main.querySelector(":scope > .reading");
+    if (shown?.current()) shown.refresh(); else main.replaceChildren(readingView());
   } else {
     scroller.first = scroller.last = null;
-    main.replaceChildren();
-    showPeriod(c);
-    main.append(listView(c));
+    main.replaceChildren(plansView());
   }
 }
 
@@ -714,29 +866,6 @@ function printLine(ev) {
   const time = !ev.allDay && ev.start ? fmtTime(ev.start, true) + " " : "";
   return el("div", { class: `pl ${ev.kind === "duty" ? "is-duty" : ""}` },
     printTag(ev), time, shownTitle(ev), ev.who && !isSunClean(ev) ? el("span", { class: "who", text: " — " + ev.who }) : null);
-}
-
-
-function listView(c) {
-  const wrap = el("div", { class: "list" });
-  const days = new Date(c.getFullYear(), c.getMonth() + 1, 0).getDate();
-  const t = todayStr();
-  let any = false;
-  for (let d = 1; d <= days; d++) {
-    const ds = ymd(new Date(c.getFullYear(), c.getMonth(), d)), evs = eventsOn(ds);
-    if (!evs.length) continue;
-    any = true;
-    const sec = el("section", { class: "lday" + (ds === t ? " today" : "") + (ds < t ? " past" : ""), "data-date": ds },
-      el("h2", { text: fmtDateLong(ds) + (ds === t ? " · Today" : "") }));
-    evs.forEach(ev => sec.append(el("button", { class: `lrow ${ev.kind === "duty" ? "is-duty" : ""}`, style: catVars(ev), onclick: () => openEvent(ev) },
-      el("span", { class: "lt", text: ev.kind === "duty" ? "" : ev.allDay || !ev.start ? "All day" : fmtTime(ev.start) }),
-      el("span", { class: "lb" },
-        el("span", { class: "ln" }, gdot(ev), shownTitle(ev)),
-        el("span", { class: "lm", text: [groupLabel(ev), ev.kind === "duty" ? "Duty" : null, ev.who, ev.location].filter(Boolean).join(" · ") })))));
-    wrap.append(sec);
-  }
-  if (!any) wrap.append(el("p", { class: "empty big", text: state.loaded ? "Nothing scheduled this month." : "Loading…" }));
-  return wrap;
 }
 
 function renderAuth() {
@@ -1832,14 +1961,7 @@ applyTheme();
 // ---------- wire up ----------
 $("#prev").onclick = () => shift(-1);
 $("#next").onclick = () => shift(1);
-const sameMonth = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
-function scrollToToday(instant = false) {
-  const t = document.querySelector(".lday.today") || [...document.querySelectorAll(".lday")].find(s => s.dataset.date > todayStr());
-  if (!t) return;
-  const head = document.querySelector(".sticky-head")?.getBoundingClientRect().bottom || 0;
-  scrollTo({ top: scrollY + t.getBoundingClientRect().top - head - 12, behavior: instant || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-}
-$("#today").onclick = () => { if (state.view === "month") goMonth(new Date()); else { state.cursor = new Date(); render(); scrollToToday(); } };
+$("#today").onclick = () => { if (state.view === "month") goMonth(new Date()); else { state.cursor = new Date(); render(); } };
 $("#fab").onclick = () => {
   const c = state.cursor, now = new Date();
   openForm({ date: c.getFullYear() === now.getFullYear() && c.getMonth() === now.getMonth() ? todayStr() : ymd(new Date(c.getFullYear(), c.getMonth(), 1)) });
@@ -1851,15 +1973,14 @@ const openFromMore = (btn, panel) => e => { e.stopPropagation(); hidePanel($("#m
 $("#mFilterBtn").onclick = openFromMore("#filterBtn", "#filterPanel");
 $("#mKeyBtn").onclick = openFromMore("#keyBtn", "#keyPanel");
 $("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render(); };
-// Month ⇄ List slides sideways: the old view slides out, the new one slides in (straight across, never diagonal)
+// Tabs slide sideways: the old view slides out, the new one slides in (straight across, never diagonal)
 let switching = false;
 // draw a tab and put the page where that tab opens
 function showView(view) {
   state.view = view; localStorageSet("view", view);
-  if (view === "plans") for (const k in plansScroll) delete plansScroll[k]; // open Plans at today again
+  if (view !== "month") for (const k in plansScroll) delete plansScroll[k]; // open Plans at today and Reading at the top again
   if (view === "month") { scroller.first = null; render(); if (!SMOOTH) renderMonthScroll(firstOf(state.cursor)); } // render() already draws it
-  else if (view === "plans" || view === "home") { render(); scrollTo(0, 0); }
-  else { render(); scrollTo(0, 0); if (sameMonth(state.cursor, new Date())) scrollToToday(true); }
+  else { render(); scrollTo(0, 0); }
 }
 function switchView(view, fromPx = 0) {
   if (SMOOTH) return slideTo(view);
@@ -1867,7 +1988,7 @@ function switchView(view, fromPx = 0) {
   const m = $("#main");
   if (switching || !m.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
   switching = true;
-  const order = { home: -1, month: 0, list: 1, plans: 2 }, dx = order[view] > order[state.view] ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
+  const order = { home: -1, month: 0, reading: 1, plans: 2 }, dx = order[view] > order[state.view] ? 1 : -1, ease = "cubic-bezier(.22,1,.36,1)";
   m.animate([{ transform: `translateX(${fromPx}px)`, opacity: fromPx ? Math.max(.35, 1 - Math.abs(fromPx) / innerWidth) : 1 }, { transform: `translateX(${-dx * 12}%)`, opacity: 0 }], { duration: fromPx ? 120 : 150, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
     .finished.then(() => {
       swap();
@@ -1880,7 +2001,7 @@ function switchView(view, fromPx = 0) {
 // ---------- "smooth": both pages move together, and the next one follows your finger ----------
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tabsShown = () => [...document.querySelectorAll(".views [data-view]")].filter(b => getComputedStyle(b).display !== "none").map(b => b.dataset.view);
-const viewOrder = v => ["home", "month", "list", "plans"].indexOf(v);
+const viewOrder = v => ["home", "month", "reading", "plans"].indexOf(v);
 const moveX = x => `translate3d(${x}px, 0, 0)`; // pages only ever move sideways
 let settle = null; // finishes the slide that's still running, so a new tap or swipe never has to wait
 const markTab = view => document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === view));
@@ -1893,7 +2014,7 @@ function peekLayer() {
 function headHeight(view) { // the header is shorter on some tabs
   const c = document.documentElement.classList, month = c.contains("view-month"), plans = c.contains("view-plans");
   const set = (a, b) => { c.toggle("view-month", a); c.toggle("view-plans", b); };
-  set(view === "month", view === "plans" || view === "home");
+  set(view === "month", view !== "month");
   const h = $(".sticky-head").offsetHeight;
   set(month, plans);
   return h;
@@ -1904,9 +2025,9 @@ function makePeek(view) {
   const month = firstOf(state.cursor), p = peekLayer();
   state.view = view;
   if (view === "month") { scroller.first = month; scroller.last = addMonths(month, 1); }
-  if (view === "plans") for (const k in plansScroll) delete plansScroll[k];
+  if (view !== "month") for (const k in plansScroll) delete plansScroll[k];
   rebuild();
-  const node = view === "home" ? homeView() : view === "plans" ? plansView() : view === "list" ? listView(state.cursor)
+  const node = view === "home" ? homeView() : view === "plans" ? plansView() : view === "reading" ? readingView()
     : el("div", { class: "mscroll" }, monthBlock(month), monthBlock(addMonths(month, 1)));
   if (view === "month" && dotsOn()) {
     const ds = agendaDay || todayStr(), cell = node.querySelector(`.bg:not(.out)[data-date="${ds}"]`);
@@ -1918,10 +2039,6 @@ function makePeek(view) {
   const head = headHeight(view);
   let off = 0;
   if (view === "month") { const b = p.inner.querySelector(".mblock"); if (b) off = b.offsetTop - 6; }
-  else if (view === "list" && sameMonth(state.cursor, new Date())) {
-    const t = p.inner.querySelector(".lday.today") || [...p.inner.querySelectorAll(".lday")].find(x => x.dataset.date > todayStr());
-    if (t) off = Math.min(t.offsetTop - 12, p.inner.offsetHeight - (innerHeight - head));
-  }
   p.inner.style.marginTop = -Math.max(0, off) + "px";
   p.layer.style.top = head + "px"; // already at the height it lands on, so it only has to move across
   return { view, layer: p.layer, page: p.inner };
@@ -2049,15 +2166,11 @@ document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (SM
 document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
 document.addEventListener("keydown", e => {
   if (dlg.open || /input|textarea|select/i.test(e.target.tagName)) return;
+  if (state.view !== "month") return; // these keys move the month
   if (e.key === "ArrowLeft") shift(-1); else if (e.key === "ArrowRight") shift(1); else if (e.key === "t") $("#today").click();
 });
 let lastMobile = mobile();
 addEventListener("resize", () => { if (mobile() !== lastMobile) { lastMobile = mobile(); render(); } });
-// swipe between periods on phones
-let tx = null;
-$("#main").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
-$("#main").addEventListener("touchend", e => { if (SMOOTH || tx == null || state.view !== "list") return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) shift(dx < 0 ? 1 : -1); tx = null; });
-
 // "smooth": keep the last calendar on this device, so it shows at once while the live one loads
 const CACHE_KEY = "yacal.cache.v1";
 let cacheTimer = 0;
@@ -2088,12 +2201,11 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798573603"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798573999"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
   render();
-  if (cached && state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(() => scrollToToday(true));
   if (cached) loadChurch(); // with a remembered copy on screen, don't wait for the sign-in code first
   try {
     store = DEMO ? demoStore() : await firebaseStore();
@@ -2125,6 +2237,6 @@ function loadChurch() {
     if (!off) setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : "");
     if (unchanged && !(wasStale && isEditorRole())) return;
     render();
-    if (!landed) { landed = true; if (state.view === "plans" || state.view === "home") render(); if (state.view === "list" && sameMonth(state.cursor, new Date())) requestAnimationFrame(scrollToToday); } },
+    if (!landed) { landed = true; if (state.view === "plans" || state.view === "home") render(); } },
     e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
 })();

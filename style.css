@@ -117,11 +117,7 @@ main { padding: 14px 18px 12px; max-width: 1400px; margin: 0 auto; }
 .empty { color: #b5bacb; font-size: 13px; padding: 2px 4px; }
 .empty.big { text-align: center; padding: 40px; font-size: 15px; color: var(--muted); }
 
-/* list */
-.list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-.lday h2 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
-.lday.today h2 { color: var(--accent); }
-.lday.past { opacity: .6; }
+/* event rows (day view) */
 .lrow { display: flex; gap: 12px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-left: 4px solid; border-radius: 8px; padding: 9px 12px; margin-bottom: 6px; }
 .lrow { border-left-color: var(--ac, var(--ya)); }
 .lrow.is-duty { border-left-style: dashed; }
@@ -469,8 +465,6 @@ html[data-theme="dark"] .month { background: transparent !important; }
 .lrow .ln { color: var(--fg); }
 .lrow .lt, .lrow .lm { color: var(--fg) !important; opacity: .82; }
 .lrow:hover { filter: brightness(1.06); }
-.list { position: relative; z-index: 3; }
-.lday.past { opacity: 1; } .lday.past h2 { opacity: .6; }
 
 /* ===== Refinement pass (taste principles) ===== */
 /* Numbers line up: dates and times use tabular figures */
@@ -549,8 +543,6 @@ html[data-theme="dark"] .topbar { background: rgba(8,28,54,.90) !important; }
 
 /* P2 headings: h2 now, keep the look */
 h2.mtitle { font-size: 26px; }
-.lday h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.lday.today h2 { color: var(--accent); }
 @media (max-width: 720px) { h2.mtitle { font-size: 22px; } }
 
 /* P2 glass needs an opaque fallback */
@@ -627,10 +619,6 @@ html[data-theme="dark"] .bg:not(.out):not(.blank) { background: rgba(11,19,34,.8
 html[data-theme="dark"] { --muted: #9aa5bb; }
 .mtitle .yr { opacity: 1 !important; color: var(--muted); font-weight: 400; }
 .ev .arr { opacity: .95 !important; }
-.lday h2 { color: var(--ink) !important; opacity: 1 !important; }
-.lday.past h2 { color: var(--muted) !important; }
-.lday.today h2 { color: #0965a6 !important; } html[data-theme="dark"] .lday.today h2 { color: #8fc9f0 !important; }
-.lday { scroll-margin-top: 150px; }
 .legend { color: var(--muted) !important; }
 
 /* #7 44px targets on narrow screens too (not only touch) */
@@ -639,7 +627,6 @@ html[data-theme="dark"] { --muted: #9aa5bb; }
   .theme-btn, .icon-btn, .toolbar .btn { min-width: 44px; }
   .icon-btn { width: 44px; height: 44px; flex: none; }
 }
-body:has(.list) #watermark { opacity: .14 !important; }
 @media (max-width: 400px) {
   .brand h1 { font-size: 16px !important; }
   #pMonth { width: 110px; } #pYear { width: 62px; }
@@ -781,7 +768,7 @@ html { overflow-x: clip; }
 .views::before { content: ""; position: absolute; z-index: -1; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 999px;
   background: var(--brand); transition: transform 300ms var(--ease-out); }
 html[data-theme="dark"] .views::before { background: rgba(58,166,230,.45); }
-.views:has([data-view="list"].on)::before { transform: translateX(100%); }
+.views:has([data-view="reading"].on)::before { transform: translateX(100%); }
 .views .seg { flex: 1 1 0; min-width: 64px; justify-content: center; transition: color 200ms; }
 .views .seg.on, html[data-theme="dark"] .views .seg.on { background: transparent !important; }
 @media (prefers-reduced-motion: reduce) { .views::before { transition: none; } }
@@ -842,7 +829,7 @@ html[data-theme="dark"] .mscroll .bg.today:not(.out)::before { background: radia
 
 /* ---------- Plans tab ---------- */
 .views::before { width: calc(33.333% - 1.4px); }
-.views:has([data-view="list"].on)::before { transform: translateX(100%); }
+.views:has([data-view="reading"].on)::before { transform: translateX(100%); }
 .views:has([data-view="plans"].on)::before { transform: translateX(200%); }
 html.view-plans #period, html.view-plans .nav-btns > .btn, html.view-plans .nav-btns > .icon-btn, html.view-plans .keydd, html.view-plans #filterBtn, html.view-plans .legend { display: none !important; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; align-items: start; }
@@ -869,7 +856,7 @@ html[data-theme="dark"] .prow.now .pdate { color: #8fc9f0; }
 html.try-home .seg-home { display: inline-flex !important; }
 html.try-home .views::before { width: calc(25% - 1px); transform: translateX(100%); }
 html.try-home .views:has([data-view="home"].on)::before { transform: translateX(0); }
-html.try-home .views:has([data-view="list"].on)::before { transform: translateX(200%); }
+html.try-home .views:has([data-view="reading"].on)::before { transform: translateX(200%); }
 html.try-home .views:has([data-view="plans"].on)::before { transform: translateX(300%); }
 @media (max-width: 640px) { html.try-home .views .seg { min-width: 0; padding-inline: 10px; } }
 /* Home: Bible reading across the top, then the coming week beside the memory verse, then Sunday duties beside Saturday translation.
@@ -1134,7 +1121,7 @@ html.tabs-float .fab { bottom: var(--tab-gap); }
 /* the header without the tabs */
 html.tabs-float.view-plans:not(.try-banner) .toolbar { display: none !important; }
 @media screen { html.tabs-float.view-plans:not(.try-banner) .topbar { box-shadow: 0 6px 18px rgba(10,30,60,.14) !important; } }
-/* Home and Plans: the same bar as Month and List, with a title in it (Dec 29). Same height, so nothing jumps between tabs. */
+/* Home, Reading and Plans: the same bar as Month, with a title in it (Dec 29). Same height, so nothing jumps between tabs. */
 .page-title { display: none; margin: 0; min-height: 40px; align-items: center; gap: .4em; white-space: nowrap;
   font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
 html.try-banner.view-plans .page-title { display: flex; grid-column: 2; grid-row: 1; }
@@ -1183,3 +1170,65 @@ html[data-theme="dark"] .rtick[aria-checked="true"]::before { background-image: 
   .home .read-top .read-row .pdate { padding: 2px 5px 0; }
 }
 @media (prefers-reduced-motion: reduce) { .rtick::before { transition: none; } }
+
+/* ---------- Reading tab: what's next, and stats from the checkmarks (Dec 29) ---------- */
+.reading { --fill: var(--accent); --on-fill: #fff; --track: rgba(11,61,107,.10); --edge: rgba(83,91,112,.75);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; align-items: start; }
+html[data-theme="dark"] .reading { --on-fill: #071525; --track: rgba(255,255,255,.11); --edge: rgba(154,165,187,.8); }
+.rd-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (max-width: 760px) { /* phones: next → so far → catch up → day by day → books */
+  .reading { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 2px 24px; } .rd-col { display: contents; }
+  .rd-next { order: 1; } .rd-prog { order: 2; } .rd-catch { order: 3; } .rd-year { order: 4; } .rd-books { order: 5; }
+  .rd-after .prow + .prow { display: none; } /* tomorrow is enough here, so the progress shows on the first screen */
+}
+.reading p { margin: 0; }
+.rd-say { font-size: 17px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.rd-today { margin: 12px 0 8px; padding: 12px; border-radius: 14px; background: rgba(11,120,194,.10); box-shadow: inset 0 0 0 1px rgba(11,120,194,.25); }
+html[data-theme="dark"] .rd-today { background: rgba(58,166,230,.14); box-shadow: inset 0 0 0 1px rgba(140,205,250,.25); }
+.rd-day { padding: 0 5px 4px; font-size: 14px; color: var(--muted); } .rd-day b { color: var(--ink); }
+.rd-today .rlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rd-today .rtick { min-height: 44px; padding-block: 11px; font-size: 16px; font-weight: 600; }
+@media (max-width: 340px) { .rd-today .rlist { grid-template-columns: minmax(0, 1fr); } }
+.reading .read-row .rlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1001px) { .reading .prow.read-row { grid-template-columns: 6.5em 1fr; } }
+.rd-left { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.reading [hidden] { display: none; }
+.rd-more { display: block; min-height: 44px; margin: 4px 0 -8px; padding: 0 12px; }
+
+.rd-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.rd-big b { font-size: 44px; line-height: 1.05; font-weight: 750; letter-spacing: -.03em; }
+.rd-big span { color: var(--muted); font-size: 15px; }
+.rd-meter { position: relative; height: 12px; margin: 12px 0 10px; border-radius: 999px; background: var(--track); }
+.rd-fill { display: block; height: 100%; min-width: 12px; border-radius: 999px; background: var(--fill); transition: width 250ms var(--ease-out); }
+.rd-meter .rd-mark { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--card); }
+.rd-pace { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rd-pace span { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); } .rd-pace .rd-mark { width: 3px; height: 14px; border-radius: 2px; background: var(--ink); }
+.rd-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 12px; }
+.rd-tiles div { padding: 12px; border-radius: 12px; background: rgba(11,61,107,.05); } html[data-theme="dark"] .rd-tiles div { background: rgba(255,255,255,.055); }
+.rd-tiles dt { font-size: 13px; font-weight: 600; color: var(--muted); }
+.rd-tiles dd { margin: 2px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rd-tiles dd b { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+.rd-note { font-size: 13px; color: var(--muted); }
+
+/* day by day. Filled = all read, half = some, outline = not read, pale = still ahead: the shape says it, not only the color */
+.rd-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; }
+.rd-mhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; font-size: 13px; font-variant-numeric: tabular-nums; } .rd-mhead span { color: var(--muted); font-size: 12px; }
+.rd-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.rd-cell { display: block; box-sizing: border-box; aspect-ratio: 1; border-radius: 3px; background: var(--track); }
+.rd-cell.all { background: var(--fill); }
+.rd-cell.some { background: linear-gradient(to top, var(--fill) 50%, transparent 50%); border: 1px solid var(--fill); }
+.rd-cell.open { background: transparent; border: 1px solid var(--edge); }
+.rd-cell.today { outline: 2px solid var(--ink); outline-offset: 1px; }
+.rd-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+.rd-key span { display: inline-flex; align-items: center; gap: 6px; } .rd-key .rd-cell { width: 13px; }
+
+/* books: each one fills from the left as its chapters are read */
+.rd-thead { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-size: 14px; } .rd-thead span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rd-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; margin-bottom: 14px; }
+.rd-book { padding: 7px 0; border-radius: 6px; font-size: 11.5px; line-height: 16px; font-weight: 600; text-align: center; white-space: nowrap; color: var(--ink);
+  background: linear-gradient(to right, rgba(11,120,194,.34) var(--p), var(--track) var(--p)); }
+html[data-theme="dark"] .rd-book { background: linear-gradient(to right, rgba(58,166,230,.42) var(--p), var(--track) var(--p)); }
+.reading .rd-book.all { background: var(--fill); color: var(--on-fill); }
+.rd-now { font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; } .rd-now .plab { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .rd-fill { transition: none; } }
+@media (forced-colors: active) { .rd-cell, .rd-book, .rd-meter, .rd-fill, .rd-mark { forced-color-adjust: none; } }
