@@ -360,7 +360,7 @@ function translatorName(ds) {
 function sundayDuties(ds) {
   const on = f => state.events.filter(ev => f(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
   const dish = on(isDish), clean = on(isSunClean);
-  return { dish: { items: dish, text: dish.map(dishName).join(", ") },
+  return { dish: { items: dish, text: dish.map(dishName).join(", ") || (sundayCleaning?.dishes?.[ds] || "") }, // the file only names the weeks with no dish duty
            clean: { items: clean, text: clean.length ? clean.map(sunCleanName).join(", ") : (sundayCleaning?.days?.[ds] || "") } };
 }
 // one Sunday's two duties as labelled lines; a line opens its calendar item, or lets an editor assign dish duty

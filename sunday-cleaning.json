@@ -1,6 +1,13 @@
 {
  "title": "Sunday cleaning",
  "source": "2027 YA Master, Schedule tab, Sun Cleaning column (each row's Saturday + 1 day)",
+ "dishes": {
+  "2027-04-18": "Outdoor Fellowship",
+  "2027-05-30": "Retreat",
+  "2027-09-05": "Retreat",
+  "2027-10-24": "Outdoor Fellowship",
+  "2027-11-28": "Retreat"
+ },
  "days": {
   "2027-01-03": "Salt",
   "2027-01-10": "Light",
