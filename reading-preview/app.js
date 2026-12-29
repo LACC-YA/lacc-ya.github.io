@@ -586,7 +586,7 @@ function readingView() {
     const edges = () => { list.classList.toggle("at-top", list.scrollTop < 4); list.classList.toggle("at-end", list.scrollTop > list.scrollHeight - list.clientHeight - 4); };
     const home = () => { // where today is on top, with a little of yesterday showing, so it's clear there's more above
       const box = list.querySelector(".now"), end = list.scrollHeight - list.clientHeight;
-      return Math.max(0, Math.min(end, box ? box.offsetTop - (box.previousElementSibling ? 26 : 0) : end));
+      return Math.max(0, Math.min(end, box ? box.offsetTop - (!box.previousElementSibling ? 0 : list.clientHeight > 340 ? 44 : 26) : end));
     };
     list.addEventListener("scroll", () => { moved = Math.abs(list.scrollTop - home()) > 4 ? Date.now() : 0; edges(); }, { passive: true });
     // runs as soon as the list has a size (before it's first painted), and again when that size changes
