@@ -901,8 +901,8 @@ html.try-home .views .seg { align-items: center; }
 .prow .pval, .dayread { white-space: pre-line; line-height: 1.45; }
 .prow:has(.pval) { align-items: start; }
 .prow .pdate { padding-top: 1px; }
-/* phones: keep the order verse → coming up → reading → Sunday duties */
-@media (max-width: 760px) { .home { display: flex; flex-direction: column; align-items: stretch; } .hcol { display: contents; } .home .dish-card { order: 9; } }
+/* phones: keep the order verse → coming up → reading → Saturday translation → Sunday duties */
+@media (max-width: 760px) { .home { display: flex; flex-direction: column; align-items: stretch; } .hcol { display: contents; } .home .sat-card, .home .dish-card { order: 9; } }
 
 /* ---------- Toolbar layout: tabs on the left, calendar controls in the middle, tools on the right.
    The tabs stay in the same place on every tab. ---------- */
@@ -989,7 +989,7 @@ html.try-home .views::before { width: calc(25% - 1px); }
   .print-area .phome .prow { min-height: 0; padding: 6px 8px; font-size: 13px; }
   .print-area .phome .prow.past { opacity: 1; }
   .print-area .phome .hdate, .print-area .phome .pdate, .print-area .phome .ht { font-size: 12px; padding-top: 0; }
-  .print-area .phome .dish-card { order: 0 !important; }
+  .print-area .phome .sat-card, .print-area .phome .dish-card { order: 0 !important; }
 }
 @media print { .print-area .phome .hev .hn { white-space: normal; overflow: visible; } }
 
@@ -1063,7 +1063,20 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 
 /* Plans: memory verses, one row per week, across the full width under the other two lists */
 .plans .verses-card { grid-column: 1 / -1; }
-@media (max-width: 760px) { .plans .duties-card { order: 1; } } /* phones: reading → memory verses → Sunday duties */
+@media (max-width: 760px) { .plans .sat-card, .plans .duties-card { order: 1; } } /* phones: reading → memory verses → Saturday translation → Sunday duties */
+/* Plans: Saturday translation. On wide screens it sits above Sunday duties, with the reading list beside both */
+.porder { margin: -4px 0 8px; font-size: 14px; line-height: 1.5; font-weight: 600; text-wrap: balance; }
+.sat-card .prow { align-items: center; } .sat-card .prow .pdate { padding-top: 0; }
+.sat-card .pval.muted { font-size: inherit; }
+.sat-card .pscroll { padding-top: 8px; } /* the first row clears the fade at the top */
+.porder .plab { color: var(--muted); font-weight: 500; margin-right: 4px; }
+@media (min-width: 761px) {
+  .plans { grid-template-rows: auto 1fr; }
+  .plans .read-card { grid-row: 1 / span 2; align-self: stretch; }
+  .plans .read-card .pscroll { max-height: 600px; }
+  .plans .sat-card .pscroll { max-height: 200px; }
+  .plans .duties-card .pscroll { max-height: 300px; }
+}
 .verse-row .pval { font-weight: 500; }
 .verse-row .vref { font-weight: 700; }
 .verse-row .vtext { max-width: 75ch; text-wrap: pretty; }

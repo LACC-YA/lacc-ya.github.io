@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: "1:623512315344:web:218d0f963147c4608445d5"
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
-import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798527520";
+import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798529800";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -288,7 +288,7 @@ function sampleEvents() {
 
 let store;
 
-// ---------- Plans tab: Bible reading plan + Sunday duties (dishes and cleaning) ----------
+// ---------- Plans tab: Bible reading plan + Saturday translation + Sunday duties (dishes and cleaning) ----------
 // reading-plan.json: { "title": "...", "days": { "2027-01-01": "Genesis 1–3", ... } }  (added once the list is ready)
 let readingPlan = null;
 fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {});
@@ -305,6 +305,14 @@ const sunCleanName = ev => (ev.who || ev.title.replace(/^\s*sun(day)?\s*cleaning
   .replace(/\(\s*all\s*\)/gi, "").replace(/^\s*all\s+/i, "").replace(/\s+all\s*$/i, "").replace(/\s{2,}/g, " ").trim();
 // how an item's name shows on the calendar: Sunday cleaning reads "Cleaning: Salt"
 const shownTitle = ev => isSunClean(ev) && sunCleanName(ev) ? "Cleaning: " + sunCleanName(ev) : (ev.title || "");
+// Saturday translation: saturday-translation.json (from the 2027 YA Master's Schedule tab, "Sat Translator" column), keyed by Saturday.
+// "order" is the usual rotation. Retreat and seminar weeks hold that word instead of a name and show in gray.
+let satTranslation = null;
+fetch("saturday-translation.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { satTranslation = j; saveCache(); if (state.view === "plans" || state.view === "home") render(); } }).catch(() => {});
+function translatorName(ds) {
+  const n = satTranslation?.days?.[ds] || "";
+  return el("span", { class: "pval" + (!n || /retreat|seminar|joint|fellowship|tbd/i.test(n) ? " muted" : ""), text: n || "Not assigned yet" });
+}
 // both Sunday duties for one date: { dish: { items, text }, clean: { items, text } }
 function sundayDuties(ds) {
   const on = f => state.events.filter(ev => f(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
@@ -377,12 +385,17 @@ function homeView(forPrint = false) {
     readingPlan ? el("div", { class: "prows" }, readDays().map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
       el("span", { class: "pdate", text: forPrint ? fmtDateShort(d) : d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), el("span", { class: "pval", text: readingFor(d) }))))
       : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
+  // this Saturday's translator
+  const nextSat = ymd(addDays(t0, 6 - t0.getDay()));
+  const sat = card("Saturday translation", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now" },
+    el("span", { class: "pdate", text: (nextSat === today && !forPrint ? "Today" : fmtDateShort(nextSat)) }), translatorName(nextSat))));
+  sat.classList.add("sat-card");
   // Sunday duties (dishes + cleaning) this Sunday
   const dish = card("Sunday duties", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now duty-row" },
     el("span", { class: "pdate", text: (nextSun === today && !forPrint ? "Today" : fmtDateShort(nextSun)) }),
     dutyLines(nextSun, forPrint))));
   dish.classList.add("dish-card");
-  return el("div", { class: "home" }, showVerse ? verse : null, el("div", { class: "hcol" }, sched, dish), el("div", { class: "hcol" }, read));
+  return el("div", { class: "home" }, showVerse ? verse : null, el("div", { class: "hcol" }, sched, sat, dish), el("div", { class: "hcol" }, read));
 }
 function plansView() {
   const today = todayStr(), wrap = el("div", { class: "plans" });
@@ -393,6 +406,19 @@ function plansView() {
     const days = Object.keys(readingPlan.days).sort();
     rcard.append(scrollBox("read", days.map(d => el("div", { class: "prow" + (d === today ? " now" : "") + (d < today ? " past" : "") },
       el("span", { class: "pdate", text: fmtDateShort(d) + (d === today ? " · Today" : "") }), el("span", { class: "pval", text: readingPlan.days[d] })))));
+  }
+  rcard.classList.add("read-card");
+  // Saturday translation: the usual order, then every Saturday, opening at the next one
+  const tcard = el("section", { class: "pcard sat-card" }, el("h2", { text: "Saturday translation" }));
+  const sats = Object.keys(satTranslation?.days || {}).sort();
+  if (!sats.length) tcard.append(el("p", { class: "empty", text: "The translation schedule will show here once it's added." }));
+  else {
+    if (satTranslation.order?.length) tcard.append(el("p", { class: "porder" }, el("span", { class: "plab", text: "Order" }), " " + satTranslation.order.join("\u00a0→ ")));
+    const nextSat = sats.find(ds => ds >= today);
+    let year = today.slice(0, 4);
+    tcard.append(scrollBox("sat", sats.map(ds => { const next = ds === nextSat, newYear = !ds.startsWith(year); year = ds.slice(0, 4);
+      return el("div", { class: "prow" + (next ? " now" : "") + (ds < today ? " past" : "") },
+        el("span", { class: "pdate", text: fmtDateShort(ds) + (newYear ? ", " + year : "") + (next ? (ds === today ? " · Today" : " · Next") : "") }), translatorName(ds)); })));
   }
   // Sunday duties: dish duty (the calendar's "Dish: ..." items) and cleaning (sunday-cleaning.json / "Sun cleaning: ..." items)
   const dcard = el("section", { class: "pcard duties-card" }, el("h2", { text: "Sunday duties" }));
@@ -428,7 +454,7 @@ function plansView() {
     requestAnimationFrame(() => { const h = [...vbox.querySelectorAll(".near, .now")].reduce((s, n) => s + n.offsetHeight + 2, 34);
       if (h > vbox.clientHeight) vbox.style.maxHeight = Math.min(h, innerHeight * .8) + "px"; });
   }
-  wrap.append(rcard, dcard, vcard);
+  wrap.append(rcard, tcard, dcard, vcard);
   return wrap;
 }
 
@@ -1663,7 +1689,7 @@ function buildPrint() {
     printKey());
   printNow();
 }
-// print the Home tab: memory verses, the coming week, Bible reading and Sunday duties
+// print the Home tab: memory verses, the coming week, Bible reading, Saturday translation and Sunday duties
 function printWeek() {
   forceLight = true;
   let home;
@@ -1988,7 +2014,7 @@ function saveCache() {
   clearTimeout(cacheTimer);
   cacheTimer = setTimeout(() => {
     if (!state.live) return; // only save once the live events have arrived
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ own: off ? store.serverEvents() : state.ownEvents, church: state.churchEvents, updated: state.churchUpdated, reading: readingPlan, cleaning: sundayCleaning, verses: memoryVerses })); } catch {}
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ own: off ? store.serverEvents() : state.ownEvents, church: state.churchEvents, updated: state.churchUpdated, reading: readingPlan, cleaning: sundayCleaning, translation: satTranslation, verses: memoryVerses })); } catch {}
   }, 800);
 }
 function showCache() {
@@ -1996,7 +2022,7 @@ function showCache() {
   try { c = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch {}
   if (!c || !Array.isArray(c.own) || !Array.isArray(c.church)) return false;
   Object.assign(state, { ownEvents: c.own, churchEvents: c.church.map(newNames), churchUpdated: c.updated, loaded: true, stale: true });
-  readingPlan ||= c.reading; sundayCleaning ||= c.cleaning; memoryVerses ||= c.verses;
+  readingPlan ||= c.reading; sundayCleaning ||= c.cleaning; satTranslation ||= c.translation; memoryVerses ||= c.verses;
   return true;
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -2010,7 +2036,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798437103"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798529800"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
