@@ -737,7 +737,7 @@ function render() {
   document.querySelectorAll("[data-view]").forEach(b => { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("on", b.dataset.group === state.group));
   $("#dutyToggle").checked = state.dutiesOnly;
-  document.querySelectorAll("[data-gname]").forEach(n => { n.textContent = monthName(n.dataset.gname); });
+  showGroupNames();
   const nf = (state.group !== "all") + state.dutiesOnly + (state.hiddenCats.size > 0);
   $("#filterBtn").textContent = nf ? `Filters (${nf}) ▾` : "Filters ▾";
   $("#filterBtn").classList.toggle("on", nf > 0);
@@ -897,6 +897,10 @@ function scrollToMonth(m, offset = 0, smooth = false, keep = false) {
 function setPeriod(m) {
   state.cursor = m;
   showPeriod(m);
+  showGroupNames(); // scrolling or Next can cross the 1/3/2027 change without a render
+}
+function showGroupNames() {
+  document.querySelectorAll("[data-gname]").forEach(n => { n.textContent = monthName(n.dataset.gname); });
 }
 let scrollBusy = false;
 addEventListener("scroll", () => {
