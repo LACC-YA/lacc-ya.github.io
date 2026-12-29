@@ -1940,6 +1940,11 @@ function printWeek() {
   let home;
   try { home = homeView(true); } finally { forceLight = false; }
   home.classList.add("phome");
+  // a rough height of the events plus the longest verse: the fullest weeks print a little tighter, to stay on one sheet
+  const tall = (q, chars, px) => [...home.querySelectorAll(q)].map(n => Math.ceil(n.textContent.length / chars) * px), sum = a => a.reduce((x, y) => x + y, 0);
+  const full = sum(tall(".hn", 34, 17)) + home.querySelectorAll(".hev").length * 6 + home.querySelectorAll(".hday").length * 9
+    + Math.max(0, ...tall(".mvmini.now .mverse p", 35, 22.5), ...tall(".mvmini:not(.now) .mverse p", 28, 19.5));
+  if (full > 460) home.classList.add("tight");
   const days = homeDays(true), a = fmtDateShort(days[0]).split(", ")[1], b = fmtDateShort(days[6]).split(", ")[1];
   document.body.classList.add("print-week");
   addEventListener("afterprint", () => document.body.classList.remove("print-week"), { once: true });

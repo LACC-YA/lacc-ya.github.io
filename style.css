@@ -982,6 +982,22 @@ html.try-home .views::before { width: calc(25% - 1px); }
   .print-area .phome .duo .sat-card { order: 0; }
   .print-area .phome .verse-card { grid-column: 1 / -1; order: 1; }
   .print-area .phome .mvgrid { grid-template-columns: 1fr 1.25fr 1fr; }
+  /* more room for event names, so a busy week stays on one sheet */
+  .print-area .phome { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .print-area .phome .hday { grid-template-columns: 72px minmax(0, 1fr); gap: 6px; padding: 5px 2px; align-items: start; }
+  .print-area .phome .hdate { padding-top: 4px; }
+  html .print-area .phome .hev { grid-template-columns: 8px 56px minmax(0, 1fr); grid-template-rows: none; gap: 6px; padding: 2px 4px; align-items: start; line-height: 1.3; }
+  html .print-area .phome .hev .hsw { grid-row: auto; width: 8px; height: 8px; margin-top: 5px; }
+  .print-area .phome .hev .ht { line-height: 17px; }
+  .print-area .phome .duo .prow { grid-template-columns: 6.2em minmax(0, 1fr); gap: 8px; }
+  .print-area .phome .duo .pduty { grid-template-columns: 4.6em minmax(0, 1fr); gap: 6px; }
+  /* the fullest weeks (printWeek adds .tight): slightly smaller verses and spacing */
+  .print-area .phome.tight { gap: 8px; }
+  .print-area .phome.tight .pcard { padding: 10px 12px; }
+  .print-area .phome.tight .hday { padding: 3px 2px; }
+  .print-area .phome.tight .mvmini { padding: 9px 12px; gap: 3px; }
+  .print-area .phome.tight .mverse p { font-size: 12px !important; line-height: 1.4; }
+  .print-area .phome.tight .mvmini.now .mverse p { font-size: 13.5px !important; }
 }
 @media print { .print-area .phome .hev .hn { white-space: normal; overflow: visible; } }
 
