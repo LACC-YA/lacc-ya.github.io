@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="try-dots try-onebar try-key try-home try-smooth">
+<html lang="en" class="try-dots try-onebar try-key try-home try-smooth tabs-float">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light"; })();
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1798530786">
+  <link rel="stylesheet" href="style.css?v=1798571424">
 <link rel="modulepreload" href="vendor/firebase.js"> <!-- fetch the sign-in and data code with the page, not after it -->
 </head>
 <body>
@@ -30,7 +30,17 @@
     <span class="sub">Young Adult · Salt · Light</span>
     </div>
   </div>
-  <div class="top-right"><button id="themeBtn" class="theme-btn" aria-label="Switch light or dark mode"></button><div class="auth" id="auth"></div></div>
+  <div class="top-right"><button id="themeBtn" class="theme-btn" aria-label="Switch light or dark mode"></button>
+    <div class="dd moredd">
+      <button id="moreBtn" class="theme-btn" aria-haspopup="true" aria-label="More options">⋯</button>
+      <div id="morePanel" class="ddpanel narrow" hidden>
+        <button id="mFilterBtn" class="ddbtn phone-only">⚙︎ Filters</button>
+        <button id="mKeyBtn" class="ddbtn phone-only">🎨 Color key</button>
+        <button id="subBtn" class="ddbtn">📅 Add to my calendar</button>
+        <button id="printBtn" class="ddbtn">🖨 Print this month</button>
+      </div>
+    </div>
+    <div class="auth" id="auth"></div></div>
 </header>
 
 <nav class="toolbar">
@@ -50,12 +60,6 @@
         <div id="pyPanel" class="ddpanel pyears" hidden></div>
       </div>
     </div>
-  </div>
-  <div class="views" role="group" aria-label="View">
-    <button data-view="home" class="seg seg-home">Home</button>
-    <button data-view="month" class="seg on">Month</button>
-    <button data-view="list" class="seg">List</button>
-    <button data-view="plans" class="seg">Plans</button>
   </div>
   <div class="tools">
     <div class="dd keydd">
@@ -88,15 +92,6 @@
         <div id="catPanel" class="catpanel"></div>
       </div>
     </div>
-    <div class="dd">
-      <button id="moreBtn" class="btn" aria-haspopup="true" aria-label="More options">⋯</button>
-      <div id="morePanel" class="ddpanel narrow" hidden>
-        <button id="mFilterBtn" class="ddbtn phone-only">⚙︎ Filters</button>
-        <button id="mKeyBtn" class="ddbtn phone-only">🎨 Color key</button>
-        <button id="subBtn" class="ddbtn">📅 Add to my calendar</button>
-        <button id="printBtn" class="ddbtn">🖨 Print this month</button>
-      </div>
-    </div>
   </div>
 </nav>
 <div id="mkey" class="mkey" aria-label="What the dot colors mean" hidden></div>
@@ -106,6 +101,13 @@
 <div id="status" class="status" hidden></div>
 <div id="glowlogo" aria-hidden="true"></div><div id="frostpane" aria-hidden="true"></div>
 <div id="watermark" aria-hidden="true"></div>
+<!-- the tabs: a floating bar at the bottom middle of the screen -->
+<nav class="views tabbar" aria-label="View">
+  <button data-view="home" class="seg seg-home">Home</button>
+  <button data-view="month" class="seg on">Month</button>
+  <button data-view="list" class="seg">List</button>
+  <button data-view="plans" class="seg">Plans</button>
+</nav>
 <div id="stage"><main id="main"></main></div>
 
 <div class="legend">
@@ -127,6 +129,6 @@
 
 <dialog id="dlg"></dialog>
 
-<script type="module" src="app.js?v=1798530786"></script>
+<script type="module" src="app.js?v=1798571424"></script>
 </body>
 </html>
