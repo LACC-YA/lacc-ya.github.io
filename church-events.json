@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:58:19.049Z",
+ "updated": "2026-12-30T19:42:18.006Z",
  "source": "calendar.online",
  "events": [
   {
@@ -769,7 +769,7 @@
   },
   {
    "id": "c_KDIG2073480235",
-   "title": "Cooking - Light (B)",
+   "title": "Cooking - Love (B)",
    "date": "2026-02-07",
    "endDate": null,
    "allDay": true,
@@ -786,7 +786,7 @@
   },
   {
    "id": "c_KDIG2073504842",
-   "title": "Cleaning - Light (S)",
+   "title": "Cleaning - Love (S)",
    "date": "2026-02-07",
    "endDate": null,
    "allDay": true,
@@ -1483,7 +1483,7 @@
   },
   {
    "id": "c_KDIG2073489961",
-   "title": "Cooking - Light (S)",
+   "title": "Cooking - Love (S)",
    "date": "2026-03-14",
    "endDate": null,
    "allDay": true,
@@ -1500,7 +1500,7 @@
   },
   {
    "id": "c_KDIG2073521392",
-   "title": "Cleaning - Light (B)",
+   "title": "Cleaning - Love (B)",
    "date": "2026-03-14",
    "endDate": null,
    "allDay": true,
@@ -1687,7 +1687,7 @@
   },
   {
    "id": "c_KDIG2073480236",
-   "title": "Cooking - Light (B)",
+   "title": "Cooking - Love (B)",
    "date": "2026-03-21",
    "endDate": null,
    "allDay": true,
@@ -1704,7 +1704,7 @@
   },
   {
    "id": "c_KDIG2073504843",
-   "title": "Cleaning - Light (S)",
+   "title": "Cleaning - Love (S)",
    "date": "2026-03-21",
    "endDate": null,
    "allDay": true,
@@ -1789,7 +1789,7 @@
   },
   {
    "id": "c_KDIG2073496444",
-   "title": "Cooking - Salt (B)",
+   "title": "Cooking - Faith (B)",
    "date": "2026-03-28",
    "endDate": null,
    "allDay": true,
@@ -1806,7 +1806,7 @@
   },
   {
    "id": "c_KDIG2073536310",
-   "title": "Cleaning - Salt (S)",
+   "title": "Cleaning - Faith (S)",
    "date": "2026-03-28",
    "endDate": null,
    "allDay": true,
@@ -2129,7 +2129,7 @@
   },
   {
    "id": "c_KDIG2073481382",
-   "title": "Cooking - Salt (S)",
+   "title": "Cooking - Faith (S)",
    "date": "2026-04-11",
    "endDate": null,
    "allDay": true,
@@ -2146,7 +2146,7 @@
   },
   {
    "id": "c_KDIG2073509635",
-   "title": "Cleaning - Salt (B)",
+   "title": "Cleaning - Faith (B)",
    "date": "2026-04-11",
    "endDate": null,
    "allDay": true,
@@ -2299,7 +2299,7 @@
   },
   {
    "id": "c_KDIG2073489964",
-   "title": "Cooking - Light (S)",
+   "title": "Cooking - Love (S)",
    "date": "2026-04-18",
    "endDate": null,
    "allDay": true,
@@ -2316,7 +2316,7 @@
   },
   {
    "id": "c_KDIG2073521393",
-   "title": "Cleaning - Light (B)",
+   "title": "Cleaning - Love (B)",
    "date": "2026-04-18",
    "endDate": null,
    "allDay": true,
@@ -2622,7 +2622,7 @@
   },
   {
    "id": "c_KDIG2073480237",
-   "title": "Cooking - Light (B)",
+   "title": "Cooking - Love (B)",
    "date": "2026-05-02",
    "endDate": null,
    "allDay": true,
@@ -2639,7 +2639,7 @@
   },
   {
    "id": "c_KDIG2073504844",
-   "title": "Cleaning - Light (S)",
+   "title": "Cleaning - Love (S)",
    "date": "2026-05-02",
    "endDate": null,
    "allDay": true,
@@ -2826,7 +2826,7 @@
   },
   {
    "id": "c_KDIG2073496445",
-   "title": "Cooking - Salt (B)",
+   "title": "Cooking - Faith (B)",
    "date": "2026-05-09",
    "endDate": null,
    "allDay": true,
@@ -2843,7 +2843,7 @@
   },
   {
    "id": "c_KDIG2073536311",
-   "title": "Cleaning - Salt (S)",
+   "title": "Cleaning - Faith (S)",
    "date": "2026-05-09",
    "endDate": null,
    "allDay": true,
@@ -3200,7 +3200,7 @@
   },
   {
    "id": "c_KDIG2073481383",
-   "title": "Cooking - Salt (S)",
+   "title": "Cooking - Faith (S)",
    "date": "2026-05-30",
    "endDate": null,
    "allDay": true,
@@ -3217,7 +3217,7 @@
   },
   {
    "id": "c_KDIG2073509636",
-   "title": "Cleaning - Salt (B)",
+   "title": "Cleaning - Faith (B)",
    "date": "2026-05-30",
    "endDate": null,
    "allDay": true,
@@ -3353,7 +3353,7 @@
   },
   {
    "id": "c_KDIG2073489966",
-   "title": "Cooking - Light (S)",
+   "title": "Cooking - Love (S)",
    "date": "2026-06-06",
    "endDate": null,
    "allDay": true,
@@ -3370,7 +3370,7 @@
   },
   {
    "id": "c_KDIG2073521394",
-   "title": "Cleaning - Light (B)",
+   "title": "Cleaning - Love (B)",
    "date": "2026-06-06",
    "endDate": null,
    "allDay": true,
@@ -3540,7 +3540,7 @@
   },
   {
    "id": "c_KDIG2073480239",
-   "title": "Cooking - Light (B)",
+   "title": "Cooking - Love (B)",
    "date": "2026-06-13",
    "endDate": null,
    "allDay": true,
@@ -3557,7 +3557,7 @@
   },
   {
    "id": "c_KDIG2073504846",
-   "title": "Cleaning - Light (S)",
+   "title": "Cleaning - Love (S)",
    "date": "2026-06-13",
    "endDate": null,
    "allDay": true,
@@ -3710,7 +3710,7 @@
   },
   {
    "id": "c_KDIG2073496446",
-   "title": "Cooking - Salt (B)",
+   "title": "Cooking - Faith (B)",
    "date": "2026-06-20",
    "endDate": null,
    "allDay": true,
@@ -3727,7 +3727,7 @@
   },
   {
    "id": "c_KDIG2073536312",
-   "title": "Cleaning - Salt (S)",
+   "title": "Cleaning - Faith (S)",
    "date": "2026-06-20",
    "endDate": null,
    "allDay": true,
@@ -3982,7 +3982,7 @@
   },
   {
    "id": "c_KDIG2073489968",
-   "title": "Cooking - Salt (S)",
+   "title": "Cooking - Faith (S)",
    "date": "2026-07-04",
    "endDate": null,
    "allDay": true,
@@ -3999,7 +3999,7 @@
   },
   {
    "id": "c_KDIG2073521395",
-   "title": "Cleaning - Salt (B)",
+   "title": "Cleaning - Faith (B)",
    "date": "2026-07-04",
    "endDate": null,
    "allDay": true,
@@ -4135,7 +4135,7 @@
   },
   {
    "id": "c_KDIG2073481384",
-   "title": "Cooking - Light (S)",
+   "title": "Cooking - Love (S)",
    "date": "2026-07-11",
    "endDate": null,
    "allDay": true,
@@ -4152,7 +4152,7 @@
   },
   {
    "id": "c_KDIG2073509637",
-   "title": "Cleaning - Light (B)",
+   "title": "Cleaning - Love (B)",
    "date": "2026-07-11",
    "endDate": null,
    "allDay": true,
@@ -4407,7 +4407,7 @@
   },
   {
    "id": "c_KDIG2073480240",
-   "title": "Cooking - Light (B)",
+   "title": "Cooking - Love (B)",
    "date": "2026-07-25",
    "endDate": null,
    "allDay": true,
@@ -4424,7 +4424,7 @@
   },
   {
    "id": "c_KDIG2073504847",
-   "title": "Cleaning - Light (S)",
+   "title": "Cleaning - Love (S)",
    "date": "2026-07-25",
    "endDate": null,
    "allDay": true,
@@ -4560,7 +4560,7 @@
   },
   {
    "id": "c_KDIG2073496447",
-   "title": "Cooking - Salt (B)",
+   "title": "Cooking - Faith (B)",
    "date": "2026-08-01",
    "endDate": null,
    "allDay": true,
@@ -4577,7 +4577,7 @@
   },
   {
    "id": "c_KDIG2073536313",
-   "title": "Cleaning - Salt (S)",
+   "title": "Cleaning - Faith (S)",
    "date": "2026-08-01",
    "endDate": null,
    "allDay": true,
@@ -4730,7 +4730,7 @@
   },
   {
    "id": "c_KDIG2073489970",
-   "title": "Cooking - Salt (S)",
+   "title": "Cooking - Faith (S)",
    "date": "2026-08-08",
    "endDate": null,
    "allDay": true,
@@ -4747,7 +4747,7 @@
   },
   {
    "id": "c_KDIG2073521396",
-   "title": "Cleaning - Salt (B)",
+   "title": "Cleaning - Faith (B)",
    "date": "2026-08-08",
    "endDate": null,
    "allDay": true,
@@ -5376,7 +5376,7 @@
   },
   {
    "id": "c_KDIG2073481385",
-   "title": "Cooking - Light (S)",
+   "title": "Cooking - Love (S)",
    "date": "2026-09-12",
    "endDate": null,
    "allDay": true,
@@ -5393,7 +5393,7 @@
   },
   {
    "id": "c_KDIG2073509638",
-   "title": "Cleaning - Light (B)",
+   "title": "Cleaning - Love (B)",
    "date": "2026-09-12",
    "endDate": null,
    "allDay": true,
@@ -5512,7 +5512,7 @@
   },
   {
    "id": "c_KDIG2073480241",
-   "title": "Cooking - Light (B)",
+   "title": "Cooking - Love (B)",
    "date": "2026-09-19",
    "endDate": null,
    "allDay": true,
@@ -5529,7 +5529,7 @@
   },
   {
    "id": "c_KDIG2073504848",
-   "title": "Cleaning - Light (S)",
+   "title": "Cleaning - Love (S)",
    "date": "2026-09-19",
    "endDate": null,
    "allDay": true,
@@ -5631,7 +5631,7 @@
   },
   {
    "id": "c_KDIG2073496448",
-   "title": "Cooking - Salt (B)",
+   "title": "Cooking - Faith (B)",
    "date": "2026-09-26",
    "endDate": null,
    "allDay": true,
@@ -5648,7 +5648,7 @@
   },
   {
    "id": "c_KDIG2073536314",
-   "title": "Cleaning - Salt (S)",
+   "title": "Cleaning - Faith (S)",
    "date": "2026-09-26",
    "endDate": null,
    "allDay": true,
@@ -5818,7 +5818,7 @@
   },
   {
    "id": "c_KDIG2073489972",
-   "title": "Cooking - Salt (S)",
+   "title": "Cooking - Faith (S)",
    "date": "2026-10-03",
    "endDate": null,
    "allDay": true,
@@ -5835,7 +5835,7 @@
   },
   {
    "id": "c_KDIG2073521397",
-   "title": "Cleaning - Salt (B)",
+   "title": "Cleaning - Faith (B)",
    "date": "2026-10-03",
    "endDate": null,
    "allDay": true,
@@ -6005,7 +6005,7 @@
   },
   {
    "id": "c_KDIG2073481386",
-   "title": "Cooking - Light (S)",
+   "title": "Cooking - Love (S)",
    "date": "2026-10-10",
    "endDate": null,
    "allDay": true,
@@ -6022,7 +6022,7 @@
   },
   {
    "id": "c_KDIG2073509639",
-   "title": "Cleaning - Light (B)",
+   "title": "Cleaning - Love (B)",
    "date": "2026-10-10",
    "endDate": null,
    "allDay": true,
@@ -6821,7 +6821,7 @@
   },
   {
    "id": "c_KDIG2073480242",
-   "title": "Cooking - Light (B)",
+   "title": "Cooking - Love (B)",
    "date": "2026-11-14",
    "endDate": null,
    "allDay": true,
@@ -6838,7 +6838,7 @@
   },
   {
    "id": "c_KDIG2073504849",
-   "title": "Cleaning - Light (S)",
+   "title": "Cleaning - Love (S)",
    "date": "2026-11-14",
    "endDate": null,
    "allDay": true,
@@ -6991,7 +6991,7 @@
   },
   {
    "id": "c_KDIG2073496449",
-   "title": "Cooking - Salt (B)",
+   "title": "Cooking - Faith (B)",
    "date": "2026-11-21",
    "endDate": null,
    "allDay": true,
@@ -7008,7 +7008,7 @@
   },
   {
    "id": "c_KDIG2073536315",
-   "title": "Cleaning - Salt (S)",
+   "title": "Cleaning - Faith (S)",
    "date": "2026-11-21",
    "endDate": null,
    "allDay": true,
@@ -7246,7 +7246,7 @@
   },
   {
    "id": "c_KDIG2073489974",
-   "title": "Cooking - Salt (S)",
+   "title": "Cooking - Faith (S)",
    "date": "2026-12-05",
    "endDate": null,
    "allDay": true,
@@ -7263,7 +7263,7 @@
   },
   {
    "id": "c_KDIG2073521398",
-   "title": "Cleaning - Salt (B)",
+   "title": "Cleaning - Faith (B)",
    "date": "2026-12-05",
    "endDate": null,
    "allDay": true,
@@ -7620,7 +7620,7 @@
   },
   {
    "id": "c_KDIG4621951275",
-   "title": "Cooking - Light (S)",
+   "title": "Cooking - Love (S)",
    "date": "2026-12-26",
    "endDate": null,
    "allDay": true,
@@ -7637,7 +7637,7 @@
   },
   {
    "id": "c_KDIG4621963554",
-   "title": "Cleaning - Light (B)",
+   "title": "Cleaning - Love (B)",
    "date": "2026-12-26",
    "endDate": null,
    "allDay": true,
