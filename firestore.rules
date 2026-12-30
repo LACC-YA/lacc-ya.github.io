@@ -60,6 +60,27 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Bible reading progress, one record per member: progress/<their sign-in id> = { name, done, updatedAt }.
+    // A member (signed in with Google) reads, writes and deletes only their own. Only the owner reads everyone's.
+    // Saving progress gives no calendar access: nothing above looks at this collection.
+    function isMember(uid) {
+      return signedIn() && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == "google.com";
+    }
+    function validProgress() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'done', 'updatedAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && (!('done' in d) || (d.done is map && d.done.size() <= 800))
+        && (!('updatedAt' in d) || d.updatedAt is timestamp); // the phone's clock: no limit, so a wrong clock can't block saving
+    }
+    match /progress/{uid} {
+      allow get: if isMember(uid) || isOwner();
+      allow list: if isOwner();
+      allow create, update: if isMember(uid) && validProgress();
+      allow delete: if isMember(uid);
+    }
+
     // Everything else is locked.
     match /{document=**} {
       allow read, write: if false;
