@@ -2106,6 +2106,8 @@ function printWeek() {
   document.body.classList.add("print-week");
   addEventListener("afterprint", () => document.body.classList.remove("print-week"), { once: true });
   $("#printArea").replaceChildren(
+    // the faint logo behind the sheet: a real image, so it prints even with "Background graphics" off
+    el("img", { class: "pwm", src: "logo.svg", alt: "" }),
     el("header", { class: "topbar ptop" },
       el("div", { class: "brand" }, el("img", { class: "logo", src: "logo.svg", alt: "" }),
         el("div", {}, el("h1", { text: "LA Central Young Adult" }), el("span", { class: "sub", text: "This week" }))),
@@ -2114,14 +2116,14 @@ function printWeek() {
   printNow();
 }
 function printNow() {
-  const img = $("#printArea .logo");
+  const waiting = [...$("#printArea").querySelectorAll("img")].filter(i => !i.complete);
   // the printout is always light: switch the page to light while printing, then put the theme back
   const go = () => {
     const root = document.documentElement, was = root.dataset.theme;
     if (was === "dark") { root.dataset.theme = "light"; addEventListener("afterprint", () => { root.dataset.theme = was; }, { once: true }); }
     window.print();
   };
-  img.complete ? go() : (img.onload = img.onerror = go);
+  waiting.length ? Promise.all(waiting.map(i => new Promise(done => { i.onload = i.onerror = done; }))).then(go) : go();
 }
 
 function shift(n) {
