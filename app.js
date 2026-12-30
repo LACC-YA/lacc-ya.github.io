@@ -316,7 +316,7 @@ function sampleEvents() {
 
 let store;
 
-// ---------- Plans tab: Bible reading plan + Saturday translation + Sunday duties (dishes and cleaning) ----------
+// ---------- Plans tab: Bible reading plan + Saturday duties (translation, cooking and cleaning) + Sunday duties (dishes and cleaning) ----------
 // reading-plan.json: { "title": "...", "days": { "2027-01-01": "Genesis 1–3", ... } }  (added once the list is ready)
 let readingPlan = null;
 fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || state.view === "reading" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {});
@@ -388,10 +388,11 @@ const shownTitle = ev => isSunClean(ev) && sunCleanName(ev) ? "Cleaning: " + sun
 // "order" is the usual rotation. Retreat and seminar weeks hold that word instead of a name and show in gray.
 let satTranslation = null;
 fetch("saturday-translation.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { satTranslation = j; saveCache(); if (state.view === "plans" || state.view === "home") render(); } }).catch(() => {});
-function translatorName(ds) {
-  const n = satTranslation?.days?.[ds] || "";
-  return el("span", { class: "pval" + (!n || /retreat|seminar|joint|fellowship|tbd/i.test(n) ? " muted" : ""), text: n || "Not assigned yet" });
-}
+const noTranslator = n => /retreat|seminar|joint|fellowship|tbd/i.test(n);
+// Saturday cooking and cleaning teams: the calendar's own items, "Cooking - Light (B)" reads "Light Brothers"
+const isCooking = ev => /^\s*(sat(urday)?\s*)?cooking\b/i.test(ev.title || ""), isSatClean = ev => /^\s*(sat(urday)?\s*)?cleaning\b/i.test(ev.title || "");
+const teamName = ev => (ev.title.replace(/^\s*(sat(urday)?\s*)?(cooking|cleaning)\s*[:\-–—]?\s*/i, "") || ev.who || "")
+  .replace(/\(\s*s\s*\)/gi, "Sisters").replace(/\(\s*b\s*\)/gi, "Brothers").trim();
 // both Sunday duties for one date: { dish: { items, text }, clean: { items, text } }
 function sundayDuties(ds) {
   const on = f => state.events.filter(ev => f(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
@@ -399,18 +400,31 @@ function sundayDuties(ds) {
   return { dish: { items: dish, text: dish.map(dishName).join(", ") || (sundayCleaning?.dishes?.[ds] || "") }, // the file only names the weeks with no dish duty
            clean: { items: clean, text: clean.length ? clean.map(sunCleanName).join(", ") : (sundayCleaning?.days?.[ds] || "") } };
 }
-// one Sunday's two duties as labelled lines; a line opens its calendar item, or lets an editor assign dish duty
+// one duty as a labelled line; it opens its calendar item, or lets an editor assign it
+function dutyLine(label, part, forPrint, assign) {
+  const open = !forPrint && part.items.length ? () => openEvent(part.items[0]) : !forPrint && assign && isEditor() ? assign : null;
+  return el(open ? "button" : "div", { class: "pduty", onclick: open },
+    el("span", { class: "plab", text: label }),
+    el("span", { class: "pname" + (part.text && !part.muted ? "" : " muted"), text: part.text || (open && !part.items.length ? "＋ Assign" : "Not assigned yet") }));
+}
+// one Sunday's two duties
 function dutyLines(ds, forPrint = false) {
   const d = sundayDuties(ds);
-  const line = (label, part, assign) => {
-    const open = !forPrint && part.items.length ? () => openEvent(part.items[0]) : !forPrint && assign && isEditor() ? assign : null;
-    return el(open ? "button" : "div", { class: "pduty", onclick: open },
-      el("span", { class: "plab", text: label }),
-      el("span", { class: "pname" + (part.text ? "" : " muted"), text: part.text || (open && !part.items.length ? "＋ Assign" : "Not assigned yet") }));
-  };
   return el("div", { class: "pduties" },
-    line("Dishes", d.dish, () => openForm({ date: ds, title: "Dish: ", kind: "duty", category: "Details" })),
-    line("Cleaning", d.clean, null));
+    dutyLine("Dishes", d.dish, forPrint, () => openForm({ date: ds, title: "Dish: ", kind: "duty", category: "Details" })),
+    dutyLine("Cleaning", d.clean, forPrint));
+}
+// one Saturday's three duties; a retreat or seminar week with no team on the calendar just says so
+function satLines(ds, forPrint = false) {
+  const who = satTranslation?.days?.[ds] || "", off = noTranslator(who);
+  const team = f => { const items = state.events.filter(ev => f(ev) && ev.date <= ds && (ev.endDate || ev.date) >= ds);
+    return { items, text: items.map(teamName).join(", ") }; };
+  const cook = team(isCooking), clean = team(isSatClean);
+  if (off && !cook.items.length && !clean.items.length) return el("span", { class: "pval muted", text: who });
+  return el("div", { class: "pduties" },
+    dutyLine("Translation", { items: [], text: who, muted: off }, forPrint),
+    dutyLine("Cooking", cook, forPrint),
+    dutyLine("Cleaning", clean, forPrint));
 }
 // keep each Plans card's scroll position while the page redraws; the first time, scroll to today
 const plansScroll = {};
@@ -481,10 +495,10 @@ function homeView(forPrint = false) {
     readingPlan ? el("div", { class: "prows" }, readDays().map(d => el("div", { class: "prow" + (forPrint ? "" : " read-row") + (d === today ? " now" : "") + (d < today ? " past" : "") },
       el("span", { class: "pdate", text: forPrint ? fmtDateShort(d) : d === today ? "Today" : d < today ? "Yesterday" : fmtDateShort(d) }), forPrint ? el("span", { class: "pval", text: readingFor(d) }) : readTicks(d, "pval"))))
       : el("p", { class: "empty", text: "The reading plan will show here once it's added." }));
-  // this Saturday's translator
+  // Saturday duties (translation, cooking and cleaning) this Saturday
   const nextSat = forPrint ? days[5] : ymd(addDays(t0, 6 - t0.getDay()));
-  const sat = card("Saturday translation", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now" },
-    el("span", { class: "pdate", text: (nextSat === today && !forPrint ? "Today" : fmtDateShort(nextSat)) }), translatorName(nextSat))));
+  const sat = card("Saturday duties", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now duty-row" },
+    el("span", { class: "pdate", text: (nextSat === today && !forPrint ? "Today" : fmtDateShort(nextSat)) }), satLines(nextSat, forPrint))));
   sat.classList.add("sat-card");
   // Sunday duties (dishes + cleaning) this Sunday
   const dish = card("Sunday duties", go("plans"), el("div", { class: "prows" }, el("div", { class: "prow now duty-row" },
@@ -508,17 +522,17 @@ function plansView() {
     rcard.append(oneTabStop(box));
   }
   rcard.classList.add("read-card");
-  // Saturday translation: the usual order, then every Saturday, opening at the next one
-  const tcard = el("section", { class: "pcard sat-card" }, el("h2", { text: "Saturday translation" }));
+  // Saturday duties: the usual order of translators, then every Saturday, opening at the next one
+  const tcard = el("section", { class: "pcard sat-card" }, el("h2", { text: "Saturday duties" }));
   const sats = Object.keys(satTranslation?.days || {}).sort();
-  if (!sats.length) tcard.append(el("p", { class: "empty", text: "The translation schedule will show here once it's added." }));
+  if (!sats.length) tcard.append(el("p", { class: "empty", text: "The Saturday duties will show here once it's added." }));
   else {
-    if (satTranslation.order?.length) tcard.append(el("p", { class: "porder" }, el("span", { class: "plab", text: "Order" }), " " + satTranslation.order.join("\u00a0→ ")));
+    if (satTranslation.order?.length) tcard.append(el("p", { class: "porder" }, el("span", { class: "plab", text: "Translation order" }), " " + satTranslation.order.join("\u00a0→ ")));
     const nextSat = sats.find(ds => ds >= today);
     let year = today.slice(0, 4);
     tcard.append(scrollBox("sat", sats.map(ds => { const next = ds === nextSat, newYear = !ds.startsWith(year); year = ds.slice(0, 4);
-      return el("div", { class: "prow" + (next ? " now" : "") + (ds < today ? " past" : "") },
-        el("span", { class: "pdate", text: fmtDateShort(ds) + (newYear ? ", " + year : "") + (next ? (ds === today ? " · Today" : " · Next") : "") }), translatorName(ds)); })));
+      return el("div", { class: "prow duty-row" + (next ? " now" : "") + (ds < today ? " past" : "") },
+        el("span", { class: "pdate", text: fmtDateShort(ds) + (newYear ? ", " + year : "") + (next ? (ds === today ? " · Today" : " · Next") : "") }), satLines(ds)); })));
   }
   // Sunday duties: dish duty (the calendar's "Dish: ..." items) and cleaning (sunday-cleaning.json / "Sun cleaning: ..." items)
   const dcard = el("section", { class: "pcard duties-card" }, el("h2", { text: "Sunday duties" }));
@@ -2094,7 +2108,7 @@ function buildPrint() {
     printKey());
   printNow();
 }
-// print the Home tab for this Monday to Sunday: Bible reading, events, memory verses, Saturday translation and Sunday duties
+// print the Home tab for this Monday to Sunday: Bible reading, events, memory verses, Saturday duties and Sunday duties
 function printWeek() {
   forceLight = true;
   let home;

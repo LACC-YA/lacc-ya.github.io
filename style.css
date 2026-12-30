@@ -859,8 +859,8 @@ html.try-home .views:has([data-view="reading"].on)::before { transform: translat
 html.try-home .views:has([data-view="month"].on)::before { transform: translateX(200%); }
 html.try-home .views:has([data-view="plans"].on)::before { transform: translateX(300%); }
 @media (max-width: 640px) { html.try-home .views .seg { min-width: 0; padding-inline: 10px; } }
-/* Home: Bible reading across the top, then the coming week beside the memory verse, then Sunday duties beside Saturday translation.
-   Phones, one under the other: reading → coming up → memory verse → Saturday translation → Sunday duties */
+/* Home: Bible reading across the top, then the coming week beside the memory verse, then Sunday duties beside Saturday duties.
+   Phones, one under the other: reading → coming up → memory verse → Saturday duties → Sunday duties */
 .home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; }
 .home .read-top, .home .duo, .home:not(:has(.verse-card)) .sched-card { grid-column: 1 / -1; }
 .duo { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } /* always the same size, whatever is in them */
@@ -989,8 +989,9 @@ html.try-home .views::before { width: calc(25% - 1px); }
   html .print-area .phome .hev { grid-template-columns: 8px 56px minmax(0, 1fr); grid-template-rows: none; gap: 6px; padding: 2px 4px; align-items: start; line-height: 1.3; }
   html .print-area .phome .hev .hsw { grid-row: auto; width: 8px; height: 8px; margin-top: 5px; }
   .print-area .phome .hev .ht { line-height: 17px; }
-  .print-area .phome .duo .prow { grid-template-columns: 6.2em minmax(0, 1fr); gap: 8px; }
-  .print-area .phome .duo .pduty { grid-template-columns: 4.6em minmax(0, 1fr); gap: 6px; }
+  .print-area .phome .duo .prow { grid-template-columns: 5.4em minmax(0, 1fr); gap: 6px; }
+  html .print-area .phome .hev :is(.ht, .hn) { grid-column: auto; } /* the narrow-screen layout would put names under the times */
+  .print-area .phome .duo .pduty { grid-template-columns: 5.4em minmax(0, 1fr); gap: 6px; }
   /* the fullest weeks (printWeek adds .tight): slightly smaller verses and spacing */
   .print-area .phome.tight { gap: 8px; }
   .print-area .phome.tight .pcard { padding: 10px 12px; }
@@ -1054,7 +1055,7 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .pduty .plab { color: var(--muted); font-size: 13px; }
 .pduty .pname { font-weight: 600; overflow-wrap: anywhere; } .pduty .pname.muted { font-weight: 500; color: var(--muted); }
 .prow.duty-row { align-items: start; }
-.duo .prow.duty-row { align-items: center; } .duo .duty-row .pdate { padding-top: 0; } /* Upcoming and its printout: in the middle of the box, like Saturday translation beside it */
+.duo .prow.duty-row { align-items: center; } .duo .duty-row .pdate { padding-top: 0; } /* Upcoming and its printout: in the middle of the box */
 /* Plans: shorter cards that scroll through the whole year */
 .plans .prow { min-height: 38px; padding: 6px 10px; }
 .pscroll { position: relative; max-height: 420px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; margin-right: -4px;
@@ -1077,10 +1078,9 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 
 /* Plans: memory verses, one row per week, across the full width under the other two lists */
 .plans .verses-card { grid-column: 1 / -1; }
-@media (max-width: 760px) { .plans .sat-card, .plans .duties-card { order: 1; } } /* phones: reading → memory verses → Saturday translation → Sunday duties */
-/* Plans: Saturday translation. On wide screens it sits above Sunday duties, with the reading list beside both */
+@media (max-width: 760px) { .plans .sat-card, .plans .duties-card { order: 1; } } /* phones: reading → memory verses → Saturday duties → Sunday duties */
+/* Plans: Saturday duties. On wide screens it sits above Sunday duties, with the reading list beside both */
 .porder { margin: -4px 0 8px; font-size: 14px; line-height: 1.5; font-weight: 600; text-wrap: balance; }
-.sat-card .prow { align-items: center; } .sat-card .prow .pdate { padding-top: 0; }
 .sat-card .pval.muted { font-size: inherit; }
 .sat-card .pscroll { padding-top: 8px; } /* the first row clears the fade at the top */
 .porder .plab { color: var(--muted); font-weight: 500; margin-right: 4px; }
@@ -1088,8 +1088,8 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
   .plans { grid-template-rows: auto 1fr; }
   .plans .read-card { grid-row: 1 / span 2; align-self: stretch; }
   .plans .read-card .pscroll { max-height: 600px; }
-  .plans .sat-card .pscroll { max-height: 200px; }
-  .plans .duties-card .pscroll { max-height: 300px; }
+  .plans .sat-card .pscroll { max-height: 250px; }
+  .plans .duties-card .pscroll { max-height: 250px; }
 }
 .verse-row .pval { font-weight: 500; }
 .verse-row .vref { font-weight: 700; }
@@ -1305,3 +1305,6 @@ html[data-theme="dark"] .rd-book { background: linear-gradient(to right, rgba(58
     left: calc(50% - var(--w) * 16.8 / 40); top: calc(5.1in - var(--w) * 21.1 / 40); }
   html .print-area .phome .pcard { background: transparent !important; } /* so the logo shows through */
 }
+
+/* phones: a slimmer date column, so "Light Brothers" stays on one line */
+@media (max-width: 760px) { :is(.sat-card, .dish-card, .duties-card) .prow.duty-row { grid-template-columns: 6.6em minmax(0, 1fr); } }
