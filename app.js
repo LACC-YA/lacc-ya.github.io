@@ -2387,6 +2387,31 @@ document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (SM
   };
   m.addEventListener("touchend", end); m.addEventListener("touchcancel", end);
 })();
+// Two-finger sideways swipe on a trackpad (the desktop app and browsers) moves between tabs, one tab per swipe.
+(() => {
+  let sum = 0, used = false, quiet = 0;
+  // something under the pointer that can still scroll sideways keeps the swipe
+  const scrollsX = (n, dx) => {
+    for (; n instanceof Element && n !== document.documentElement; n = n.parentElement) {
+      const room = n.scrollWidth - n.clientWidth;
+      if (room > 1 && /auto|scroll/.test(getComputedStyle(n).overflowX) && (dx < 0 ? n.scrollLeft > 0 : n.scrollLeft < room - 1)) return true;
+    }
+    return false;
+  };
+  addEventListener("wheel", e => {
+    if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return; // zooming, or scrolling up and down
+    if (dlg.open || document.body.classList.contains("dragging") || e.target.closest?.("input, textarea, select, .ddpanel, dialog") || scrollsX(e.target, e.deltaX)) return;
+    e.preventDefault(); // so the same swipe doesn't also go back or forward a page
+    clearTimeout(quiet);
+    quiet = setTimeout(() => { sum = 0; used = false; }, 180); // the swipe, and its coasting, has ended
+    if (used) return;
+    sum += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
+    if (Math.abs(sum) < 60) return;
+    used = true;
+    const tabs = tabsShown(), next = tabs[tabs.indexOf(state.view) + (sum > 0 ? 1 : -1)];
+    if (next) switchView(next);
+  }, { passive: false });
+})();
 document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
 document.addEventListener("keydown", e => {
   if (dlg.open || /input|textarea|select/i.test(e.target.tagName)) return;
@@ -2425,7 +2450,7 @@ function loadChurch() {
 }
 
 (async function start() {
-  if (OFFLINE) { try { off = await import("./offline.js?v=1798574429"); off.registerWorker(); } catch {} }
+  if (OFFLINE) { try { off = await import("./offline.js?v=1798800000"); off.registerWorker(); } catch {} }
   const cached = SMOOTH && !DEMO && showCache();
   const lastServer = cached ? state.ownEvents : []; // what the server had last time, without changes still waiting on this phone
   state.ownEvents = (off ? off.overlay(state.ownEvents) : state.ownEvents).map(newNames);
