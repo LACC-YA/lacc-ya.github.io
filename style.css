@@ -766,9 +766,9 @@ html { overflow-x: clip; }
 /* the Month / List pill slides too */
 .views { position: relative; isolation: isolate; }
 .views::before { content: ""; position: absolute; z-index: -1; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 999px;
-  background: var(--brand); transition: transform 300ms var(--ease-out); }
+  background: var(--brand); transition: transform 200ms var(--ease-out); }
 html[data-theme="dark"] .views::before { background: rgba(58,166,230,.45); }
-.views .seg { flex: 1 1 0; min-width: 64px; justify-content: center; transition: color 200ms; }
+.views .seg { flex: 1 1 0; min-width: 64px; justify-content: center; transition: color 150ms; }
 .views .seg.on, html[data-theme="dark"] .views .seg.on { background: transparent !important; }
 @media (prefers-reduced-motion: reduce) { .views::before { transition: none; } }
 
@@ -1063,6 +1063,11 @@ button.pduty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .print-area .pscroll { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .pscroll > * { flex-shrink: 0; } /* rows keep their full height inside the scrolling list */
 #main { touch-action: pan-y pinch-zoom; }
+/* Info's year of readings draws only the rows on screen, so the tab opens without a pause (30px per reading) */
+@media (min-width: 1000px) { .plans .read-card .pscroll > :not(.now, .near) { content-visibility: auto; contain-intrinsic-block-size: auto calc(var(--n, 4) * 30px); } } /* rows wrap when narrower */
+@media print { .plans .read-card .pscroll > * { content-visibility: visible !important; } }
+/* an event being dragged stays right under the pointer */
+.drag-ghost { transition: none !important; }
 
 /* Home printout: show whole event names (the on-screen two-line clamp doesn't apply on paper) */
 @media print {

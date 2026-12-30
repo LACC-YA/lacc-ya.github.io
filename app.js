@@ -501,6 +501,7 @@ function plansView() {
     const days = Object.keys(readingPlan.days).sort();
     const box = scrollBox("read", days.map(d => el("div", { class: "prow read-row" + (d === today ? " now" : "") + (d < today ? " past" : "") },
       el("span", { class: "pdate", text: fmtDateShort(d) + (d === today ? " · Today" : "") }), readTicks(d, "pval"))));
+    for (const r of box.children) r.style.setProperty("--n", r.lastChild.childElementCount); // its height, before it's drawn
     rcard.append(oneTabStop(box));
   }
   rcard.classList.add("read-card");
@@ -1033,7 +1034,7 @@ function renderMonthScroll(target) {
     else anchor = firstOf(state.cursor);
   }
   if (!scroller.first || anchor < scroller.first || anchor > scroller.last) {
-    scroller.first = addMonths(anchor, -2); scroller.last = addMonths(anchor, 3);
+    scroller.first = addMonths(anchor, -1); scroller.last = addMonths(anchor, 2);
   }
   rebuild();
   const wrap = el("div", { class: "mscroll" });
@@ -1174,13 +1175,14 @@ function showAgenda(ds, scroll = true) {
   // just make sure the start of the list peeks into view; keep the calendar on screen
   if (scroll) { const over = box.getBoundingClientRect().top - ($(".tabbar").getBoundingClientRect().top - 110); if (over > 0) quickScroll(over); }
 }
-// a short scroll (120ms), quicker than the browser's own smooth scroll
-function quickScroll(dy) {
+// a short scroll (120ms unless told otherwise), quicker than the browser's own smooth scroll
+let scrollRun = 0; // a newer scroll takes over from one still running
+function quickScroll(dy, ms = 120) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollBy(0, dy);
-  const from = scrollY, t0 = performance.now(); let stop = false;
+  const from = scrollY, t0 = performance.now(), run = ++scrollRun; let stop = false;
   const halt = () => { stop = true; };
   addEventListener("touchstart", halt, { once: true, passive: true }); addEventListener("wheel", halt, { once: true, passive: true });
-  const step = now => { if (stop) return; const k = Math.min(1, Math.max(0, (now - t0) / 120)); scrollTo(0, from + dy * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); else { removeEventListener("touchstart", halt); removeEventListener("wheel", halt); } };
+  const step = now => { if (stop || run !== scrollRun) return; const k = Math.min(1, Math.max(0, (now - t0) / ms)); scrollTo(0, from + dy * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); else { removeEventListener("touchstart", halt); removeEventListener("wheel", halt); } };
   requestAnimationFrame(step);
 }
 function restoreAgenda() {
@@ -2131,8 +2133,17 @@ function shift(n) {
 
 function goMonth(m) {
   m = firstOf(m);
-  if (!scroller.first || m < scroller.first || m > scroller.last) { scroller.first = null; renderMonthScroll(m); }
+  const dir = Math.sign(m - firstOf(state.cursor)), was = scrollY;
+  const redraw = !scroller.first || m < scroller.first || m > scroller.last;
+  if (redraw) { scroller.first = null; renderMonthScroll(m); }
   scrollToMonth(m);
+  // glide into place: the whole way to a nearby month, or just the last stretch of a long jump
+  const to = scrollY;
+  let dist = redraw ? dir * 160 : to - was;
+  if (Math.abs(dist) > innerHeight * 1.2) dist = Math.sign(dist) * 160;
+  if (!dist || reduceMotion()) return;
+  scrollTo(0, to - dist);
+  quickScroll(to - scrollY, 200);
 }
 
 // month + year pickers in the toolbar
@@ -2295,7 +2306,7 @@ function slideTo(view) {
   main.after(old.layer);
   scrolls.forEach(([n, t]) => { n.scrollTop = t; });
   showView(view);
-  glide([[old.inner, moveX(0), moveX(-dir * w)], [main, moveX(dir * w), moveX(0)]], 260, () => old.layer.remove());
+  glide([[old.inner, moveX(0), moveX(-dir * w)], [main, moveX(dir * w), moveX(0)]], 200, () => old.layer.remove());
 }
 function smoothSwipe() {
   const main = $("#main");
@@ -2340,10 +2351,10 @@ function smoothSwipe() {
       const P = peek, side = dx < 0 ? 1 : -1, here = moveX(dx), there = moveX(dx + side * w);
       if (go && P.view === next) {
         markTab(next);
-        const time = Math.min(280, Math.max(130, (w - Math.abs(dx)) / Math.max(1.4, Math.abs(speed))));
+        const time = Math.min(220, Math.max(110, (w - Math.abs(dx)) / Math.max(1.8, Math.abs(speed))));
         glide([[main, here, moveX(-side * w)], [P.page, there, moveX(0)]], time, () => { P.layer.remove(); showView(next); });
       } else {
-        glide([[main, here, moveX(0)], [P.page, there, moveX(side * w)]], 200, () => P.layer.remove());
+        glide([[main, here, moveX(0)], [P.page, there, moveX(side * w)]], 170, () => P.layer.remove());
       }
     };
     const handlers = [["touchmove", move], ["touchend", end], ["touchcancel", end]];
@@ -2387,9 +2398,13 @@ document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (SM
   };
   m.addEventListener("touchend", end); m.addEventListener("touchcancel", end);
 })();
-// Two-finger sideways swipe on a trackpad (the desktop app and browsers) moves between tabs, one tab per swipe.
+// Two-finger sideways swipe on a trackpad (the desktop app and browsers): the pages follow your fingers, one tab per swipe.
 (() => {
-  let sum = 0, used = false, quiet = 0;
+  const main = $("#main");
+  let g = null;                  // the swipe being followed: { sum, next, peek }
+  let used = false, quiet = 0;   // used: this swipe has done its job, and what's left is coasting
+  let ax = 0, ay = 0;            // how sideways the movement has been lately
+  let peak = 0, low = 0, way = 0; // the coasting swipe's speed, to tell a new push from the tail of the old one
   // something under the pointer that can still scroll sideways keeps the swipe
   const scrollsX = (n, dx) => {
     for (; n instanceof Element && n !== document.documentElement; n = n.parentElement) {
@@ -2398,18 +2413,67 @@ document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (SM
     }
     return false;
   };
+  const still = () => !SMOOTH || reduceMotion() || !main.animate; // no following: just change tabs
+  const drop = () => { g?.peek?.layer.remove(); g = null; main.style.transform = ""; settle = null; };
+  function follow() {
+    const raw = -g.sum, w = innerWidth, tabs = tabsShown();
+    g.next = tabs[tabs.indexOf(state.view) + (raw < 0 ? 1 : -1)];
+    if (still()) return;
+    if (g.peek && g.peek.view !== g.next) { g.peek.layer.remove(); g.peek = null; }
+    if (g.next && raw && !g.peek) g.peek = makePeek(g.next);
+    const x = Math.max(-w, Math.min(w, g.next ? raw : raw * 0.25)); // resist at the first and last tab
+    main.style.transform = moveX(x);
+    if (g.peek) g.peek.page.style.transform = moveX(x + (raw < 0 ? w : -w));
+    settle = () => { drop(); used = true; }; // a tap or a touch takes over
+  }
+  // let go: finish the move to the next tab, or slide back
+  function release(go) {
+    const { sum, next, peek } = g, w = innerWidth, side = sum > 0 ? 1 : -1;
+    const x = Math.max(-w, Math.min(w, next ? -sum : -sum * 0.25));
+    g = null; used = true; settle = null;
+    if (still()) { if (go) switchView(next); return; }
+    if (go && peek) {
+      markTab(next);
+      glide([[main, moveX(x), moveX(-side * w)], [peek.page, moveX(x + side * w), moveX(0)]], 180, () => { peek.layer.remove(); showView(next); });
+    } else {
+      const moves = [[main, moveX(x), moveX(0)]];
+      if (peek) moves.push([peek.page, moveX(x + side * w), moveX(side * w)]);
+      glide(moves, 160, () => peek?.layer.remove());
+    }
+  }
+  function ended() {
+    if (g) release(!!g.next && Math.abs(g.sum) > 50);
+    used = false; ax = ay = peak = low = 0;
+  }
   addEventListener("wheel", e => {
-    if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return; // zooming, or scrolling up and down
-    if (dlg.open || document.body.classList.contains("dragging") || e.target.closest?.("input, textarea, select, .ddpanel, dialog") || scrollsX(e.target, e.deltaX)) return;
+    if (e.ctrlKey || e.shiftKey) return; // zooming
+    const unit = e.deltaMode === 1 ? 16 : 1, dx = e.deltaX * unit, dy = e.deltaY * unit, size = Math.abs(dx);
+    const sideways = size > Math.abs(dy) * 1.2;
+    if (!g) {
+      if (sideways && (dlg.open || document.body.classList.contains("dragging") || e.target.closest?.("input, textarea, select, .ddpanel, dialog") || scrollsX(e.target, dx))) return;
+      ax = ax * 0.6 + dx; ay = ay * 0.6 + Math.abs(dy);
+      if (!sideways) { clearTimeout(quiet); quiet = setTimeout(ended, 100); return; } // scrolling up and down
+    }
     e.preventDefault(); // so the same swipe doesn't also go back or forward a page
     clearTimeout(quiet);
-    quiet = setTimeout(() => { sum = 0; used = false; }, 180); // the swipe, and its coasting, has ended
-    if (used) return;
-    sum += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
-    if (Math.abs(sum) < 60) return;
-    used = true;
-    const tabs = tabsShown(), next = tabs[tabs.indexOf(state.view) + (sum > 0 ? 1 : -1)];
-    if (next) switchView(next);
+    quiet = setTimeout(ended, 100); // the fingers, and the coasting, have stopped
+    if (used) {
+      const again = (Math.sign(dx) !== way && size > 6) || (low < peak * 0.35 && size > low * 3 + 8);
+      if (!again) { if (size > peak) peak = low = size; else low = Math.min(low, size); return; }
+      used = false; peak = low = 0; ax = dx; ay = Math.abs(dy);
+    }
+    if (size > peak) peak = low = size; else low = Math.min(low, size);
+    if (g) g.sum += dx;
+    else {
+      if (Math.abs(ax) < 6 || Math.abs(ax) < ay * 1.5) return; // not clearly sideways yet
+      if (settle) settle();
+      used = false; // (settle may have been the last swipe's own slide)
+      g = { sum: ax, next: null, peek: null };
+    }
+    way = Math.sign(g.sum);
+    follow();
+    const far = Math.abs(g.sum) >= Math.min(120, innerWidth * 0.18), flick = size > 40 && Math.abs(g.sum) > 60;
+    if (g.next && (far || flick)) release(true);
   }, { passive: false });
 })();
 document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { state.group = b.dataset.group; localStorageSet("group", state.group); render(); });
