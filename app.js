@@ -172,14 +172,13 @@ async function firebaseStore() {
   const auth = fb.getAuth(app);
   const db = fb.getFirestore(app);
   const evCol = fb.collection(db, "events");
+  const { eventFeed, GONE } = await import("./sync.js?v=1799101000"); // starts from a saved copy, to keep database reads low
+  const feed = eventFeed(fb, evCol, "backups/events.json");
   const stamp = () => ({ updatedAt: fb.serverTimestamp(), updatedBy: auth.currentUser?.email || null });
   let unsubEditors = null;
   fb.getRedirectResult(auth).catch(() => {});
   return {
-    subscribe(cb, onErr) {
-      return fb.onSnapshot(evCol, { includeMetadataChanges: SMOOTH }, // so "smooth" hears when the server has answered
-        snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() })), snap.metadata.fromCache), onErr);
-    },
+    subscribe: feed.subscribe,
     onAuth(cb) {
       fb.onAuthStateChanged(auth, u => {
         if (unsubEditors) { unsubEditors(); unsubEditors = null; }
@@ -214,15 +213,21 @@ async function firebaseStore() {
         without: keys => fb.arrayRemove(...keys)
       };
     })(),
-    add: async ev => (await fb.addDoc(evCol, { ...clean(ev), ...stamp() })).id,
+    async add(ev) {
+      const r = fb.doc(evCol);
+      await feed.write([{ id: r.id, data: clean(ev) }], () => fb.setDoc(r, { ...clean(ev), ...stamp() }));
+      return r.id;
+    },
     async addMany(list) {
-      const ids = [];
-      for (let i = 0; i < list.length; i += 400) {
-        const b = fb.writeBatch(db);
-        list.slice(i, i + 400).forEach(ev => { const r = fb.doc(evCol); ids.push(r.id); b.set(r, { ...clean(ev), ...stamp() }); });
-        await b.commit();
-      }
-      return ids;
+      const refs = list.map(() => fb.doc(evCol));
+      await feed.write(list.map((ev, i) => ({ id: refs[i].id, data: clean(ev) })), async () => {
+        for (let i = 0; i < list.length; i += 400) {
+          const b = fb.writeBatch(db);
+          list.slice(i, i + 400).forEach((ev, j) => b.set(refs[i + j], { ...clean(ev), ...stamp() }));
+          await b.commit();
+        }
+      });
+      return refs.map(r => r.id);
     },
     subscribeAnnouncement: cb => fb.onSnapshot(fb.doc(db, "config", "announcement"), s => cb(s.exists() ? s.data() : null, s.metadata.fromCache), () => cb(null)),
     setAnnouncement: data => fb.setDoc(fb.doc(db, "config", "announcement"), { ...data, updatedAt: fb.serverTimestamp(), updatedBy: auth.currentUser?.email || null }),
@@ -231,20 +236,21 @@ async function firebaseStore() {
       const s = await fb.getDocs(fb.query(fb.collection(db, "history"), fb.orderBy("at", "desc"), fb.limit(150)));
       return s.docs.map(d => { const x = d.data(); return { id: d.id, ...x, at: x.at?.toDate ? x.at.toDate() : new Date() }; });
     },
-    async updateMany(pairs) { // [{id, data}]
+    updateMany: pairs => feed.write(pairs.map(p => ({ id: p.id, data: clean(p.data) })), async () => { // [{id, data}]
       for (let i = 0; i < pairs.length; i += 400) {
         const b = fb.writeBatch(db);
         pairs.slice(i, i + 400).forEach(p => b.set(fb.doc(evCol, p.id), { ...clean(p.data), ...stamp() }));
         await b.commit();
       }
-    },
-    async removeMany(ids) {
+    }),
+    // deleted events are overwritten with a marker, not removed, so other people's phones hear about it (see sync.js)
+    removeMany: ids => feed.write(ids.map(id => ({ id, data: null })), async () => {
       for (let i = 0; i < ids.length; i += 400) {
         const b = fb.writeBatch(db);
-        ids.slice(i, i + 400).forEach(id => b.delete(fb.doc(evCol, id)));
+        ids.slice(i, i + 400).forEach(id => b.set(fb.doc(evCol, id), { ...GONE, ...stamp() }));
         await b.commit();
       }
-    },
+    }),
     setEditors: emails => fb.setDoc(fb.doc(db, "config", "editors"), { emails, updatedAt: fb.serverTimestamp() }),
     // Gemini key for type-it-in: editors can read it, only the owner can change it (see firestore.rules)
     subscribeAi: cb => fb.onSnapshot(fb.doc(db, "config", "ai"), s => cb(s.exists() ? s.data() : null), () => cb(null)),
@@ -254,8 +260,8 @@ async function firebaseStore() {
     send: (list, decide) => fb.runTransaction(db, async t => {
       const snaps = await Promise.all(list.map(x => t.get(fb.doc(evCol, x.id))));
       return list.map((x, i) => {
-        const now = snaps[i].exists() ? snaps[i].data() : null, verdict = decide(x, now);
-        if (verdict === "send") { const ref = fb.doc(evCol, x.id); x.data ? t.set(ref, { ...clean(x.data), ...stamp() }) : t.delete(ref); }
+        const now = snaps[i].exists() && !snaps[i].data().gone ? snaps[i].data() : null, verdict = decide(x, now);
+        if (verdict === "send") t.set(fb.doc(evCol, x.id), { ...(x.data ? clean(x.data) : GONE), ...stamp() });
         return { x, now, verdict };
       });
     }),
@@ -2572,14 +2578,16 @@ function loadChurch() {
   if (!cached) loadChurch();
   store.subscribeAnnouncement(a => { state.announcement = a; renderAnnouncement(); });
   let landed = cached; // the remembered copy is already in place, so don't move the page again
+  let slow = null;
   store.subscribe((evs, fromCache) => {
     evs = evs.map(newNames);
     if (SMOOTH && fromCache && state.stale && !off) return; // keep showing the remembered copy until the server answers
     const unchanged = SMOOTH && state.loaded && same(state.ownEvents, evs), wasStale = state.stale;
-    state.ownEvents = evs; state.loaded = true; state.stale = !!off && fromCache; if (!fromCache) state.live = true; saveCache();
+    state.ownEvents = evs; state.loaded = true; state.stale = !!fromCache; if (!fromCache) state.live = true; saveCache();
     if (!off) setStatus(DEMO ? "Demo mode — sample events, nothing is saved." : "");
+    if (!off && fromCache) slow ||= setTimeout(() => { if (state.stale) setStatus("Showing the last saved copy. Editing is off until the calendar can be reached."); }, 8000);
     if (unchanged && !(wasStale && isEditorRole())) return;
     render();
     if (!landed) { landed = true; if (state.view === "plans" || state.view === "home") render(); } },
-    e => setStatus("Couldn't load events (" + (e.code || e.message) + "). Reload to try again."));
+    e => setStatus((state.loaded ? "Showing the last saved copy. Couldn't check for changes (" : "Couldn't load events (") + (e.code || e.message) + "). Reload to try again."));
 })();

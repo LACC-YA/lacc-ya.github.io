@@ -106,14 +106,22 @@ const groupText = (s, names) => {
 const newNames = ev => !ev ? ev : { ...ev, title: groupText(ev.title, namesOn(ev.date)),
   ...(ev.who ? { who: groupText(ev.who, namesOn(ev.date)) } : {}),
   ...(Array.isArray(ev.groups) ? { groups: ev.groups.map(g => NEW_NAME[String(g).toLowerCase()] || g) } : {}) };
+// To keep database reads low, start from the saved copy the site publishes and ask only for what changed since
+// (see sync.js). Deleted events stay in the database as { gone: true } markers, so everyone hears about them.
+const GONE = { title: "Deleted", date: "2000-01-01", groups: [], kind: "event", deleted: true, gone: true };
 async function ownEvents() {
-  const list = []; let token = "";
-  do {
-    const j = await api(`/events?pageSize=300${token ? "&pageToken=" + encodeURIComponent(token) : ""}`);
-    (j.documents || []).forEach(d => list.push(newNames(docOf(d))));
-    token = j.nextPageToken;
-  } while (token);
-  return list;
+  const list = new Map();
+  const saved = await fetch(`${SITE}/backups/events.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const since = saved?.events && saved.asOf;
+  if (since) saved.events.forEach(e => list.set(e.id, newNames(e)));
+  const where = since ? { where: { fieldFilter: { field: { fieldPath: "updatedAt" }, op: "GREATER_THAN", value: { timestampValue: since } } } } : {};
+  const res = await api(":runQuery", { method: "POST", body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "events" }], ...where } }) });
+  for (const { document } of res) {
+    if (!document) continue;
+    const e = docOf(document);
+    e.gone ? list.delete(e.id) : list.set(e.id, newNames(e));
+  }
+  return [...list.values()];
 }
 async function churchEvents() {
   try { const r = await fetch(`${SITE}/church-events.json?t=${Date.now()}`); return r.ok ? ((await r.json()).events || []).map(newNames) : []; }
@@ -121,7 +129,8 @@ async function churchEvents() {
 }
 async function getOwn(id) {
   const r = await fetch(`${DB}/events/${encodeURIComponent(id)}`);
-  return r.ok ? newNames(docOf(await r.json())) : null;
+  const e = r.ok ? docOf(await r.json()) : null;
+  return e && !e.gone ? newNames(e) : null;
 }
 // What the site shows: own events (minus deleted markers) + church events that weren't replaced.
 async function visible() {
@@ -173,8 +182,7 @@ async function commit(label, changes) {
   const base = `projects/${PROJECT}/databases/(default)/documents`;
   const writes = [];
   for (const c of changes) {
-    if (c.type === "remove") writes.push({ delete: `${base}/events/${c.id}` });
-    else writes.push({ update: { name: `${base}/events/${c.id}`, fields: toFields({ ...c.after, updatedBy: email }) },
+    writes.push({ update: { name: `${base}/events/${c.id}`, fields: toFields({ ...(c.type === "remove" ? GONE : c.after), updatedBy: email }) },
       updateTransforms: [{ fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }] });
   }
   writes.push({ update: { name: `${base}/history/${newId()}`, fields: toFields({ label, changes, count: changes.length, by: email }) },

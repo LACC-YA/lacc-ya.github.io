@@ -1,9 +1,11 @@
 // Hourly (from .github/workflows/feeds.yml):
 //   calendar.ics           - subscribe link for Google / Apple / Outlook calendars (same events the site shows)
+//   backups/events.json    - what the page starts from, so opening it costs few database reads (see sync.js)
 //   backups/latest.json    - every event editors saved in Firestore, plus the announcement
 //   backups/YYYY-MM-DD.json - one dated copy per day (kept 90 days)
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
 import { newNames } from "./names.mjs";
+import { loadEvents } from "./saved-events.mjs";
 
 const PROJECT = "lacc-ya-calendar", API_KEY = "AIzaSyAXdWH9ZLdZOnlZHGbVn3HZ3syfKtUrtBc";
 const ROOT = new URL("../", import.meta.url);
@@ -62,20 +64,6 @@ function fsValue(v) {
   return null;
 }
 const base = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
-async function loadCollection(name) {
-  const out = []; let pageToken;
-  do {
-    const u = new URL(`${base}/${name}`);
-    u.searchParams.set("key", API_KEY); u.searchParams.set("pageSize", "300");
-    if (pageToken) u.searchParams.set("pageToken", pageToken);
-    const r = await fetch(u);
-    if (!r.ok) throw new Error(`Firestore read failed: ${r.status} ${await r.text()}`);
-    const j = await r.json();
-    for (const d of j.documents || []) out.push({ id: d.name.split("/").pop(), ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, fsValue(v)])) });
-    pageToken = j.nextPageToken;
-  } while (pageToken);
-  return out;
-}
 async function loadDoc(path) {
   const r = await fetch(`${base}/${path}?key=${API_KEY}`);
   if (!r.ok) return null;
@@ -84,8 +72,12 @@ async function loadDoc(path) {
 }
 
 const feed = f => existsSync(new URL(f, ROOT)) ? (JSON.parse(readFileSync(new URL(f, ROOT), "utf8")).events || []) : [];
+const today = ymd(new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" })));
+const dated = new URL(`backups/${today}.json`, ROOT);
 // OWN_JSON=<file> lets the script run offline for testing
-const own = process.env.OWN_JSON ? JSON.parse(readFileSync(process.env.OWN_JSON, "utf8")) : await loadCollection("events");
+const saved = process.env.OWN_JSON ? null : await loadEvents({ full: !existsSync(dated) }); // read everything once a day
+const own = saved ? saved.events : JSON.parse(readFileSync(process.env.OWN_JSON, "utf8")).filter(e => !e.gone);
+saved?.save();
 const announcement = process.env.OWN_JSON ? null : await loadDoc("config/announcement");
 
 // ---------- backups ----------
@@ -94,9 +86,7 @@ const sortById = a => [...a].sort((x, y) => x.id.localeCompare(y.id));
 const strip = e => { const { updatedAt, ...rest } = e; return rest; }; // keep backups from changing only because of timestamps
 const backup = JSON.stringify({ events: sortById(own).map(strip), announcement: announcement ? strip(announcement) : null }, null, 1) + "\n";
 const latest = new URL("backups/latest.json", ROOT);
-const today = ymd(new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" })));
 if (!existsSync(latest) || readFileSync(latest, "utf8") !== backup) writeFileSync(latest, backup);
-const dated = new URL(`backups/${today}.json`, ROOT);
 if (!existsSync(dated) || readFileSync(dated, "utf8") !== backup) writeFileSync(dated, backup);
 const keepFrom = ymd(addDays(parse(today), -90));
 for (const f of readdirSync(new URL("backups/", ROOT))) if (/^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) < keepFrom) unlinkSync(new URL(`backups/${f}`, ROOT));

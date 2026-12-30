@@ -6,6 +6,7 @@ Shared calendar for LA Central Church YA, Salt and Light. Anyone with the link c
 - Demo with sample data (nothing saved): add `?demo` to the URL
 - Data: Firebase project `lacc-ya-calendar` (Firestore `events` collection; editor list in `config/editors`)
 - Security rules: `firestore.rules`. Paste them into Firebase console → Firestore → Rules → Publish.
+- Database reads: the page starts from `backups/events.json` and only asks Firestore for what changed since (`sync.js`, `scripts/saved-events.mjs`). Anything that writes an event must set `updatedAt`, and deletes overwrite the event with a `gone` marker instead of removing it.
 - `vendor/firebase.js` is the Firebase JS SDK 13.4.0, bundled with esbuild.
 - Church schedule: `church-events.json`, built from the church's calendar.online feed by `scripts/sync-church.mjs`. A GitHub Action (`.github/workflows/sync-church.yml`) refreshes it every morning (only events between FROM and TO at the top of the script — currently all of 2026); run it any time from the Actions tab → "Sync church calendar" → Run workflow. Editors can edit, move or delete church events; those changes are saved as overrides (replaces: <church id>) so the daily sync never undoes them.
 - Subscribe link: `calendar.ics` (rebuilt hourly by `.github/workflows/feeds.yml` / `scripts/build-feeds.mjs`).

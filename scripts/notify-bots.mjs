@@ -16,10 +16,10 @@
 //        DRY_RUN=1 prints instead of sending; NOW=2027-01-05T20:30 fakes the Los Angeles time for tests)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { newNames } from "./names.mjs";
+import { loadEvents } from "./saved-events.mjs";
 import { createHmac } from "node:crypto";
 
 const STATE = process.argv[2] || "state.json";
-const PROJECT = "lacc-ya-calendar", API_KEY = "AIzaSyAXdWH9ZLdZOnlZHGbVn3HZ3syfKtUrtBc";
 const START_2027 = "2027-01-01";
 const BOTS = {
        stephen: { url: "https://signal.openbot.run/v1/webhooks/0f48ae50-8dd9-4a84-af30-d0fc67d33f73", secret: process.env.STEPHEN_SECRET },
@@ -79,36 +79,9 @@ function occurrences(ev, from, to) {
 const isRepeating = ev => !!(ev.repeat && ev.repeat.rule && ev.repeat.rule !== "none");
 
 // ---------- load ----------
-function fsValue(v) {
-  if (!v) return null;
-  if ("stringValue" in v) return v.stringValue;
-  if ("booleanValue" in v) return v.booleanValue;
-  if ("integerValue" in v) return +v.integerValue;
-  if ("doubleValue" in v) return v.doubleValue;
-  if ("nullValue" in v) return null;
-  if ("timestampValue" in v) return v.timestampValue;
-  if ("arrayValue" in v) return (v.arrayValue.values || []).map(fsValue);
-  if ("mapValue" in v) return Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, fsValue(x)]));
-  return null;
-}
-async function loadOwn() {
-  const out = [];
-  let pageToken;
-  do {
-    const u = new URL(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/events`);
-    u.searchParams.set("key", API_KEY); u.searchParams.set("pageSize", "300");
-    if (pageToken) u.searchParams.set("pageToken", pageToken);
-    const r = await fetch(u);
-    if (!r.ok) throw new Error(`Firestore read failed: ${r.status} ${await r.text()}`);
-    const j = await r.json();
-    for (const d of j.documents || []) out.push({ id: d.name.split("/").pop(), ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, fsValue(v)])) });
-    pageToken = j.nextPageToken;
-  } while (pageToken);
-  return out;
-}
 const feedFile = f => existsSync(new URL(f, import.meta.url)) ? (JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8")).events || []) : [];
 const church = feedFile("../church-events.json");
-const own = await loadOwn();
+const own = (await loadEvents()).events;
 const replaced = new Set(own.filter(e => e.replaces).map(e => e.replaces));
 const all = [
   ...church.filter(e => !replaced.has(e.id)),
