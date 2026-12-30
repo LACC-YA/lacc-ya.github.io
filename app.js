@@ -12,6 +12,7 @@ const firebaseConfig = {
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
 import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798574429";
+import { createProgress } from "./progress.js?v=1798700000";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -192,11 +193,25 @@ async function firebaseStore() {
       p.setCustomParameters({ prompt: "select_account" });
       try { await fb.signInWithPopup(auth, p); }
       catch (e) {
+        if (e.code === "auth/popup-closed-by-user") return false;
         if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/cancelled-popup-request"].includes(e.code)) await fb.signInWithRedirect(auth, p);
-        else if (e.code !== "auth/popup-closed-by-user") throw e;
+        else throw e;
       }
     },
     signOut: () => fb.signOut(auth),
+    // Bible reading progress: one record per person, progress/<uid> (see progress.js and firestore.rules)
+    progress: (() => {
+      const ref = uid => fb.doc(db, "progress", uid);
+      return {
+        watch: (uid, cb, onErr) => fb.onSnapshot(ref(uid), { includeMetadataChanges: true }, s => cb(s.data() || null, { fromCache: s.metadata.fromCache, pending: s.metadata.hasPendingWrites }), onErr),
+        merge: (uid, data) => fb.setDoc(ref(uid), data, { merge: true }),
+        update: (uid, data) => fb.updateDoc(ref(uid), data),
+        remove: uid => fb.deleteDoc(ref(uid)),
+        list: async () => (await fb.getDocs(fb.collection(db, "progress"))).docs.map(d => d.data()), // the rules allow this for the owner only
+        union: keys => fb.arrayUnion(...keys),
+        without: keys => fb.arrayRemove(...keys)
+      };
+    })(),
     add: async ev => (await fb.addDoc(evCol, { ...clean(ev), ...stamp() })).id,
     async addMany(list) {
       const ids = [];
@@ -304,13 +319,25 @@ let store;
 let readingPlan = null;
 fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || state.view === "reading" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {});
 const readingFor = ds => readingPlan?.days?.[ds] || null;
-// Checkmarks: which readings this person has marked as read. Kept only on this device (localStorage "yacal.readDone"),
-// as { "2027-01-05": ["genesis 5", ...] }. A mark belongs to a date and its passage, so when the plan file is corrected
-// or replaced, a different passage starts out unmarked.
+// Checkmarks: which readings this person has marked as read, as { "2027-01-05": ["genesis 5", ...] }. A mark belongs to a
+// date and its passage, so when the plan file is corrected or replaced, a different passage starts out unmarked.
+// They're kept on this device (localStorage "yacal.readDone") unless the person turns on saving to their account on the
+// Reading tab (progress.js).
 const readKey = t => t.toLowerCase().replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ").trim();
-function loadMarks() {
+const progress = createProgress({
+  storage: { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v), removeItem: k => localStorage.removeItem(k) },
+  ui: {
+    changed: () => progressChanged(),
+    ask: n => askDeviceMarks(n),
+    deleted: () => toast("Your saved progress was deleted on another device"),
+    failed: e => { toast("Couldn't save progress to your account (" + (e?.code || e?.message) + "). Your checkmarks stay on this device.", true); progressChanged(); }
+  }
+});
+const deviceMarks = () => {
   try { const j = JSON.parse(localStorageGet("readDone") || "{}"); return j && typeof j === "object" && !Array.isArray(j) ? j : {}; } catch { return {}; }
-}
+};
+const savingTo = () => DEMO ? null : progress.activeUid(); // the account whose checkmarks are on screen
+const loadMarks = () => (!DEMO && progress.view()) || deviceMarks();
 let readMarks = loadMarks();
 const isRead = (ds, text) => Array.isArray(readMarks[ds]) && readMarks[ds].includes(readKey(text));
 // one round tick per reading of the day; the whole line is the button
@@ -325,18 +352,23 @@ function showMarks() {
 }
 function toggleRead(ds, text) {
   const was = isRead(ds, text), k = readKey(text);
-  const all = loadMarks(), day = (Array.isArray(all[ds]) ? all[ds] : []).filter(x => x !== k); // read again first: another tab may have added marks
-  if (!was) day.push(k);
-  if (day.length) all[ds] = day; else delete all[ds];
-  try { localStorage.setItem("yacal.readDone", JSON.stringify(all)); } catch { toast("Couldn't save the checkmark on this device", true); return; }
-  readMarks = all;
+  try {
+    if (savingTo()) progress.mark(ds, k, !was);
+    else {
+      const all = deviceMarks(), day = (Array.isArray(all[ds]) ? all[ds] : []).filter(x => x !== k); // read again first: another tab may have added marks
+      if (!was) day.push(k);
+      if (day.length) all[ds] = day; else delete all[ds];
+      localStorage.setItem("yacal.readDone", JSON.stringify(all));
+    }
+  } catch { toast("Couldn't save the checkmark on this device", true); return; }
+  readMarks = loadMarks();
   showMarks();
   // ask the browser not to clear it when space runs low (Firefox would show a question, so not there)
   if (!was && !/firefox/i.test(navigator.userAgent)) try { navigator.storage?.persist?.().catch(() => {}); } catch {}
 }
 document.addEventListener("click", e => { const b = e.target.closest?.(".rtick"); if (b) toggleRead(b.dataset.read, b.textContent); });
 const rereadMarks = () => { readMarks = loadMarks(); showMarks(); if (state.view === "reading") drawReading(); };
-addEventListener("storage", e => { if (e.key === "yacal.readDone" || e.key === null) rereadMarks(); });
+addEventListener("storage", e => { if (e.key === "yacal.readDone" || e.key === null) rereadMarks(); else if (e.key?.startsWith("yacal.progress.")) progressChanged(); });
 addEventListener("pageshow", e => { if (e.persisted) rereadMarks(); });
 const isDish = ev => /^\s*dish\b/i.test(ev.title || "");
 const dishName = ev => (ev.who || ev.title.replace(/^\s*dish\s*[:\-–]?\s*/i, "")).trim();
@@ -577,7 +609,7 @@ function readingStats() {
     fullDays: days.filter(full).length, run, throughToday, books };
 }
 function readingView() {
-  const today = todayStr(), plan = readingPlan;
+  const today = todayStr(), plan = readingPlan, mine = savingTo();
   const card = (cls, title, more, ...body) => el("section", { class: "pcard " + cls }, el("div", { class: "pchead" }, el("h2", { text: title }), more), ...body);
   if (!plan) {
     const wait = el("div", { class: "reading" }, card("rd-next", "Up next", null, el("p", { class: "empty", text: "The reading plan will show here once it's added." })));
@@ -630,8 +662,9 @@ function readingView() {
   const pct = el("b", {}), of = el("span", {}), fill = el("i", { class: "rd-fill" }), mark = el("i", { class: "rd-mark" }), pace = el("p", { class: "rd-pace" });
   const meter = el("div", { class: "rd-meter", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": S0.total, "aria-label": "Readings done in the " + S0.year + " plan" }, fill, mark);
   const tiles = el("dl", { class: "rd-tiles" });
+  const acct = progressBox();
   const prog = card("rd-prog", S0.year + " so far", null, el("div", { class: "rd-big" }, pct, of), meter, pace, tiles,
-    el("p", { class: "rd-note", text: `Counted from the checkmarks on this device, for the ${S0.year} plan.` }));
+    el("p", { class: "rd-note", text: `Counted from the checkmarks ${mine ? "saved to your account" : "on this device"}, for the ${S0.year} plan.` }), acct);
   // Day by day: a small calendar for each month
   const months = el("div", { class: "rd-months" });
   const key = (cls, text) => el("span", {}, el("i", { class: "rd-cell " + cls }), text);
@@ -642,6 +675,7 @@ function readingView() {
   const root = el("div", { class: "reading" }, next, prog, catchUp, books, year); // the order on phones; wider screens place the cards in style.css
 
   root.refresh = () => {
+    acct.update();
     const S = readingStats(), set = (n, t) => { if (n.textContent !== t) n.textContent = t; };
     // the line on top of Up next
     const open = ds => readingFor(ds).split("\n").filter(t => t.trim() && !isRead(ds, t));
@@ -687,7 +721,7 @@ function readingView() {
           list.map(b => el("span", { class: "rd-book" + (b.done === b.total ? " all" : ""), style: `--p:${b.done / b.total * 100}%`, title: `${b.name}: ${b.done} of ${count(b.total, "chapter")}`, text: b.abbr })))] : []; }),
       now.length ? el("p", { class: "rd-now" }, el("span", { class: "plab", text: "Under way: " }), now.slice(0, 8).map(b => `${b.name} ${b.done}/${b.total}`).join(", ") + (now.length > 8 ? ` and ${now.length - 8} more` : "")) : "");
   };
-  root.current = () => readingPlan === plan && todayStr() === today;
+  root.current = () => readingPlan === plan && todayStr() === today && savingTo() === mine;
   // someone looking at another day in Up next stays on it when the tab is drawn again. On a new day the list goes to the new today,
   // unless they were scrolling it just now
   root.place = () => { const rows = !list || !moved || (todayStr() !== today && Date.now() - moved > 120000) ? [] : [...list.children], top = rows.find(r => r.offsetTop + r.offsetHeight > list.scrollTop + 26);
@@ -715,6 +749,125 @@ setInterval(followDay, 20000);
 document.addEventListener("visibilitychange", followDay);
 addEventListener("pageshow", followDay);
 addEventListener("focus", followDay);
+
+// ---------- saving reading progress to an account (optional; the syncing is in progress.js) ----------
+// The button stays off until reading-signin.json says {"on": true}: publish firestore.rules first. ?try=progress shows it early.
+let signInOn = TRY.has("progress");
+fetch("reading-signin.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j?.on === true) { signInOn = true; progressChanged(); } }).catch(() => {});
+// Signing in starts saving only when the person asked for that here, so an editor who signs in for the calendar isn't
+// switched over. The note survives the page reload of a redirect sign-in.
+const WANT = "yacal.progress.want";
+const wanted = () => { try { return Date.now() - Number(sessionStorage.getItem(WANT)) < 600000; } catch { return false; } };
+const want = on => { try { on ? sessionStorage.setItem(WANT, String(Date.now())) : sessionStorage.removeItem(WANT); } catch {} };
+function progressChanged() {
+  readMarks = loadMarks();
+  const shown = document.querySelector("#main > .reading");
+  if (shown && !shown.current()) drawReading();
+  showMarks();
+}
+function progressAuth(u) {
+  if (DEMO || !store.progress) return;
+  if (!u) { progress.leave(); return; }
+  // this runs more than once per sign-in (again when the editor list arrives), so an account still connecting is kept
+  if (u.providerData?.some(p => p.providerId === "google.com") && (progress.holds(u.uid) || wanted())) { want(false); progress.attach(u, store.progress); }
+  else if (!progress.holds(u.uid)) progress.leave();
+}
+async function progressSignIn() {
+  want(true);
+  if (state.user) return progressAuth(state.user); // already signed in, for the calendar
+  try {
+    if (await store.signIn() === false) want(false);
+    else if (state.user) progressAuth(state.user);
+  } catch (e) { want(false); toast("Sign-in failed: " + (e.code || e.message), true); }
+}
+async function progressSignOut() {
+  progress.flush();
+  for (let i = 0; i < 20 && progress.waiting() && navigator.onLine; i++) await new Promise(r => setTimeout(r, 200));
+  const out = async () => { progress.leave(); await store?.signOut(); };
+  if (!progress.waiting()) return out();
+  openDialog(el("h2", { text: "Sign out now?" }),
+    el("p", { text: "Some checkmarks haven't reached your account yet. They're kept on this device, hidden, and sent the next time you sign in here." }),
+    el("div", { class: "actions" }, el("button", { class: "btn", text: "Stay signed in", onclick: () => closeDialog() }),
+      el("button", { class: "btn primary", text: "Sign out", onclick: () => { closeDialog(); out(); } })));
+}
+function progressDelete() {
+  const msg = el("p", { class: "rd-note", role: "status" });
+  const go = el("button", { class: "btn danger", text: "Delete", onclick: async () => {
+    if (!navigator.onLine) { msg.textContent = "Connect to the internet to delete."; return; }
+    go.disabled = true; msg.textContent = "Deleting…";
+    try {
+      await progress.destroy(store.progress);
+      closeDialog(); toast("Your saved progress was deleted");
+      if (!isEditorRole()) await store.signOut();
+    } catch (e) { go.disabled = false; msg.textContent = "Couldn't delete: " + (e.code || e.message); }
+  } });
+  openDialog(el("h2", { text: "Delete my saved progress?" }),
+    el("p", { text: "This removes it from your account and clears the checkmarks on this device. It can't be undone." }), msg,
+    el("div", { class: "actions" }, go, el("button", { class: "btn", text: "Cancel", onclick: () => closeDialog() })));
+}
+// a second account on a device is asked before taking the checkmarks that aren't in any account. Closing the box means no
+function askDeviceMarks(n) {
+  return new Promise(done => {
+    let yes = false;
+    openDialog(el("h2", { text: "Are these checkmarks yours?" }),
+      el("p", { text: `This device has ${count(n, "checkmark")} that ${n === 1 ? "isn't" : "aren't"} saved to an account.` }),
+      el("div", { class: "actions" }, el("button", { class: "btn primary", text: "Yes, add to my account", onclick: () => { yes = true; closeDialog(); } }),
+        el("button", { class: "btn", text: "No, leave them", onclick: () => closeDialog() })));
+    dlg.addEventListener("close", () => done(yes), { once: true });
+  });
+}
+// the controls under the Reading tab's progress
+function progressBox() {
+  const box = el("div", { class: "rd-acct" });
+  let drawn = null;
+  box.update = () => {
+    const uid = savingTo(), u = state.user, attaching = progress.attaching(), show = !DEMO && (signInOn || !!uid);
+    const stuck = !uid ? "" : !navigator.onLine && progress.waiting() ? "You're offline. New checkmarks are sent when you're back."
+      : progress.problem() && progress.waiting() ? "The latest checkmarks couldn't be saved yet. They're kept here and will be sent again." : "";
+    const now = JSON.stringify([show, uid, u?.email, attaching, stuck, isOwner()]);
+    if (now === drawn) return; // nothing to redraw, so a focused button keeps the focus
+    drawn = now; box.hidden = !show;
+    if (!show) return box.replaceChildren();
+    const btn = (text, onclick, cls = "btn") => el("button", { class: cls, type: "button", text, onclick });
+    box.replaceChildren(...[
+      uid ? el("p", { class: "rd-who", text: "Signed in as " + (u?.displayName || u?.email || "you") }) : null,
+      uid ? el("div", { class: "rd-btns" }, btn("Sign out", progressSignOut), btn("Delete my saved progress", progressDelete, "btn danger"))
+        : attaching ? Object.assign(btn("Signing in…", null), { disabled: true })
+        : btn(u ? "Save my progress to this account" : "Sign in to save progress", progressSignIn, "btn primary"),
+      el("p", { class: "rd-note", text: "Your progress is saved to your account." }),
+      stuck ? el("p", { class: "rd-note", role: "status", text: stuck }) : null,
+      isOwner() ? btn("Members' progress", openMembers, "btn rd-members") : null
+    ].filter(Boolean));
+  };
+  return box;
+}
+// Owner only. Hiding the button is a courtesy: firestore.rules is what stops everyone else from reading the list
+async function openMembers() {
+  const list = el("div", { class: "mlist" }, el("p", { text: "Loading…" }));
+  openDialog(el("h2", { text: "Members' progress" }), list);
+  const say = text => list.replaceChildren(el("p", { text }));
+  if (!navigator.onLine) return say("Connect to the internet to see this.");
+  if (!readingPlan) return say("The reading plan hasn't loaded yet. Try again in a moment.");
+  let members;
+  try { members = await store.progress.list(); } catch (e) { return say("Couldn't load: " + (e.code || e.message)); }
+  if (!isOwner()) return closeDialog(); // signed out while it was loading
+  if (!members.length) return say("No one is saving their progress yet.");
+  const P = planYear(), today = todayStr();
+  list.replaceChildren(...members.sort((a, b) => String(a.name).localeCompare(String(b.name))).map(m => {
+    const hit = i => Array.isArray(m.done?.[i.ds]) && m.done[i.ds].includes(i.key);
+    let done = 0, missed = 0;
+    for (const d of P.days) for (const i of d.items) if (hit(i)) done++; else if (d.ds < today) missed++;
+    const pct = done / P.total * 100, at = m.updatedAt?.toDate?.();
+    return el("div", { class: "mrow" },
+      el("b", { text: m.name || "Member" }),
+      el("span", { class: "mstat" + (missed ? " behind" : ""), text: missed ? "Behind by " + count(missed, "reading") : "On track" }),
+      el("span", { class: "muted", text: `${done && pct < 1 ? "<1" : Math.floor(pct)}% · ${commas(done)} of ${commas(P.total)} readings` }),
+      el("span", { class: "muted", text: at ? "Last checked off " + at.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }) : "Nothing checked off since signing in" }));
+  }));
+}
+addEventListener("online", () => { if (state.user) progressAuth(state.user); showMarks(); });
+addEventListener("offline", () => showMarks());
+setInterval(() => { if (!document.hidden && !DEMO && progress.waiting()) progress.flush().then(showMarks); }, 30000);
 
 // ---------- rendering ----------
 const mobile = () => matchMedia("(max-width: 640px)").matches;
@@ -2290,6 +2443,8 @@ function loadChurch() {
   let aiFor = null, aiUnsub = null;
   store.onAuth(u => {
     state.user = u;
+    progressAuth(u);
+    if (!isOwner() && dlg.open && dlg.querySelector(".mlist")) closeDialog();
     const who = u && isEditorRole() ? u.email : null;
     if (who !== aiFor) {
       aiFor = who; if (aiUnsub) { aiUnsub(); aiUnsub = null; } state.ai = null;

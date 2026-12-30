@@ -1255,6 +1255,19 @@ html[data-theme="dark"] .rd-today { background: rgba(58,166,230,.14); box-shadow
 .rd-tiles dd { margin: 2px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .rd-tiles dd b { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
 .rd-note { font-size: 13px; color: var(--muted); }
+/* saving progress to an account, and the owner's list of members */
+.rd-acct { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--track); text-align: center; }
+.rd-acct[hidden] { display: none; }
+.rd-acct p { margin: 0; }
+.rd-acct .btn { min-height: 44px; }
+.rd-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.rd-who { font-size: 14px; font-weight: 600; }
+.mlist > p { color: var(--muted); }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.mrow .muted { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.mstat { font-weight: 700; text-align: right; }
+.mstat.behind { color: #b3261e; }
+:root[data-theme="dark"] .mstat.behind { color: #ff8a80; }
 
 /* day by day. Filled = all read, half = some, outline = not read, pale = still ahead: the shape says it, not only the color */
 .rd-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; }
