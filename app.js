@@ -59,9 +59,11 @@ const isDark = () => !forceLight && document.documentElement.dataset.theme === "
 const colorsOf = c => isDark() ? { bg: c.dbg, fg: c.dfg, ac: c.dac } : { bg: c.bg, fg: c.fg, ac: c.accent };
 const catVars = ev => { const c = colorsOf(catInfo(catOf(ev))); return `--bg:${c.bg};--fg:${c.fg};--ac:${c.ac}`; };
 const isMulti = ev => !!ev.endDate && ev.endDate > ev.date;
-// order: Bible Seminar, Church, Young Adults, College Ministry, Details, STAFF; within a category, events before duties
-const rank = ev => CATEGORIES.findIndex(c => c.name === catOf(ev)) * 2 + (ev.kind === "duty" ? 1 : 0);
-const sortEvs = (a, b) => rank(a) - rank(b) || (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || (a.start || "").localeCompare(b.start || "") || a.title.localeCompare(b.title);
+// order within a day: all-day events in category order, then timed events by start time (any category), then duties; ties go by category order
+const section = ev => ev.kind === "duty" ? 2 : ev.allDay || !ev.start ? 0 : 1;
+const catRank = ev => CATEGORIES.findIndex(c => c.name === catOf(ev));
+const dayOrder = (a, b) => section(a) - section(b) || (section(a) === 1 ? a.start.localeCompare(b.start) : 0) || catRank(a) - catRank(b);
+const sortEvs = (a, b) => dayOrder(a, b) || a.title.localeCompare(b.title);
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -798,7 +800,7 @@ function weekRow(days, o) {
   const c0 = cols[0], c1 = cols[cols.length - 1];
   const vs = ymd(days[c0]), ve = ymd(days[c1]);
   const spans = state.events.filter(ev => visible(ev) && isMulti(ev) && ev.date <= ve && ev.endDate >= vs)
-    .sort((a, b) => rank(a) - rank(b) || a.date.localeCompare(b.date) || b.endDate.localeCompare(a.endDate) || a.title.localeCompare(b.title));
+    .sort((a, b) => dayOrder(a, b) || a.date.localeCompare(b.date) || b.endDate.localeCompare(a.endDate) || a.title.localeCompare(b.title));
   const lanes = [];
   const placed = spans.map(ev => {
     const s = Math.max(c0, dayIdx(ev.date, days[0])), e = Math.min(c1, dayIdx(ev.endDate, days[0]));
