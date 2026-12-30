@@ -859,15 +859,14 @@ html.try-home .views:has([data-view="reading"].on)::before { transform: translat
 html.try-home .views:has([data-view="month"].on)::before { transform: translateX(200%); }
 html.try-home .views:has([data-view="plans"].on)::before { transform: translateX(300%); }
 @media (max-width: 640px) { html.try-home .views .seg { min-width: 0; padding-inline: 10px; } }
-/* Home: Bible reading across the top, then the coming week beside the memory verse, then Sunday duties beside Saturday duties.
+/* Home: Bible reading across the top, then the coming week beside the memory verse, then Saturday duties beside Sunday duties.
    Phones, one under the other: reading → coming up → memory verse → Saturday duties → Sunday duties */
 .home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px 4px 32px; max-width: 1100px; margin: 0 auto; }
 .home .read-top, .home .duo, .home:not(:has(.verse-card)) .sched-card { grid-column: 1 / -1; }
 .duo { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } /* always the same size, whatever is in them */
-.duo .sat-card { order: 1; } /* right-hand column on the web view */
 .duo .pcard { display: flex; flex-direction: column; } .duo .prows, .duo .prow { flex: 1; } /* the blue rows inside match too */
 .home .sched-card { display: flex; flex-direction: column; } .home .sched-card .prows { margin-bottom: 10px; } .home .sched-card .subcta { margin-top: auto; } /* as tall as the verses beside it, with its button at the bottom */
-@media (max-width: 760px) { .home { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 2px 24px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 12px; } .duo .sat-card { order: 0; } }
+@media (max-width: 760px) { .home { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 2px 24px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 .pchead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .pchead h2 { margin: 0 !important; }
 .mverse { margin: 4px 0 0; padding: 0; }
@@ -979,7 +978,6 @@ html.try-home .views::before { width: calc(25% - 1px); }
   .print-area .phome .hdate, .print-area .phome .pdate, .print-area .phome .ht { font-size: 12px; padding-top: 0; }
   /* on paper: the week's events beside the two small cards, and the three verses side by side under them, so it all fits one page */
   .print-area .phome .duo { grid-template-columns: minmax(0, 1fr); grid-column: auto; align-content: start; }
-  .print-area .phome .duo .sat-card { order: 0; }
   .print-area .phome .verse-card { grid-column: 1 / -1; order: 1; }
   .print-area .phome .mvgrid { grid-template-columns: 1fr 1.25fr 1fr; }
   /* more room for event names, so a busy week stays on one sheet */
