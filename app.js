@@ -457,14 +457,22 @@ let memoryVerses = null;
 fetch("memory-verses.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.verses) { memoryVerses = j; saveCache(); if (state.view === "home" || state.view === "plans") render(); } }).catch(() => {});
 // on screen: today and the next six days. On paper: always the Monday to Sunday that today is in
 function homeDays(forPrint) { const t0 = new Date(), a = forPrint ? addDays(t0, -((t0.getDay() + 6) % 7)) : t0; return [...Array(7)].map((_, i) => ymd(addDays(a, i))); }
+// Memory verses move on every Saturday (Noah, Dec 30): from then on the highlighted verse is the one for the next day's Sunday.
+// On that Saturday the three are called by where they really fall: this week, next week and the week after
+const VERSE_LABELS = ["Last week", "This week", "Next week"];
+function verseWeek() {
+  const t0 = new Date(), sat = t0.getDay() === 6;
+  return { sunday: ymd(addDays(t0, sat ? 1 : -t0.getDay())), labels: sat ? ["This week", "Next week", "In 2 weeks"] : VERSE_LABELS };
+}
 function homeView(forPrint = false) {
   const t0 = new Date(), today = todayStr(), days = homeDays(forPrint);
-  // verses run Sunday to Saturday; the printout's verse is the one for its Monday, so the page is the same whichever day it's printed
-  const sunday = ymd(forPrint ? addDays(parse(days[0]), -1) : addDays(t0, -t0.getDay())), nextSun = forPrint ? days[6] : ymd(addDays(t0, (7 - t0.getDay()) % 7));
+  // each verse belongs to a Sunday. On screen the next one comes up a day early, on Saturday (verseWeek); the printout's
+  // verse is the one for its Monday, so the page is the same whichever day it's printed
+  const vw = forPrint ? { sunday: ymd(addDays(parse(days[0]), -1)), labels: VERSE_LABELS } : verseWeek(), sunday = vw.sunday, nextSun = forPrint ? days[6] : ymd(addDays(t0, (7 - t0.getDay()) % 7));
   const go = v => el("button", { class: "linkbtn", onclick: () => switchView(v), text: { month: "Calendar", reading: "Reading" }[v] || "Info" });
   const card = (title, more, ...body) => el("section", { class: "pcard" }, el("div", { class: "pchead" }, el("h2", { text: title }), more), ...body);
   // memory verse
-  // last week, this week and next week, as three mini cards
+  // the week before, the week's own and the week after, as three mini cards
   const wk = off => { const s0 = addDays(parse(sunday), off * 7), s6 = addDays(s0, 6);
     const a = fmtDateShort(ymd(s0)).split(", ")[1], b = fmtDateShort(ymd(s6)).split(", ")[1];
     return { key: ymd(s0), range: a.split(" ")[0] === b.split(" ")[0] ? `${a}–${b.split(" ")[1]}` : `${a} – ${b}` }; };
@@ -472,7 +480,7 @@ function homeView(forPrint = false) {
     return el("div", { class: "mvmini" + (off === 0 ? " now" : "") },
       el("div", { class: "mvhead" }, el("span", { class: "mvlabel", text: label }), el("span", { class: "mvrange", text: w.range })),
       v ? el("blockquote", { class: "mverse" }, el("p", { text: v.text }), el("cite", { text: v.ref })) : el("p", { class: "empty", text: "Not added yet" })); };
-  const verse = card("Memory verse", null, el("div", { class: "mvgrid" }, mini(-1, "Last week"), mini(0, "This week"), mini(1, "Next week")));
+  const verse = card("Memory verse", null, el("div", { class: "mvgrid" }, [-1, 0, 1].map(off => mini(off, vw.labels[off + 1]))));
   verse.classList.add("verse-card");
   const showVerse = !REVIEW || !!memoryVerses; // review fix 2: hide the verse card until memory-verses.json exists
   // this week's events (not duties)
@@ -558,10 +566,11 @@ function plansView() {
   const vEnd = (today.slice(0, 4) > "2027" ? today.slice(0, 4) : "2027") + "-12-31", vdays = Object.keys(memoryVerses?.verses || {}).filter(ds => ds <= vEnd).sort();
   if (!vdays.length) vcard.append(el("p", { class: "empty", text: "The memory verses will show here once they're added." }));
   else {
-    const sun = off => ymd(addDays(new Date(), off * 7 - new Date().getDay())), thisSun = sun(0), thisYear = today.slice(0, 4);
-    const tags = { [sun(-1)]: "Last week", [thisSun]: "This week", [sun(1)]: "Next week" };
-    const vbox = scrollBox("verse", vdays.map(ds => { const v = memoryVerses.verses[ds], now = ds === thisSun, tag = tags[ds];
-      return el("div", { class: "prow verse-row" + (now ? " now" : tag ? " near" : "") + (ds < thisSun ? " past" : "") },
+    // the same three as Upcoming, so from Saturday the next week's verse is the highlighted one here too
+    const vw = verseWeek(), sun = off => ymd(addDays(parse(vw.sunday), off * 7)), thisYear = today.slice(0, 4);
+    const nowSun = ymd(addDays(new Date(), -new Date().getDay())), tags = Object.fromEntries([-1, 0, 1].map(off => [sun(off), vw.labels[off + 1]]));
+    const vbox = scrollBox("verse", vdays.map(ds => { const v = memoryVerses.verses[ds], now = ds === vw.sunday, tag = tags[ds];
+      return el("div", { class: "prow verse-row" + (now ? " now" : tag ? " near" : "") + (ds < nowSun ? " past" : "") },
         el("span", { class: "pdate" }, fmtDateShort(ds) + (ds.startsWith(thisYear) ? "" : ", " + ds.slice(0, 4)), tag ? el("span", { class: "vnow", text: tag }) : null),
         el("div", { class: "pval" }, el("div", { class: "vref", text: v.ref }), el("div", { class: "vtext", text: v.text }))); }));
     vcard.append(vbox);
