@@ -155,6 +155,8 @@ function visible(ev) {
   const g = ev.groups || [];
   return !g.length || g.includes("YA") || g.includes(state.group);
 }
+// how many of the three filters (group, duties only, categories) are on
+const filtersOn = () => (state.group !== "all") + state.dutiesOnly + (state.hiddenCats.size > 0);
 function eventsOn(day) {
   return state.events
     .filter(ev => ev.date <= day && (ev.endDate || ev.date) >= day && visible(ev))
@@ -464,13 +466,14 @@ function homeView(forPrint = false) {
   const sched = card(`Coming up · ${m0} ${d0}–${m6 === m0 ? "" : m6 + " "}${d6}`, go("month"));
   const list = el("div", { class: "prows" });
   for (const ds of days) {
-    const evs = state.events.filter(ev => ev.kind !== "duty" && ev.date <= ds && (ev.endDate || ev.date) >= ds).sort(sortEvs);
+    // the printout leaves out whatever is switched off under Filters, like the printed month does
+    const evs = state.events.filter(ev => ev.kind !== "duty" && ev.date <= ds && (ev.endDate || ev.date) >= ds && (!forPrint || visible(ev))).sort(sortEvs);
     if (!evs.length) continue;
     list.append(el("div", { class: "hday" + (ds === today ? " now" : "") }, el("span", { class: "hdate", text: ds === today && !forPrint ? "Today" : fmtDateShort(ds) }),
       el("div", { class: "hevs" }, evs.map(ev => el("button", { class: "hev", style: catVars(ev), onclick: () => openEvent(ev) },
         el("i", { class: "hsw" }), el("span", { class: "ht", text: ev.allDay || !ev.start ? (ev.endDate ? "Multi-day" : "All day") : fmtTime(ev.start) }), el("span", { class: "hn", text: shownTitle(ev) }))))));
   }
-  sched.append(list.childNodes.length ? list : el("p", { class: "empty", text: REVIEW && !state.loaded ? "Loading…" : "Nothing scheduled this week." }));
+  sched.append(list.childNodes.length ? list : el("p", { class: "empty", text: REVIEW && !state.loaded ? "Loading…" : forPrint && filtersOn() ? "Nothing to show with these filters." : "Nothing scheduled this week." }));
   if (REVIEW && !forPrint) sched.append(el("div", { class: "subcta" }, el("button", { class: "btn", onclick: () => openSubscribe(), text: "📅 Add to my calendar" }))); // review fix 3
   // reading: yesterday, today and the next 2 days (or today and the next 3 when there's no yesterday)
   const readDays = () => { if (forPrint) return days.filter(readingFor); const y = ymd(addDays(t0, -1)); const base = readingFor(y) ? [-1, 0, 1, 2] : [0, 1, 2, 3]; return base.map(i => ymd(addDays(t0, i))).filter(readingFor); };
@@ -897,7 +900,7 @@ function render() {
   document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("on", b.dataset.group === state.group));
   $("#dutyToggle").checked = state.dutiesOnly;
   showGroupNames();
-  const nf = (state.group !== "all") + state.dutiesOnly + (state.hiddenCats.size > 0);
+  const nf = filtersOn();
   $("#filterBtn").textContent = nf ? `Filters (${nf}) ▾` : "Filters ▾";
   $("#filterBtn").classList.toggle("on", nf > 0);
   $("#moreBtn").classList.toggle("has-filters", nf > 0);
