@@ -81,6 +81,29 @@ service cloud.firestore {
       allow delete: if isMember(uid);
     }
 
+    // YA This Week widget: one small record per linked widget, widgets/<the random id that widget made up for itself>.
+    // A widget can't sign in, so that id (32 random characters, which nobody can list) is what lets it in.
+    // Only a member can make a record, by linking their own widget on the site. After that, whoever has the id can see that
+    // record and change its `marks`, a short string of reading checkmarks in one fixed form. They can't make, delete or list
+    // records, and nothing above looks at this collection. The site puts the checkmarks into the member's own progress.
+    function validMarks(m) {
+      return m is string && m.size() <= 640 && m.matches('^([0-9]{6}[0-9a-z]{3}[01][0-9a-z]{6})*$');
+    }
+    function validWidget() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'marks', 'done', 'seen']) && isMember(d.uid) && validMarks(d.marks)
+        && d.done is string && d.done.size() <= 720 && d.done.matches('^([0-9]{6}[0-9a-z]{3})*$')
+        && d.seen is int && d.seen >= 0;
+    }
+    match /widgets/{id} {
+      allow get: if true;
+      allow list: if isMember(resource.data.uid);
+      allow create: if id.matches('^[0-9a-z]{32}$') && validWidget();
+      allow update: if (isMember(resource.data.uid) && validWidget())
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['marks']) && validMarks(request.resource.data.marks));
+      allow delete: if isMember(resource.data.uid);
+    }
+
     // Everything else is locked.
     match /{document=**} {
       allow read, write: if false;

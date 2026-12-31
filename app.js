@@ -12,7 +12,8 @@ const firebaseConfig = {
 };
 const DEMO = new URLSearchParams(location.search).has("demo");
 import { AI_MODELS, AI_DEFAULT_MODEL, askGemini, aiMessage, cleanKey, keyLooksOk } from "./ai.js?v=1798574429";
-import { createProgress } from "./progress.js?v=1798700000";
+import { createProgress } from "./progress.js?v=1799104000";
+import { createWidgetSync, parseOps, OPS } from "./widget-sync.js?v=1799104000";
 // Layout switches (classes on <html>): phone dots + day list, one combined top bar, color key, solid toolbar. All on by default.
 const TRY = new Set(["dots", "onebar", "key", "solidbar", "home", "review", "smooth", "banner"]);
 (new URLSearchParams(location.search).get("try") || "").split(",").forEach(t => t.trim() && TRY.add(t.trim())); // preview switches, e.g. ?try=home
@@ -217,6 +218,23 @@ async function firebaseStore() {
         without: keys => fb.arrayRemove(...keys)
       };
     })(),
+    // Home screen widgets that sync their reading checkmarks: widgets/<the widget's id> (see widget-sync.js and firestore.rules)
+    widgets: (() => {
+      const ref = id => fb.doc(db, "widgets", id), confirmed = { includeMetadataChanges: true };
+      return {
+        // -> { uid } of a linked widget, null when it isn't linked, undefined when the database doesn't answer or refuses
+        look: id => new Promise(ok => {
+          let stop = null, over = false;
+          const end = v => { if (over) return; over = true; clearTimeout(slow); ok(v); setTimeout(() => stop?.()); }, slow = setTimeout(end, 6000);
+          stop = fb.onSnapshot(ref(id), confirmed, s => { if (!s.metadata.fromCache) end(s.data() || null); }, () => end());
+        }),
+        watch: (uid, cb, onErr) => fb.onSnapshot(fb.query(fb.collection(db, "widgets"), fb.where("uid", "==", uid)), confirmed,
+          s => { if (!s.metadata.fromCache && !s.metadata.hasPendingWrites) cb(s.docs.map(d => ({ ...d.data(), id: d.id }))); }, onErr),
+        link: (id, data) => fb.setDoc(ref(id), data),
+        save: (id, data) => fb.updateDoc(ref(id), data),
+        remove: id => fb.deleteDoc(ref(id))
+      };
+    })(),
     async add(ev) {
       const r = fb.doc(evCol);
       await feed.write([{ id: r.id, data: clean(ev) }], () => fb.setDoc(r, { ...clean(ev), ...stamp() }));
@@ -378,25 +396,46 @@ function toggleRead(ds, text) {
   // ask the browser not to clear it when space runs low (Firefox would show a question, so not there)
   if (!was && !/firefox/i.test(navigator.userAgent)) try { navigator.storage?.persist?.().catch(() => {}); } catch {}
 }
-// Checkmarks from the "YA This Week" Home screen widget. The widget can't sign in, so it puts them on the end of the link that opens
-// the calendar: #read= and, for each, date (yymmdd), widgetSum of the passage (3), 1 or 0, and when (seconds, base 36, 6).
+// Checkmarks from the "YA This Week" Home screen widget. A linked widget syncs by itself (widget-sync.js). Until then, or when it
+// couldn't send something, it puts its checkmarks on the end of the link that opens the calendar: #read= and, for each, date
+// (yymmdd), widgetSum of the passage (3), 1 or 0, and when (seconds, base 36, 6), then &w= and the widget's id.
 // They go through toggleRead, so they land in the same place as a tap here. The first time, the person is asked. Each one counts
 // once ("yacal.widgetRead" keeps when), so opening an old link again never undoes something changed here since.
 const widgetSum = t => { let h = 0; for (const c of readKey(t)) h = (h * 31 + c.codePointAt(0)) % 46656; return h.toString(36).padStart(3, "0"); };
-function takeWidgetMarks() {
-  const sent = /^#read=((?:\d{6}[0-9a-z]{3}[01][0-9a-z]{6}){1,40})$/.exec(location.hash)?.[1];
-  if (!sent || DEMO || !readingPlan) return;
-  if (dlg.open) { dlg.addEventListener("close", takeWidgetMarks, { once: true }); return; } // don't replace a form someone is filling in
+const WIDGET_LINK = new RegExp(`^#read=(${OPS}{0,40})(?:&w=([0-9a-z]{32}))?$`);
+const widgetReading = o => { const ds = `20${o.key.slice(0, 2)}-${o.key.slice(2, 4)}-${o.key.slice(4, 6)}`; return { ...o, ds, text: readingFor(ds)?.split("\n").find(t => t.trim() && widgetSum(t) === o.key.slice(6)) }; };
+const widgetSync = createWidgetSync({
+  ready: () => !!readingPlan && !!savingTo() && progress.settled(),
+  done: () => Array.from({ length: 16 }, (_, i) => ymd(addDays(new Date(), i - 2))).flatMap(ds => (readingFor(ds) || "").split("\n").filter(t => t.trim() && isRead(ds, t)).map(t => ds.slice(2).replace(/-/g, "") + widgetSum(t))).join(""),
+  apply: async ops => {
+    let n = 0;
+    for (const o of ops.map(widgetReading)) if (o.text && isRead(o.ds, o.text) !== o.on) { toggleRead(o.ds, o.text); n++; }
+    await Promise.race([progress.flush(), new Promise(r => setTimeout(r, 15000))]); // offline: they wait in progress.js, on the device
+    if (n) toast("Bible reading updated from your widget", true);
+  },
+  changed: () => document.querySelectorAll(".rd-acct").forEach(b => b.update())
+});
+let storeReady; const storeUp = new Promise(ok => { storeReady = ok; }); // the database code has loaded
+const freeDialog = () => dlg.open ? new Promise(ok => dlg.addEventListener("close", () => ok(freeDialog()), { once: true })) : null; // don't replace a form someone is filling in
+async function takeWidgetMarks() {
+  const [, sent = "", id] = WIDGET_LINK.exec(location.hash) || [];
+  if ((!sent && !id) || DEMO || !readingPlan) return;
   history.replaceState(history.state, "", location.pathname + location.search);
+  if (id && !(Number(localStorageGet("widgetNo." + id)) > Date.now() - 30 * 86400000)) {
+    await Promise.race([storeUp, new Promise(r => setTimeout(r, 8000))]);
+    const linked = store?.widgets ? await store.widgets.look(id) : undefined;
+    if (linked && linked.uid === savingTo()) return sent ? widgetSync.hand(id, sent) : undefined;
+    if (linked === null) { await freeDialog(); return askWidgetLink(id, sent); }
+  }
+  if (sent) { await freeDialog(); putWidgetMarks(sent); }
+}
+// Checkmarks from the link, for a widget that isn't linked. agreed: the person has just said yes to linking it
+function putWidgetMarks(sent, agreed) {
   let seen = null;
   try { seen = JSON.parse(localStorageGet("widgetRead")); } catch {}
-  const known = !!seen && typeof seen === "object" && !Array.isArray(seen), ops = [];
+  const known = !!seen && typeof seen === "object" && !Array.isArray(seen);
   if (!known) seen = {};
-  for (const op of sent.match(/.{16}/g)) {
-    const key = op.slice(0, 9), at = parseInt(op.slice(10), 36), ds = `20${op.slice(0, 2)}-${op.slice(2, 4)}-${op.slice(4, 6)}`;
-    const text = readingFor(ds)?.split("\n").find(t => t.trim() && widgetSum(t) === key.slice(6));
-    if (text && !(seen[key] >= at)) ops.push({ key, at, ds, text, on: op[9] === "1" });
-  }
+  const ops = parseOps(sent).filter(o => !(seen[o.key] >= o.at)).map(widgetReading).filter(o => o.text);
   // an undo counts only for a checkmark that came from the widget, so it can't take away one made here
   const news = ops.filter(o => isRead(o.ds, o.text) !== o.on && (o.on || seen[o.key]));
   if (!known && !news.length) return;
@@ -407,13 +446,40 @@ function takeWidgetMarks() {
     }
     for (const o of ops) seen[o.key] = o.at;
     try { localStorage.setItem("yacal.widgetRead", JSON.stringify(Object.fromEntries(Object.entries(seen).sort((a, b) => b[1] - a[1]).slice(0, 200)))); } catch {}
-    if (news.length) toast("Bible reading updated from your widget", true);
+    if (news.length && !agreed) toast("Bible reading updated from your widget", true);
   };
-  if (known) return put();
+  if (known || agreed) return put();
   openDialog(el("h2", { text: "Add checkmarks from your widget?" }),
     el("p", { text: `Your Home screen widget sent ${count(news.length, "Bible reading change")}. If you say yes, it will keep your reading plan here up to date whenever it opens this calendar.` }),
     el("div", { class: "actions" }, el("button", { class: "btn primary", text: "Yes, add", onclick: () => { closeDialog(); put(); } }),
       el("button", { class: "btn", text: "No", onclick: () => closeDialog() })));
+}
+// Linking: asked when a widget that isn't linked opens the calendar. The yes is kept for a few minutes, because signing in can
+// reload the page, and linkWidget runs once the account is saving here.
+const LINK = "yacal.widgetLink";
+function askWidgetLink(id, sent) {
+  openDialog(el("h2", { text: "Keep your widget in sync?" }),
+    el("p", { text: "What you check off in your YA This Week widget will go into your reading plan by itself, and what you check off here will show in the widget." }),
+    savingTo() ? null : el("p", { text: "For this, your progress is saved to your Google account. You'll sign in next." }),
+    el("div", { class: "actions" },
+      el("button", { class: "btn primary", text: "Yes, keep in sync", onclick: () => {
+        closeDialog();
+        try { sessionStorage.setItem(LINK, JSON.stringify({ id, sent, at: Date.now() })); } catch {}
+        if (savingTo()) linkWidget(); else progressSignIn();
+      } }),
+      el("button", { class: "btn", text: "No", onclick: () => { closeDialog(); localStorageSet("widgetNo." + id, String(Date.now())); if (sent && localStorageGet("widgetRead")) putWidgetMarks(sent); } })));
+}
+async function linkWidget() {
+  let want = null;
+  try { want = JSON.parse(sessionStorage.getItem(LINK)); } catch {}
+  if (!want || !store?.widgets || !readingPlan || !savingTo() || !progress.ready()) return;
+  sessionStorage.removeItem(LINK);
+  if (!(Date.now() - want.at < 900000)) return;
+  putWidgetMarks(want.sent, true);
+  try {
+    await store.widgets.link(want.id, { uid: savingTo(), marks: want.sent, done: "", seen: Math.max(0, ...parseOps(want.sent).map(o => o.at)) });
+    toast("Your widget and reading plan now stay in sync");
+  } catch (e) { toast("Couldn't link your widget: " + (e.code || e.message), true); }
 }
 addEventListener("hashchange", keepTab); // a widget link into an open calendar makes a new history entry
 addEventListener("hashchange", takeWidgetMarks);
@@ -840,6 +906,10 @@ function progressChanged() {
   const shown = document.querySelector("#main > .reading");
   if (shown && !shown.current()) drawReading();
   showMarks();
+  if (DEMO || !store?.widgets) return;
+  widgetSync.follow(progress.ready() ? savingTo() : null, store.widgets);
+  widgetSync.soon();
+  linkWidget();
 }
 function progressAuth(u) {
   if (DEMO || !store.progress) return;
@@ -872,6 +942,7 @@ function progressDelete() {
     if (!navigator.onLine) { msg.textContent = "Connect to the internet to delete."; return; }
     go.disabled = true; msg.textContent = "Deleting…";
     try {
+      await widgetSync.unlink();
       await progress.destroy(store.progress);
       closeDialog(); toast("Your saved progress was deleted");
       if (!isEditorRole()) await store.signOut();
@@ -900,7 +971,7 @@ function progressBox() {
     const uid = savingTo(), u = state.user, attaching = progress.attaching(), show = !DEMO && (signInOn || !!uid);
     const stuck = !uid ? "" : !navigator.onLine && progress.waiting() ? "You're offline. New checkmarks are sent when you're back."
       : progress.problem() && progress.waiting() ? "The latest checkmarks couldn't be saved yet. They're kept here and will be sent again." : "";
-    const now = JSON.stringify([show, uid, u?.email, attaching, stuck, isOwner()]);
+    const now = JSON.stringify([show, uid, u?.email, attaching, stuck, isOwner(), widgetSync.count()]);
     if (now === drawn) return; // nothing to redraw, so a focused button keeps the focus
     drawn = now; box.hidden = !show;
     if (!show) return box.replaceChildren();
@@ -912,6 +983,7 @@ function progressBox() {
         : btn(u ? "Save my progress to this account" : "Sign in to save progress", progressSignIn, "btn primary"),
       el("p", { class: "rd-note", text: "Your progress is saved to your account." }),
       stuck ? el("p", { class: "rd-note", role: "status", text: stuck }) : null,
+      uid && widgetSync.count() ? btn("Stop syncing my widget", () => widgetSync.unlink().then(() => toast("Your widget no longer syncs"), e => toast("Couldn't stop it: " + (e.code || e.message), true)), "btn rd-members") : null,
       isOwner() ? btn("Members' progress", openMembers, "btn rd-members") : null
     ].filter(Boolean));
   };
@@ -2601,6 +2673,7 @@ function loadChurch() {
     store = DEMO ? demoStore() : await firebaseStore();
     if (off) store = off.offlineStore(store, { cached: lastServer, onChange: offlineStatus });
     store = instrument(store);
+    storeReady();
     if (DEMO) setStatus("Demo mode — sample events, nothing is saved.");
   } catch (e) {
     setStatus("Couldn't connect to the calendar. Check your connection and reload.");

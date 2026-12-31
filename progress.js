@@ -189,6 +189,8 @@ export function createProgress({ storage, ui }) {
     holds: uid => cur?.uid === uid || activeUid() === uid, // saving to this account already, or about to
     waiting: () => acct(activeUid())?.ops.length || 0,
     attaching: () => !!cur && !cur.ready,
+    ready: () => !!cur?.ready, // the server has answered since this page opened
+    settled: () => !!cur?.ready && !acct(cur.uid)?.ops.length, // and has everything made here
     problem: () => problem
   };
 }
