@@ -1357,9 +1357,10 @@ UID:UoePiOlNVRnHRs3crSfV@lacc-ya.github.io
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Los_Angeles:20270102T160000
 DTEND;TZID=America/Los_Angeles:20270102T170000
-SUMMARY:YA Staff Workshop
+SUMMARY:YA & CM Staff Workshop
 DESCRIPTION:Category: STAFF\nIn place of the teacher's sermon for this Sat
  urday (01/02/2027).
+LOCATION:Church
 CATEGORIES:STAFF
 END:VEVENT
 BEGIN:VEVENT
@@ -1409,6 +1410,16 @@ SUMMARY:Fellowship by Languages
 DESCRIPTION:Category: Details
 LOCATION:LA Central Church
 CATEGORIES:Details
+END:VEVENT
+BEGIN:VEVENT
+UID:LXsSjFO4loU0VHfiwzGy@lacc-ya.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:CM Officer Dinner
+DESCRIPTION:Category: College Ministry\nMonday night. Time and place to co
+ me.
+CATEGORIES:College Ministry
 END:VEVENT
 BEGIN:VEVENT
 UID:eft7Lw61q8RKq0tQvIXA@2027-01-06@lacc-ya.github.io
@@ -1583,6 +1594,17 @@ SUMMARY:Bible Study
 DESCRIPTION:Category: Young Adults
 LOCATION:LA Central Church
 CATEGORIES:Young Adults
+END:VEVENT
+BEGIN:VEVENT
+UID:6SBBxwsCdvJ4b9wGnVUq@lacc-ya.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:CM Fellowship (first of the semester)
+DESCRIPTION:Category: College Ministry\nLikely at church. Time not set yet
+ .
+LOCATION:Church
+CATEGORIES:College Ministry
 END:VEVENT
 BEGIN:VEVENT
 UID:LclcjOlTNHozv34nFKBl@2027-01-23@lacc-ya.github.io
