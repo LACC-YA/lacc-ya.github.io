@@ -325,7 +325,7 @@ let store;
 // ---------- Plans tab: Bible reading plan + Saturday duties (translation, cooking and cleaning) + Sunday duties (dishes and cleaning) ----------
 // reading-plan.json: { "title": "...", "days": { "2027-01-01": "Genesis 1–3", ... } }  (added once the list is ready)
 let readingPlan = null;
-fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || state.view === "reading" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {});
+fetch("reading-plan.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { readingPlan = j; saveCache(); if (state.view === "plans" || state.view === "reading" || (SMOOTH && state.view === "home")) render(); } }).catch(() => {}).then(() => takeWidgetMarks());
 const readingFor = ds => readingPlan?.days?.[ds] || null;
 // Checkmarks: which readings this person has marked as read, as { "2027-01-05": ["genesis 5", ...] }. A mark belongs to a
 // date and its passage, so when the plan file is corrected or replaced, a different passage starts out unmarked.
@@ -374,6 +374,44 @@ function toggleRead(ds, text) {
   // ask the browser not to clear it when space runs low (Firefox would show a question, so not there)
   if (!was && !/firefox/i.test(navigator.userAgent)) try { navigator.storage?.persist?.().catch(() => {}); } catch {}
 }
+// Checkmarks from the "YA This Week" Home screen widget. The widget can't sign in, so it puts them on the end of the link that opens
+// the calendar: #read= and, for each, date (yymmdd), widgetSum of the passage (3), 1 or 0, and when (seconds, base 36, 6).
+// They go through toggleRead, so they land in the same place as a tap here. The first time, the person is asked. Each one counts
+// once ("yacal.widgetRead" keeps when), so opening an old link again never undoes something changed here since.
+const widgetSum = t => { let h = 0; for (const c of readKey(t)) h = (h * 31 + c.codePointAt(0)) % 46656; return h.toString(36).padStart(3, "0"); };
+function takeWidgetMarks() {
+  const sent = /^#read=((?:\d{6}[0-9a-z]{3}[01][0-9a-z]{6}){1,40})$/.exec(location.hash)?.[1];
+  if (!sent || DEMO || !readingPlan) return;
+  if (dlg.open) { dlg.addEventListener("close", takeWidgetMarks, { once: true }); return; } // don't replace a form someone is filling in
+  history.replaceState(history.state, "", location.pathname + location.search);
+  let seen = null;
+  try { seen = JSON.parse(localStorageGet("widgetRead")); } catch {}
+  const known = !!seen && typeof seen === "object" && !Array.isArray(seen), ops = [];
+  if (!known) seen = {};
+  for (const op of sent.match(/.{16}/g)) {
+    const key = op.slice(0, 9), at = parseInt(op.slice(10), 36), ds = `20${op.slice(0, 2)}-${op.slice(2, 4)}-${op.slice(4, 6)}`;
+    const text = readingFor(ds)?.split("\n").find(t => t.trim() && widgetSum(t) === key.slice(6));
+    if (text && !(seen[key] >= at)) ops.push({ key, at, ds, text, on: op[9] === "1" });
+  }
+  // an undo counts only for a checkmark that came from the widget, so it can't take away one made here
+  const news = ops.filter(o => isRead(o.ds, o.text) !== o.on && (o.on || seen[o.key]));
+  if (!known && !news.length) return;
+  const put = () => {
+    for (const o of news) {
+      toggleRead(o.ds, o.text);
+      if (isRead(o.ds, o.text) !== o.on) return; // this device can't store it; toggleRead has said so
+    }
+    for (const o of ops) seen[o.key] = o.at;
+    try { localStorage.setItem("yacal.widgetRead", JSON.stringify(Object.fromEntries(Object.entries(seen).sort((a, b) => b[1] - a[1]).slice(0, 200)))); } catch {}
+    if (news.length) toast("Bible reading updated from your widget", true);
+  };
+  if (known) return put();
+  openDialog(el("h2", { text: "Add checkmarks from your widget?" }),
+    el("p", { text: `Your Home screen widget sent ${count(news.length, "Bible reading change")}. If you say yes, it will keep your reading plan here up to date whenever it opens this calendar.` }),
+    el("div", { class: "actions" }, el("button", { class: "btn primary", text: "Yes, add", onclick: () => { closeDialog(); put(); } }),
+      el("button", { class: "btn", text: "No", onclick: () => closeDialog() })));
+}
+addEventListener("hashchange", takeWidgetMarks);
 document.addEventListener("click", e => { const b = e.target.closest?.(".rtick"); if (b) toggleRead(b.dataset.read, b.textContent); });
 const rereadMarks = () => { readMarks = loadMarks(); showMarks(); if (state.view === "reading") drawReading(); };
 addEventListener("storage", e => { if (e.key === "yacal.readDone" || e.key === null) rereadMarks(); else if (e.key?.startsWith("yacal.progress.")) progressChanged(); });
