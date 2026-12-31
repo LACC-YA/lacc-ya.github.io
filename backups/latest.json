@@ -3041,7 +3041,7 @@
   },
   {
    "allDay": true,
-   "category": "College Ministry",
+   "category": "STAFF",
    "date": "2027-01-04",
    "end": null,
    "endDate": null,
@@ -3051,9 +3051,10 @@
    "location": null,
    "notes": "Monday night. Time and place to come.",
    "repeat": null,
+   "seriesId": null,
    "start": null,
    "title": "CM Officer Dinner",
-   "updatedBy": "stephen@lacc-ya.bot",
+   "updatedBy": "noah72496@gmail.com",
    "who": null
   },
   {
@@ -5054,8 +5055,8 @@
   }
  ],
  "announcement": {
+  "updatedBy": "noah72496@gmail.com",
   "until": null,
-  "text": "",
-  "updatedBy": "noah72496@gmail.com"
+  "text": ""
  }
 }

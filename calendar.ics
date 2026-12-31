@@ -1417,9 +1417,8 @@ DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:CM Officer Dinner
-DESCRIPTION:Category: College Ministry\nMonday night. Time and place to co
- me.
-CATEGORIES:College Ministry
+DESCRIPTION:Category: STAFF\nMonday night. Time and place to come.
+CATEGORIES:STAFF
 END:VEVENT
 BEGIN:VEVENT
 UID:eft7Lw61q8RKq0tQvIXA@2027-01-06@lacc-ya.github.io
