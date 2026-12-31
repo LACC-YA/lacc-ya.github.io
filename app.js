@@ -112,8 +112,12 @@ function el(tag, attrs = {}, ...kids) {
 const $ = s => document.querySelector(s);
 
 // ---------- state ----------
+// The open tab is kept with this page in the browser's history (history.state.tab), so a refresh stays on it.
+// Opening the calendar anew (icon, link, widget, new browser tab) has none there and starts on Upcoming.
+function tabHere() { const t = history.state?.tab; return ["home", "reading", "month", "plans"].includes(t) ? t : null; }
+function keepTab() { try { if (tabHere() !== state.view) history.replaceState({ ...history.state, tab: state.view }, ""); } catch {} }
 const state = {
-  view: TRY.has("home") && !new URLSearchParams(location.search).has("view") ? "home" : ["reading", "plans"].includes(localStorageGet("view")) ? localStorageGet("view") : "month",
+  view: tabHere() || (TRY.has("home") && !new URLSearchParams(location.search).has("view") ? "home" : ["reading", "plans"].includes(localStorageGet("view")) ? localStorageGet("view") : "month"),
   cursor: new Date(),
   group: NEW_NAME[(localStorageGet("group") || "").toLowerCase()] || localStorageGet("group") || "all",
   dutiesOnly: false,
@@ -411,6 +415,7 @@ function takeWidgetMarks() {
     el("div", { class: "actions" }, el("button", { class: "btn primary", text: "Yes, add", onclick: () => { closeDialog(); put(); } }),
       el("button", { class: "btn", text: "No", onclick: () => closeDialog() })));
 }
+addEventListener("hashchange", keepTab); // a widget link into an open calendar makes a new history entry
 addEventListener("hashchange", takeWidgetMarks);
 document.addEventListener("click", e => { const b = e.target.closest?.(".rtick"); if (b) toggleRead(b.dataset.read, b.textContent); });
 const rereadMarks = () => { readMarks = loadMarks(); showMarks(); if (state.view === "reading") drawReading(); };
@@ -2284,7 +2289,7 @@ $("#dutyToggle").onchange = e => { state.dutiesOnly = e.target.checked; render()
 let switching = false;
 // draw a tab and put the page where that tab opens
 function showView(view) {
-  state.view = view; localStorageSet("view", view);
+  state.view = view; localStorageSet("view", view); keepTab();
   if (view !== "month") for (const k in plansScroll) delete plansScroll[k]; // open Plans at today and Reading at the top again
   if (view === "month") { scroller.first = null; render(); if (!SMOOTH) renderMonthScroll(firstOf(state.cursor)); } // render() already draws it
   else { render(); scrollTo(0, 0); }
