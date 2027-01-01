@@ -5055,8 +5055,8 @@
   }
  ],
  "announcement": {
-  "updatedBy": "noah72496@gmail.com",
   "text": "",
-  "until": null
+  "until": null,
+  "updatedBy": "noah72496@gmail.com"
  }
 }
